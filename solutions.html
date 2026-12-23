@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solutions | CG INFRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navbar-footer.css">
+<style>
+:root{
+  --navy:#0B203A;
+  --slate:#263747;
+  --gold:#D7AC50;
+  --gold-soft:#E8C77F;
+  --gold-deep:#8A6A24;
+  --paper:#F4F6F8;
+  --muted:#5B6B7C;
+  --line:rgba(11,32,58,.14);
+  --serif:"Newsreader", Georgia, serif;
+  --sans:"IBM Plex Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--paper);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+section{position:relative;padding:clamp(90px,12vw,160px) clamp(20px,5vw,72px)}
+.wrap{max-width:1280px;margin:0 auto}
+.label{font-size:13px;color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.label::before{content:"";width:28px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,58px);line-height:1.1;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--gold-deep)}
+.component-error{position:fixed;z-index:100;top:8px;left:8px;right:8px;padding:12px 16px;color:#fff;background:#9c2f2f;font:600 14px var(--sans)}
+
+/* ---------- REVEAL ---------- */
+html.motion-enabled .reveal:not(.in){opacity:0;transform:translateY(32px)}
+html.motion-enabled .reveal.in{opacity:1;transform:none}
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.solution-split-word{display:inline-block;opacity:0;transform:translateY(.55em);clip-path:inset(0 0 100% 0);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1),clip-path .65s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0ms) + var(--split-delay,0ms))}
+.solution-split.in .solution-split-word{opacity:1;transform:none;clip-path:inset(0)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;background:var(--navy);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;overflow:hidden;padding:0}
+.hero-gold{position:absolute;left:0;bottom:0;width:34%;height:30%;background:var(--gold);z-index:1;transform-origin:bottom left;animation:wipe 1.2s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-art{position:absolute;right:0;top:0;width:52%;height:100%;z-index:0;opacity:.9}
+.hero-art svg{width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform-origin:center}
+.hero-art:hover svg{transform:scale(1.015)}
+.hero-art .bar{fill:none;stroke:var(--gold);stroke-width:1;opacity:.55;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.6s ease forwards}
+.hero-art .bar.b2{animation-delay:.3s}.hero-art .bar.b3{animation-delay:.6s}.hero-art .bar.b4{animation-delay:.9s}.hero-art .bar.b5{animation-delay:1.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-copy{position:relative;z-index:2;padding:0 clamp(20px,5vw,72px) clamp(70px,10vh,110px);max-width:760px;animation:up .9s ease .15s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;color:var(--gold);letter-spacing:.06em;margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6vw,92px);line-height:1.02;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero .lede{margin-top:28px;max-width:52ch;font-size:17px;opacity:.82;font-weight:300}
+.hero-tags{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px}
+.hero-tags a{font-size:13px;padding:9px 16px;border:1px solid rgba(255,255,255,.3);transition:all .3s}
+.hero-tags a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- SOLUTION BY FACILITY ---------- */
+.by-facility{background:var(--paper)}
+.fac-head{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,100px);align-items:end;margin-bottom:70px}
+.fac-head p{font-size:17px;color:var(--slate);max-width:52ch}
+.fac-row{display:grid;grid-template-columns:4fr 4fr 4fr;gap:clamp(20px,3vw,44px);padding:38px 0;border-top:1px solid var(--line);align-items:start;position:relative}
+.fac-row:last-child{border-bottom:1px solid var(--line)}
+.fac-row:nth-child(even){grid-template-columns:4fr 4fr 4fr}
+.fac-row::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.fac-row:hover::after{transform:scaleX(1)}
+.fac-row.reveal,.pair.reveal{transition:opacity .8s ease,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.fac-row.reveal.in,.pair.reveal.in{transform:perspective(1400px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(var(--lift,0px))}
+.fac-name{font-family:var(--serif);font-size:clamp(26px,2.6vw,36px);font-weight:300;line-height:1.15}
+.fac-name small{display:block;font-family:var(--sans);font-size:12px;color:var(--gold-deep);letter-spacing:.06em;margin-bottom:10px;font-weight:500}
+.fac-col h4{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:500;margin-bottom:10px}
+.fac-col p{font-size:15px;color:var(--slate);max-width:38ch}
+
+/* ---------- CHALLENGE → SOLUTION ---------- */
+.pairs{background:#fff}
+.pairs-head{margin-bottom:72px}
+.pair{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:0;padding:40px 0;border-bottom:1px solid var(--line)}
+.pair:first-of-type{border-top:1px solid var(--line)}
+.pair .challenge{padding-right:clamp(20px,4vw,60px)}
+.pair .challenge span,.pair .answer span{font-size:12px;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:12px}
+.pair .challenge h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,32px);line-height:1.2;color:var(--slate)}
+.pair .answer{padding-left:clamp(20px,4vw,60px);border-left:1px solid var(--gold)}
+.pair .answer h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1.25;color:var(--navy)}
+.pair .answer p{margin-top:12px;font-size:15px;color:var(--muted);max-width:44ch}
+.pair .arrow{justify-self:center;width:1px;height:100%;position:relative}
+.pair .arrow::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);opacity:.8;animation:solution-arrow 8s ease-in-out infinite}
+@keyframes solution-arrow{0%,100%{transform:translate(-50%,-50%) rotate(45deg)}50%{transform:translate(-50%,calc(-50% + 3px)) rotate(45deg)}}
+
+/* ---------- LIVE HOSPITAL ---------- */
+.live{background:var(--navy);color:#fff;overflow:hidden}
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.live h2{color:#fff}
+.live h2 em{color:var(--gold-soft)}
+.live-lede{margin-top:24px;font-size:17px;opacity:.8;font-weight:300;max-width:46ch}
+.live-list{list-style:none;border-top:1px solid rgba(255,255,255,.16)}
+.live-list li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.live-list span{font-family:var(--serif);font-size:20px;color:var(--gold)}
+.live-list strong{display:block;font-weight:500;font-size:17px}
+.live-list p{margin-top:4px;font-size:14px;opacity:.7}
+
+/* ---------- OUTCOMES ---------- */
+.outcomes{background:var(--paper);padding-top:0}
+.out-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);transform:translateY(-60px);background:var(--gold);color:var(--navy)}
+.out{padding:44px 36px 40px;border-right:1px solid rgba(11,32,58,.18)}
+.out:last-child{border-right:0}
+.out .n{font-family:var(--serif);font-size:clamp(44px,4.6vw,62px);font-weight:300;line-height:1}
+.out .t{margin-top:14px;font-size:15px;font-weight:500}
+.out .s{margin-top:4px;font-size:13px;opacity:.75}
+.out .tbc{display:inline-block;margin-top:12px;font-size:11px;padding:2px 8px;border:1px solid rgba(11,32,58,.5);letter-spacing:.04em}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--gold);color:var(--navy)}
+.cta-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.cta h2{font-size:clamp(40px,5vw,72px)}
+.cta h2 em{color:var(--navy)}
+.cta p{margin-top:22px;font-size:17px;max-width:44ch}
+.cta-actions{display:flex;flex-direction:column;gap:14px}
+.btn{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;background:var(--navy);color:#fff;font-size:15px;transition:background .3s ease,color .3s ease}
+.btn span:last-child{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.btn:hover span:last-child{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{width:100%;opacity:.35}
+  .hero-gold{width:50%}
+  .fac-head,.live-grid,.cta-grid{grid-template-columns:1fr}
+  .fac-row,.fac-row:nth-child(even){grid-template-columns:1fr;gap:18px}
+  .pair{grid-template-columns:1fr;gap:26px}
+  .pair .arrow{display:none}
+  .pair .answer{padding-left:0;border-left:0;border-top:1px solid var(--gold);padding-top:22px}
+  .pair .challenge{padding-right:0}
+  .out-grid{grid-template-columns:1fr;transform:translateY(-40px)}
+  .out{border-right:0;border-bottom:1px solid rgba(11,32,58,.18)}
+  .out:last-child{border-bottom:0}
+}
+@media (max-width:640px){
+  .hero-gold{height:22%}
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  .solution-split-word{opacity:1 !important;transform:none !important;clip-path:none !important}
+  .hero-art .bar{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<p id="component-error" class="component-error" role="alert" hidden>Page components could not be loaded. Open this page through the local XAMPP server.</p>
+
+<!-- NAV -->
+<div id="site-header"></div>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-gold" aria-hidden="true"></div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+      <path class="bar" d="M60 120 H560"/>
+      <path class="bar b2" d="M60 220 H480"/>
+      <path class="bar b3" d="M60 320 H520"/>
+      <path class="bar b4" d="M60 420 H400"/>
+      <path class="bar b5" d="M60 520 H540"/>
+      <path class="bar b2" d="M300 60 V740" style="opacity:.25"/>
+    </svg>
+  </div>
+  <div class="hero-copy">
+    <p class="kicker">Solutions</p>
+    <h1>Solutions shaped around how <em>care</em> is delivered</h1>
+    <p class="lede">Every hospital, clinic and diagnostic centre works differently. We start from the way your facility runs and build the infrastructure and equipment around it. [Solutions summary to be confirmed]</p>
+    <div class="hero-tags">
+      <a href="#facility">By facility type</a>
+      <a href="#challenges">By challenge</a>
+      <a href="#live">Live hospitals</a>
+    </div>
+  </div>
+</section>
+
+<!-- BY FACILITY -->
+<section class="by-facility" id="facility">
+  <div class="wrap">
+    <div class="fac-head reveal">
+      <div>
+        <p class="label">By facility type</p>
+        <h2>Different buildings, <em>different</em> priorities</h2>
+      </div>
+      <p>A busy emergency unit and a specialty clinic need very different layouts, power loads and service plans. These are the starting points we work from.</p>
+    </div>
+
+    <div class="fac-row reveal">
+      <div class="fac-name"><small>01</small>Multi-specialty hospitals</div>
+      <div class="fac-col"><h4>What they need</h4><p>Coordinated infrastructure across wards, theatres, ICU and diagnostics, with utilities that scale over time.</p></div>
+      <div class="fac-col"><h4>What we deliver</h4><p>Master planning, phased construction, medical gas and power design, and full equipment supply.</p></div>
+    </div>
+
+    <div class="fac-row reveal">
+      <div class="fac-name"><small>02</small>Specialty clinics</div>
+      <div class="fac-col"><h4>What they need</h4><p>Efficient layouts that fit a smaller footprint without slowing patient flow or staff movement.</p></div>
+      <div class="fac-col"><h4>What we deliver</h4><p>Compact room planning, equipment matched to the specialty, and quick installation with minimal disruption.</p></div>
+    </div>
+
+    <div class="fac-row reveal">
+      <div class="fac-name"><small>03</small>Diagnostic and imaging centres</div>
+      <div class="fac-col"><h4>What they need</h4><p>Shielded rooms, heavy-load floors and stable power for sensitive imaging equipment.</p></div>
+      <div class="fac-col"><h4>What we deliver</h4><p>Room shielding coordination, dedicated power and imaging equipment supply with calibration support.</p></div>
+    </div>
+
+    <div class="fac-row reveal">
+      <div class="fac-name"><small>04</small>Emergency and trauma units</div>
+      <div class="fac-col"><h4>What they need</h4><p>Fast-to-open spaces that work 24 hours a day, with reliable backup systems and clear equipment access.</p></div>
+      <div class="fac-col"><h4>What we deliver</h4><p>Resilient utilities, backup power coordination and emergency equipment packages ready for handover.</p></div>
+    </div>
+
+    <div class="fac-row reveal">
+      <div class="fac-name"><small>05</small>Healthcare developers</div>
+      <div class="fac-col"><h4>What they need</h4><p>A partner who understands medical requirements early, so design decisions do not need to be reversed later.</p></div>
+      <div class="fac-col"><h4>What we deliver</h4><p>Early-stage advisory, medical infrastructure briefs and a single team from design to commissioning.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGES -->
+<section class="pairs" id="challenges">
+  <div class="wrap">
+    <div class="pairs-head reveal">
+      <p class="label">By challenge</p>
+      <h2>Common problems, <em>practical</em> answers</h2>
+    </div>
+
+    <div class="pair reveal">
+      <div class="challenge"><span>CHALLENGE</span><h3>Delays caused by contractors working in separate silos</h3></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="answer"><span>OUR APPROACH</span><h3>One accountable team across planning, civil works and equipment</h3><p>A single point of contact keeps design, procurement and site work moving in the same sequence.</p></div>
+    </div>
+
+    <div class="pair reveal">
+      <div class="challenge"><span>CHALLENGE</span><h3>Equipment that does not fit the room it was bought for</h3></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="answer"><span>OUR APPROACH</span><h3>Room-by-room specification checked against power, space and access</h3><p>Equipment is confirmed against the actual layout before any order is placed.</p></div>
+    </div>
+
+    <div class="pair reveal">
+      <div class="challenge"><span>CHALLENGE</span><h3>Costly downtime after handover</h3></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="answer"><span>OUR APPROACH</span><h3>Preventive maintenance and clear response times from day one</h3><p>Service schedules and support levels are agreed before handover, not after the first breakdown.</p></div>
+    </div>
+
+    <div class="pair reveal">
+      <div class="challenge"><span>CHALLENGE</span><h3>Approvals and documentation discovered late in the project</h3></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="answer"><span>OUR APPROACH</span><h3>Approvals and documents tracked from the first site survey</h3><p>A running checklist shows what is pending, who owns it and when it is due.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE HOSPITALS -->
+<section class="live" id="live">
+  <div class="wrap live-grid">
+    <div class="reveal">
+      <p class="label" style="color:rgba(255,255,255,.7)">Working in live hospitals</p>
+      <h2>Upgrades without <em>closing</em> the wards</h2>
+      <p class="live-lede">Many projects happen while patients are still being treated. We plan works around clinical schedules, not the other way round.</p>
+    </div>
+    <ol class="live-list reveal">
+      <li><span>01</span><div><strong>Infection control barriers</strong><p>Dust and noise containment planned for every active area. [Protocol to be confirmed]</p></div></li>
+      <li><span>02</span><div><strong>Night and low-activity works</strong><p>Noisy or shutdown tasks scheduled outside peak clinical hours.</p></div></li>
+      <li><span>03</span><div><strong>Phased handovers</strong><p>Each zone is commissioned and handed over before the next one begins.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes">
+  <div class="out-grid reveal">
+    <div class="out">
+      <div class="n">00</div>
+      <div class="t">Facilities delivered</div>
+      <div class="s">Across hospital and clinic types</div>
+      <span class="tbc">TO CONFIRM</span>
+    </div>
+    <div class="out">
+      <div class="n">00</div>
+      <div class="t">Equipment systems commissioned</div>
+      <div class="s">Imaging, monitoring and theatre systems</div>
+      <span class="tbc">TO CONFIRM</span>
+    </div>
+    <div class="out">
+      <div class="n">00%</div>
+      <div class="t">Planned maintenance on schedule</div>
+      <div class="s">Service plans after handover</div>
+      <span class="tbc">TO CONFIRM</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="enquiry">
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <p class="label" style="color:var(--navy)">Start with your facility</p>
+      <h2>Not sure which solution <em>fits</em> your project?</h2>
+      <p>Share a short brief and our team will suggest the right starting point, whether it is planning, equipment or maintenance.</p>
+    </div>
+    <div class="cta-actions reveal">
+      <a href="#" class="btn"><span>Send a project brief</span><span aria-hidden="true">&#8594;</span></a>
+      <a href="#" class="btn ghost"><span>Request an equipment quotation</span><span aria-hidden="true">&#8594;</span></a>
+      <a href="#" class="btn ghost"><span>Download company profile</span><span aria-hidden="true">&#8594;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="site-footer"></div>
+
+<script src="page-motion.js"></script>
+<script>
+(function () {
+  var componentError = document.getElementById('component-error');
+  var componentTargets = [
+    { id: 'site-header', url: 'navbar.html' },
+    { id: 'site-footer', url: 'footer.html' }
+  ];
+
+  Promise.all(componentTargets.map(function (component) {
+    return fetch(component.url).then(function (response) {
+      if (!response.ok) throw new Error('Could not load ' + component.url + ': ' + response.status);
+      return response.text();
+    }).then(function (markup) {
+      document.getElementById(component.id).innerHTML = markup;
+    });
+  })).then(function () {
+    var links = document.querySelectorAll('#site-header .navlinks a');
+    var menuToggle = document.querySelector('#site-header .menu-toggle');
+    var nav = document.querySelector('#site-header .navlinks');
+    var activeLink = null;
+
+    document.querySelectorAll('#site-header a[href^="#"], #site-footer a[href^="#"]').forEach(function (link) {
+      var targetId = link.getAttribute('href').slice(1);
+      if (targetId && !document.getElementById(targetId)) {
+        link.setAttribute('href', 'index.html' + link.getAttribute('href'));
+      }
+    });
+    links.forEach(function (link) {
+      if (new URL(link.getAttribute('href'), window.location.href).pathname === window.location.pathname) {
+        activeLink = link;
+      }
+      link.addEventListener('click', function () {
+        links.forEach(function (item) { item.removeAttribute('aria-current'); });
+        link.setAttribute('aria-current', 'true');
+        nav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      });
+    });
+    if (activeLink) activeLink.setAttribute('aria-current', 'true');
+
+    menuToggle.addEventListener('click', function () {
+      var isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+      nav.classList.toggle('is-open', !isOpen);
+    });
+  }).catch(function (error) {
+    console.error('Page component loading failed:', error);
+    componentError.hidden = false;
+  });
+
+  var solutionHeadings = document.querySelectorAll('.hero h1, .fac-head h2, .pairs-head h2, .live h2, .cta h2');
+  solutionHeadings.forEach(function (heading) {
+    heading.classList.add('solution-split');
+    window.CGInfraMotion.splitWords(heading, 'solution-split-word', 48);
+  });
+  document.querySelectorAll('.fac-row, .pair').forEach(function (element, index) {
+    element.style.setProperty('--d', ((index % 5) * 75) + 'ms');
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.fac-row, .pair').forEach(function (element) {
+      var frame = 0;
+      var clientX = 0;
+      var clientY = 0;
+      element.addEventListener('pointermove', function (event) {
+        clientX = event.clientX;
+        clientY = event.clientY;
+        if (frame) return;
+        frame = window.requestAnimationFrame(function () {
+          frame = 0;
+          var bounds = element.getBoundingClientRect();
+          var x = (clientX - bounds.left) / bounds.width - 0.5;
+          var y = (clientY - bounds.top) / bounds.height - 0.5;
+          element.style.setProperty('--tilt-x', (-y * 0.8) + 'deg');
+          element.style.setProperty('--tilt-y', (x * 0.8) + 'deg');
+          element.style.setProperty('--lift', '-2px');
+        });
+      });
+      element.addEventListener('pointerleave', function () {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        element.style.removeProperty('--tilt-x');
+        element.style.removeProperty('--tilt-y');
+        element.style.removeProperty('--lift');
+      });
+    });
+  }
+
+  // Reveal on scroll
+  var targets = document.querySelectorAll('.reveal, .solution-split');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion-enabled');
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    targets.forEach(function (t) { observer.observe(t); });
+  } else {
+    targets.forEach(function (t) { t.classList.add('in'); });
+  }
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Products | CG INFRA</title>
+<meta name="description" content="Hospital beds and healthcare furniture from CG INFRA for wards, ICUs, clinics and operation theatres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navbar-footer.css">
+<style>
+:root{
+  --navy:#0B203A;--navy-2:#132D4F;--ink:#0C1F36;--paper:#F4F1EB;--white:#fff;
+  --brass:#B8863A;--brass-2:#D9B06A;--muted:#5C6878;--slate:#2A3A4F;--line:rgba(12,31,54,.13);
+  --serif:"Newsreader",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(12,31,54,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(12,31,54,.05) 1px,transparent 1px);
+  background-size:72px 72px}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+section{position:relative;z-index:1;padding:clamp(80px,9vw,128px) clamp(20px,5vw,72px)}
+.wrap{max-width:1200px;margin:0 auto}
+.component-error{position:fixed;z-index:100;top:8px;left:8px;right:8px;padding:12px 16px;color:#fff;background:#9c2f2f;font:600 14px var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.2vw,56px)}
+.eyebrow{font-size:14px;color:var(--brass);font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* scroll reveal: only when JS is running */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;justify-content:space-between;align-items:center;gap:22px;padding:18px 26px;background:var(--brass);color:var(--ink);font-weight:600;font-size:15px;border:1px solid var(--brass);transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--brass-2);border-color:var(--brass-2)}
+.btn .arr{transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--navy);color:#fff;padding:clamp(140px,18vh,180px) clamp(20px,5vw,72px) clamp(90px,11vw,130px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
+.hero::after{content:"";position:absolute;width:640px;height:640px;right:-160px;top:-120px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(217,176,106,.22),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-60px,50px)}}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.hero h1{font-size:clamp(46px,5.8vw,84px);line-height:1.02}
+.hero .lede{margin-top:26px;max-width:44ch;font-size:17px;color:rgba(255,255,255,.78);font-weight:300}
+.hero-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.frame{position:relative;aspect-ratio:5/4;background:var(--navy-2);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.frame::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--brass);z-index:0}
+.frame > *{position:relative;z-index:1}
+.frame .fallback{position:absolute;inset:0;padding:16%;color:var(--brass-2);z-index:0}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.plan{position:absolute;inset:0;width:100%;height:100%;z-index:2;color:var(--brass-2);pointer-events:none}
+.plan path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s var(--ease) forwards;animation-delay:calc(var(--i,0) * .18s + .3s)}
+.plan .thin{stroke-width:1;opacity:.6}
+@keyframes draw{to{stroke-dashoffset:0}}
+.plan-tag{position:absolute;left:16px;bottom:14px;z-index:3;font-size:12px;color:rgba(255,255,255,.7);background:rgba(11,32,58,.7);padding:4px 10px;opacity:0;animation:fadeIn .6s ease 2.4s forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ---------- FEATURED: PINNED CAROUSEL (matches reference video composition) ---------- */
+.feat{padding:0;height:420vh;background:#F6EDE4;color:var(--ink)}
+.feat-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.feat-mound{position:absolute;left:-14%;right:-14%;bottom:-40vh;height:92vh;background:var(--navy);border-radius:50% 50% 0 0/42% 42% 0 0;z-index:1}
+.feat-arc{position:absolute;left:0;top:23vh;width:100%;height:30vh;z-index:2;pointer-events:none;overflow:visible}
+.feat-name{position:absolute;left:0;right:0;top:clamp(84px,11vh,120px);text-align:center;font-family:var(--serif);font-weight:300;text-transform:uppercase;font-size:clamp(40px,7vw,112px);line-height:.95;letter-spacing:-.005em;color:#9A7230;z-index:4;padding:0 20px}
+.feat-name.rise{animation:rise .7s var(--ease) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.feat-stage{position:absolute;inset:0;perspective:1400px;z-index:3}
+.feat-item{position:absolute;left:50%;top:50%;height:min(46vh,420px);aspect-ratio:3/4;transform-style:preserve-3d;will-change:transform,opacity}
+.feat-card{position:absolute;inset:0;overflow:hidden;border-radius:12px;box-shadow:0 40px 60px -30px rgba(11,32,58,.6)}
+.feat-card .ico{position:absolute;inset:18% 20% 42%;width:auto;height:auto}
+.feat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat-label{position:absolute;left:0;right:0;bottom:0;padding:18px 16px 20px;text-align:center;font-family:var(--serif);font-size:clamp(18px,1.8vw,26px);line-height:1.1}
+.feat-pill{position:absolute;left:50%;bottom:-58px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--navy);font-size:13px;font-weight:500;padding:9px 18px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(11,32,58,.5);opacity:0;pointer-events:none;transition:opacity .4s ease}
+.feat-item.on .feat-pill{opacity:1;pointer-events:auto}
+.feat-meta{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(28px,6vh,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;z-index:4}
+.feat-cat{font-size:14px;color:var(--brass-2);font-weight:500;margin-bottom:6px}
+.feat-desc{font-size:15px;color:rgba(255,255,255,.82);max-width:38ch}
+.feat-prog{display:flex;gap:10px;flex:none}
+.feat-prog span{position:relative;width:40px;height:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.feat-prog span::after{content:"";position:absolute;inset:0;background:var(--brass-2);transform:scaleX(var(--f,0));transform-origin:left}
+.feat-cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.7);transition:opacity .4s;z-index:4;white-space:nowrap}
+@media (max-width:640px){
+  .feat-meta{flex-direction:column-reverse;align-items:flex-start}
+  .feat-desc{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .feat{height:auto;padding:90px clamp(20px,5vw,72px);background:var(--paper)}
+  .feat-sticky{position:relative;height:auto;overflow:visible}
+  .feat-mound,.feat-arc,.feat-name,.feat-meta,.feat-cue,.feat-pill{display:none}
+  .feat-stage{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;perspective:none}
+  .feat-item{position:relative;left:auto;top:auto;height:360px;width:auto;aspect-ratio:auto;transform:none!important;opacity:1!important}
+}
+
+/* ---------- RANGE ---------- */
+#range{background-color:#FAFAFA;background-image:radial-gradient(circle,rgba(70,70,70,.55) 1.1px,transparent 1.6px);background-size:43px 43px}
+
+.range-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.range-head .sub{max-width:40ch;color:var(--muted);font-size:16px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:44px}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 20px;cursor:pointer;font-size:14px;font-weight:500;transition:background .3s,color .3s,border-color .3s}
+.filters button:hover{border-color:var(--brass)}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters .count{margin-left:auto;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(18px,2.2vw,28px);grid-auto-flow:dense}
+.card{grid-column:span 2;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line)}
+.card.wide{grid-column:span 4}
+.card[hidden]{display:none}
+.js .card.rv{opacity:1;transform:none;transition:none}
+.media{position:relative;flex:1;min-height:260px;border:0;padding:0;overflow:hidden;background:var(--navy-2);color:var(--brass-2);cursor:zoom-in;display:block;width:100%}
+.card.wide .media{min-height:300px}
+.media .ico{position:absolute;inset:16%;transition:transform 1s var(--ease),opacity .6s}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card:hover .media img{transform:scale(1.05)}
+.card:hover .media .ico{transform:scale(1.04)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,32,58,.45),transparent 45%);opacity:0;transition:opacity .5s;pointer-events:none}
+.card:hover .media::after{opacity:1}
+.chip{position:absolute;left:0;top:18px;z-index:2;background:var(--paper);color:var(--ink);font-size:12px;font-weight:500;padding:5px 12px}
+.view{position:absolute;right:16px;bottom:16px;z-index:2;background:var(--white);color:var(--ink);font-size:13px;font-weight:500;padding:8px 14px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease)}
+.card:hover .view,.media:focus-visible .view{opacity:1;transform:none}
+.body{padding:24px 26px 26px}
+.body h3{font-size:27px}
+.body p{margin-top:10px;font-size:15px;color:var(--slate);max-width:50ch}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.foot a{font-weight:600;font-size:15px;color:var(--ink);border-bottom:1px solid var(--brass);padding-bottom:2px}
+.foot a:hover{color:var(--brass)}
+.tbc{font-size:12px;color:var(--brass);border:1px solid rgba(184,134,58,.5);padding:2px 9px}
+
+/* product entrance, triggered when the card scrolls into view */
+.js .card .media{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease) calc(var(--d,0s) + .1s)}
+.js .card.in .media{clip-path:inset(0 0 0 0)}
+.js .card:not(.in) .media .ico,
+.js .card:not(.in) .body > *{opacity:0}
+.js .card.in .media .ico{animation:icoIn 1.1s var(--ease) calc(var(--d,0s) + .5s) backwards}
+.js .card.in .body > *{animation:bodyIn .8s var(--ease) calc(var(--d,0s) + .75s + var(--n,0) * .08s) backwards}
+.js .card .body > *:nth-child(2){--n:1}
+.js .card .body > *:nth-child(3){--n:2}
+@keyframes icoIn{from{opacity:0;transform:translateY(22px) scale(.9)}}
+@keyframes bodyIn{from{opacity:0;transform:translateY(14px)}}
+
+/* ---------- SHOWCASE ---------- */
+.showcase{background:var(--navy);color:#fff;overflow:hidden}
+.showcase::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+.show-grid{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:center;max-width:1200px;margin:0 auto}
+.showcase h2{color:#fff}
+.showcase .lede{margin-top:20px;font-size:17px;color:rgba(255,255,255,.75);font-weight:300;max-width:44ch}
+.tabs{margin-top:36px;border-top:1px solid rgba(255,255,255,.15)}
+.tab{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.15);color:#fff;cursor:pointer;opacity:.55;transition:opacity .35s,padding .5s var(--ease)}
+.tab:hover,.tab.on{opacity:1}
+.tab.on{padding-left:12px}
+.tab strong{display:block;font-weight:500;font-size:17px}
+.tab p{display:none;font-size:14px;color:rgba(255,255,255,.7);margin-top:4px;max-width:44ch}
+.tab.on p{display:block}
+.tab .mini{width:44px;height:30px;flex:none;color:var(--brass-2)}
+.tab .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--brass-2)}
+.tabs.auto .tab.on .bar{animation:fill 8s linear forwards}
+.tabs.paused .tab.on .bar{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.stage{position:relative;aspect-ratio:4/3;background:var(--navy-2);border:1px solid rgba(217,176,106,.35);display:grid;place-items:center;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.07)}
+.stage .big{width:62%;height:62%;color:var(--brass-2);position:relative}
+.stage .big.swap{animation:reveal 1s var(--ease) both}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+.stage-cap{position:absolute;left:24px;right:24px;bottom:18px;font-size:14px;color:rgba(255,255,255,.8);transition:opacity .3s}
+.stage-tag{position:absolute;left:24px;top:20px;font-size:13px;color:rgba(255,255,255,.6)}
+.note{margin-top:20px;font-size:12px;color:rgba(255,255,255,.5)}
+
+/* ---------- PROCESS ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px}
+.step{position:relative;padding:34px 28px 10px 0}
+.step + .step{padding-left:28px;border-left:1px solid var(--line)}
+.step::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--brass);transition:width 1.1s var(--ease)}
+.step.in::before{width:100%}
+.step .k{font-family:var(--serif);font-size:40px;color:var(--brass);line-height:1}
+.step h3{font-size:26px;margin:14px 0 8px}
+.step p{font-size:15px;color:var(--slate);max-width:30ch}
+
+/* ---------- CLOSING ---------- */
+.closing{background:var(--brass-2);color:var(--ink)}
+.closing-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,6vw,96px);align-items:center;max-width:1200px;margin:0 auto}
+.closing h2{font-size:clamp(36px,4.6vw,62px)}
+.closing p{margin-top:18px;font-size:17px;max-width:44ch}
+.closing-actions{display:flex;flex-direction:column;gap:14px}
+.closing .btn{background:var(--navy);border-color:var(--navy);color:#fff}
+.closing .btn:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.closing .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.closing .btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(7,23,43,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lightbox.open{opacity:1;visibility:visible}
+.lb-frame{position:relative;width:min(860px,92vw);aspect-ratio:4/3;background:var(--navy-2);color:var(--brass-2);overflow:hidden;transform:scale(.94);transition:transform .6s var(--ease)}
+.lightbox.open .lb-frame{transform:none}
+.lb-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lb-frame .ico{position:absolute;inset:16%}
+.lb-title{font-family:var(--serif);font-size:26px;color:#fff}
+.lb-close{position:absolute;top:18px;right:18px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:10px 18px;cursor:pointer}
+.lb-close:hover{background:#fff;color:var(--navy)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .hero-inner,.show-grid,.closing-grid{grid-template-columns:1fr}
+  .frame{max-width:560px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card,.card.wide{grid-column:span 1}
+  .card.wide{grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){border-left:0;padding-left:0}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .card.wide{grid-column:span 1}
+  .steps{grid-template-columns:1fr}
+  .step,.step + .step{padding:28px 0 10px;border-left:0;border-bottom:1px solid var(--line)}
+  .filters .count{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .plan path{stroke-dashoffset:0}
+  .plan-tag{opacity:1}
+  .js .rv{opacity:1;transform:none}
+  .step::before{width:100%}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-bed" viewBox="0 0 200 140"><g class="ico"><path d="M18 36V104M182 58V104"/><rect x="18" y="74" width="164" height="16" rx="4"/><path d="M26 74L66 56H110V74M118 74V50H168V74M30 90V104M170 90V104"/><circle cx="30" cy="112" r="7"/><circle cx="170" cy="112" r="7"/></g></symbol>
+    <symbol id="i-cot" viewBox="0 0 200 140"><g class="ico"><path d="M22 36H178M22 96H178M42 36V96M62 36V96M82 36V96M102 36V96M122 36V96M142 36V96M162 36V96M22 36V108M178 36V108"/><circle cx="30" cy="116" r="6"/><circle cx="170" cy="116" r="6"/></g></symbol>
+    <symbol id="i-locker" viewBox="0 0 200 140"><g class="ico"><rect x="62" y="22" width="76" height="88" rx="3"/><path d="M62 54H138M62 82H138M94 38H106M94 68H106M94 96H106M70 110V124M130 110V124"/></g></symbol>
+    <symbol id="i-table" viewBox="0 0 200 140"><g class="ico"><rect x="30" y="32" width="140" height="10" rx="3"/><path d="M124 42V108M80 108H168"/><circle cx="88" cy="118" r="6"/><circle cx="160" cy="118" r="6"/></g></symbol>
+    <symbol id="i-couch" viewBox="0 0 200 140"><g class="ico"><rect x="20" y="66" width="160" height="16" rx="4"/><path d="M20 66L50 50H80V66M36 82V112M164 82V112M60 112H140"/></g></symbol>
+    <symbol id="i-trolley" viewBox="0 0 200 140"><g class="ico"><rect x="18" y="62" width="164" height="14" rx="4"/><path d="M60 62V44H140V62M30 76V96H170V76M40 96V104M160 96V104"/><circle cx="40" cy="112" r="8"/><circle cx="160" cy="112" r="8"/></g></symbol>
+    <symbol id="i-chair" viewBox="0 0 200 140"><g class="ico"><circle cx="80" cy="92" r="30"/><circle cx="80" cy="92" r="3"/><circle cx="156" cy="118" r="9"/><path d="M60 68H128L150 108M60 68V30H44"/></g></symbol>
+    <symbol id="i-recliner" viewBox="0 0 200 140"><g class="ico"><path d="M52 32H92V80H52Z"/><rect x="52" y="80" width="100" height="22" rx="5"/><path d="M92 60H140V80M62 102V120M142 102V120"/></g></symbol>
+  </defs>
+</svg>
+
+<p id="component-error" class="component-error" role="alert" hidden>Page components could not be loaded. Open this page through the local XAMPP server.</p>
+
+<div id="site-header"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow rv">Products</p>
+      <h1 class="rv" style="--d:.1s">Beds and furniture made for care</h1>
+      <p class="lede rv" style="--d:.2s">Hospital beds and ward furniture for ICUs, wards, clinics and operation theatres, supplied and installed with the rest of your project. [Range to be confirmed]</p>
+      <div class="hero-links rv" style="--d:.3s">
+        <a href="#range" class="btn"><span>Explore the range</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a href="contact.html#enquiry" class="btn ghost"><span>Request a quotation</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="rv" style="--d:.2s">
+      <figure class="frame" role="img" aria-label="Hospital bed in a ward">
+        <svg class="fallback" viewBox="0 0 200 140" aria-hidden="true"><use href="#i-bed"/></svg>
+        <img src="assets/products/hero-bed.jpg" alt="" onerror="this.remove()">
+        <svg class="plan" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path pathLength="1" style="--i:0" d="M60 60H440V340H60Z"/>
+          <path pathLength="1" style="--i:1" class="thin" d="M60 200H170M260 60V170"/>
+          <path pathLength="1" style="--i:2" d="M300 226H400V292H300Z"/>
+          <path pathLength="1" style="--i:3" class="thin" d="M300 226V292M318 226V292"/>
+          <path pathLength="1" style="--i:4" class="thin" d="M170 340A44 44 0 0 1 214 296"/>
+          <path pathLength="1" style="--i:5" class="thin" d="M60 372H440M60 364V380M440 364V380"/>
+        </svg>
+        <span class="plan-tag">Ward bay, plan view</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED: pinned carousel (reference composition) -->
+<section class="feat" id="featured" aria-label="Featured products">
+  <div class="feat-sticky">
+    <div class="feat-mound" aria-hidden="true"></div>
+    <svg class="feat-arc" viewBox="0 0 1400 400" aria-hidden="true">
+      <defs><path id="arcPath" d="M-40 340 Q700 -40 1440 340"/></defs>
+      <text font-family="Newsreader, Georgia, serif" font-size="130" font-weight="300" fill="#D9B06A" opacity=".9">
+        <textPath href="#arcPath" textLength="1480" lengthAdjust="spacingAndGlyphs">CARE · PRECISION · SUPPORT · CARE</textPath>
+      </text>
+    </svg>
+    <h2 class="feat-name" id="featName">Electric ICU bed</h2>
+    <div class="feat-stage" id="featStage"></div>
+    <div class="feat-meta">
+      <div>
+        <p class="feat-cat" id="featCat">Critical care</p>
+        <p class="feat-desc" id="featDesc">Multi-position electric bed for intensive care, with powered height and backrest adjustment.</p>
+      </div>
+      <div class="feat-prog" id="featProg" aria-hidden="true"></div>
+    </div>
+    <p class="feat-cue">Scroll to discover</p>
+  </div>
+</section>
+
+<!-- RANGE -->
+<section id="range">
+  <div class="wrap">
+    <div class="range-head">
+      <div class="rv">
+        <p class="eyebrow">Our range</p>
+        <h2>Hospital beds and furniture</h2>
+      </div>
+      <p class="sub rv" style="--d:.1s">Product names and descriptions are general. Final models and specifications will be confirmed before publication.</p>
+    </div>
+
+    <div class="filters rv" role="group" aria-label="Filter products">
+      <button type="button" data-f="all" aria-pressed="true">All products</button>
+      <button type="button" data-f="bed" aria-pressed="false">Hospital beds</button>
+      <button type="button" data-f="furniture" aria-pressed="false">Furniture and mobility</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase" id="motion">
+  <div class="show-grid">
+    <div class="rv">
+      <p class="eyebrow" style="color:var(--brass-2)">Products in motion</p>
+      <h2>Watch the range at work</h2>
+      <p class="lede">Every bed and piece of ward furniture earns its place by how it moves. Pick a product to see how it works.</p>
+      <div class="tabs auto" id="tabs" role="tablist" aria-label="Products"></div>
+      <p class="note">Illustrative movements only. Details will follow the final product data.</p>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <div class="stage" role="tabpanel" id="stage" aria-live="polite">
+        <span class="stage-tag" id="stageTag">Hospital bed</span>
+        <svg class="big" id="stageIco" viewBox="0 0 200 140" aria-hidden="true"><use href="#i-bed"/></svg>
+        <p class="stage-cap" id="stageCap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">How we supply</p>
+      <h2>From the right bed to the right room</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><p class="k">01</p><h3>Choose</h3><p>Tell us the wards, bed count and patient types.</p></div>
+      <div class="step rv" style="--d:.1s"><p class="k">02</p><h3>Specify</h3><p>We match models and finishes to your rooms and budget.</p></div>
+      <div class="step rv" style="--d:.2s"><p class="k">03</p><h3>Deliver</h3><p>Supply, placement and installation with the rest of the project.</p></div>
+      <div class="step rv" style="--d:.3s"><p class="k">04</p><h3>Support</h3><p>Service and spares after handover. [Terms to be confirmed]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-grid">
+    <div class="rv">
+      <h2>Need beds for a new ward?</h2>
+      <p>Share the number of beds and the type of ward. We will respond with options and a quotation.</p>
+    </div>
+    <div class="closing-actions rv" style="--d:.15s">
+      <a href="contact.html#enquiry" class="btn"><span>Send a product enquiry</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      <a href="tel:+910000000000" class="btn ghost"><span>Call the team</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<!-- IMAGE VIEWER -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Product image" aria-hidden="true">
+  <button type="button" class="lb-close" id="lbClose">Close</button>
+  <div class="lb-frame" id="lbFrame"></div>
+  <p class="lb-title" id="lbTitle"></p>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Shared navbar and footer ---------- */
+  Promise.all([
+    { id: 'site-header', url: 'navbar.html' },
+    { id: 'site-footer', url: 'footer.html' }
+  ].map(function (c) {
+    return fetch(c.url).then(function (r) {
+      if (!r.ok) throw new Error('Could not load ' + c.url + ': ' + r.status);
+      return r.text();
+    }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
+  })).then(initNav).catch(function (err) {
+    console.error('Page component loading failed:', err);
+    document.getElementById('component-error').hidden = false;
+  });
+
+  function initNav() {
+    var links = document.querySelectorAll('#site-header .navlinks a');
+    var toggle = document.querySelector('#site-header .menu-toggle');
+    var nav = document.querySelector('#site-header .navlinks');
+    document.querySelectorAll('#site-header a[href^="#"], #site-footer a[href^="#"]').forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (id && !document.getElementById(id)) a.setAttribute('href', 'index.html' + a.getAttribute('href'));
+    });
+    links.forEach(function (a) {
+      if (new URL(a.getAttribute('href'), location.href).pathname === location.pathname) a.setAttribute('aria-current', 'true');
+      a.addEventListener('click', function () {
+        links.forEach(function (i) { i.removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'true');
+        if (nav) nav.classList.remove('is-open');
+        if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation menu'); }
+      });
+    });
+    if (toggle) toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+      nav.classList.toggle('is-open', !open);
+    });
+  }
+
+  /* ---------- Product data: name, category, icon, chip, description, photo, wide ---------- */
+  var P = [
+    ['Electric ICU bed', 'bed', 'bed', 'Critical care', 'Multi-position electric bed for intensive care, with powered height and backrest adjustment.', 'assets/products/icu-bed.jpg', 1],
+    ['Semi-Fowler bed', 'bed', 'bed', 'Ward', 'Adjustable ward bed with raised backrest and knee break for everyday patient care.', 'assets/products/semi-fowler-bed.jpg'],
+    ['Paediatric bed', 'bed', 'cot', 'Children', 'Cot-style bed with high side bars for children and infants.', 'assets/products/paediatric-bed.jpg'],
+    ['Bedside locker', 'furniture', 'locker', 'Ward', 'Storage for personal belongings, within easy reach of the patient.', 'assets/products/bedside-locker.jpg'],
+    ['Overbed table', 'furniture', 'table', 'Ward', 'Height-adjustable table for meals, reading and bedside work.', 'assets/products/overbed-table.jpg'],
+    ['Examination couch', 'furniture', 'couch', 'Clinic', 'Firm, easy-clean couch with adjustable headrest for consultation and examination rooms.', 'assets/products/examination-couch.jpg', 1],
+    ['Patient trolley', 'furniture', 'trolley', 'Transfer', 'Stretcher trolley with side rails for moving patients between departments.', 'assets/products/patient-trolley.jpg'],
+    ['Wheelchair', 'furniture', 'chair', 'Mobility', 'Foldable wheelchair for patient movement inside the hospital.', 'assets/products/wheelchair.jpg'],
+    ['Attendant recliner', 'furniture', 'recliner', 'Ward', 'Comfortable seating for attendants who stay with the patient overnight.', 'assets/products/visitor-recliner.jpg', 1],
+    ['Electric hospital bed', 'bed', 'bed', 'Hospital bed', 'Powered positioning for everyday patient care in general wards and inpatient rooms.', ''],
+    ['Manual hospital bed', 'bed', 'bed', 'Hospital bed', 'Hand-operated adjustment supports patient positioning across wards and step-down care areas.', ''],
+    ['Fowler hospital bed', 'bed', 'bed', 'Hospital bed', 'Adjustable Fowler-style positioning supports reclining and seated patient care in clinical wards.', ''],
+    ['Medical instrument trolley', 'furniture', 'trolley', 'Clinical furniture', 'Mobile trolley space helps keep instruments organized and close to clinical work areas.', ''],
+    ['Hospital stool', 'furniture', 'chair', 'Clinical furniture', 'Compact seating for clinicians in examination, treatment and patient-care spaces.', ''],
+    ['Medical storage cabinet', 'furniture', 'locker', 'Clinical furniture', 'Enclosed storage for organizing supplies in wards, treatment rooms and clinical areas.', ''],
+    ['Patient ward furniture', 'furniture', 'table', 'Ward', 'Practical bedside furniture options help support patient comfort and everyday ward routines.', ''],
+    ['Emergency crash cart', 'furniture', 'trolley', 'Critical care', 'Mobile emergency cart format keeps response supplies together and accessible to care teams.', ''],
+    ['ICU support furniture', 'furniture', 'locker', 'Critical care', 'Bedside storage and support furniture help organize intensive care patient spaces.', ''],
+    ['Patient examination equipment', 'furniture', 'couch', 'Examination', 'Examination furniture and support equipment for routine assessments in clinical rooms.', '']
+  ];
+
+  var grid = document.getElementById('grid');
+  grid.innerHTML = P.map(function (p, i) {
+    var img = p[5] ? '<img src="' + p[5] + '" alt="' + p[0] + '" loading="lazy" onerror="this.remove()">' : '';
+    return '<article class="card rv' + (p[6] ? ' wide' : '') + '" data-cat="' + p[1] + '" style="--d:' + (i % 3) * 90 + 'ms">'
+      + '<button type="button" class="media" data-i="' + i + '" aria-label="View ' + p[0] + ' larger">'
+      + '<svg class="ico" aria-hidden="true"><use href="#i-' + p[2] + '"/></svg>' + img
+      + '<span class="chip">' + p[3] + '</span><span class="view" aria-hidden="true">View</span></button>'
+      + '<div class="body"><h3>' + p[0] + '</h3><p>' + p[4] + '</p>'
+      + '<div class="foot"><a href="contact.html#enquiry">Enquire about this</a><span class="tbc">Specs to confirm</span></div></div></article>';
+  }).join('');
+
+  var cards = Array.prototype.slice.call(grid.children);
+  var count = document.getElementById('count');
+  var filterBtns = document.querySelectorAll('.filters button');
+  function applyFilter(f) {
+    var n = 0;
+    cards.forEach(function (c) {
+      var show = f === 'all' || c.dataset.cat === f;
+      if (show) n++;
+      c.hidden = !show;
+    });
+    count.textContent = 'Showing ' + n + ' of ' + cards.length + ' products';
+  }
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      filterBtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      applyFilter(b.dataset.f);
+    });
+  });
+  applyFilter('all');
+
+  /* ---------- Image viewer ---------- */
+  var lb = document.getElementById('lightbox'), lbFrame = document.getElementById('lbFrame');
+  var lbTitle = document.getElementById('lbTitle'), lastFocus = null;
+  function openLb(i) {
+    var p = P[i];
+    lastFocus = document.activeElement;
+    lbFrame.innerHTML = p[5]
+      ? '<img src="' + p[5] + '" alt="' + p[0] + '" onerror="this.remove()">'
+      : '<svg class="ico" aria-hidden="true"><use href="#i-' + p[2] + '"/></svg>';
+    lbTitle.textContent = p[0];
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.getElementById('lbClose').focus();
+  }
+  function closeLb() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    if (lastFocus) lastFocus.focus();
+  }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.media');
+    if (b) openLb(+b.dataset.i);
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+
+  /* ---------- Showcase ---------- */
+  var T = [
+    ['Hospital bed', 'bed', 'Backrest and knee rest rise in turn, then the whole deck lifts to working height.'],
+    ['Overbed table', 'table', 'The tabletop glides down to bed height, holds, and rises again on its column.'],
+    ['Examination couch', 'couch', 'The headrest tilts, then a step slides out from beneath for easy access.'],
+    ['Patient trolley', 'trolley', 'The side rail folds down for transfer, then lifts back up for safe transport.'],
+    ['Bedside locker', 'locker', 'The drawer slides out, keeps belongings within reach, and closes again.'],
+    ['Wheelchair', 'chair', 'Large rear wheels roll the chair forward, pause, and roll it back.']
+  ];
+  var tabsBox = document.getElementById('tabs'), stageIco = document.getElementById('stageIco');
+  var stageTag = document.getElementById('stageTag'), stageCap = document.getElementById('stageCap');
+  var userPicked = false, current = 0;
+
+  tabsBox.innerHTML = T.map(function (t, i) {
+    return '<button type="button" class="tab' + (i === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">'
+      + '<span><strong>' + t[0] + '</strong><p>' + t[2] + '</p></span>'
+      + '<svg class="mini" viewBox="0 0 200 140" aria-hidden="true"><use href="#i-' + t[1] + '"/></svg>'
+      + '<i class="bar"></i></button>';
+  }).join('');
+  stageCap.textContent = T[0][2];
+
+  function show(i) {
+    current = i;
+    var t = T[i];
+    tabsBox.querySelectorAll('.tab').forEach(function (b, n) {
+      var on = n === i;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+      var bar = b.querySelector('.bar');
+      if (on) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    });
+    stageIco.querySelector('use').setAttribute('href', '#i-' + t[1]);
+    stageTag.textContent = t[0];
+    stageCap.textContent = t[2];
+    if (!reduce) { stageIco.classList.remove('swap'); void stageIco.getBoundingClientRect(); stageIco.classList.add('swap'); }
+  }
+  tabsBox.addEventListener('click', function (e) {
+    var b = e.target.closest('.tab');
+    if (!b) return;
+    userPicked = true;
+    tabsBox.classList.remove('auto');
+    show(+b.dataset.i);
+  });
+  tabsBox.querySelectorAll('.bar').forEach(function (bar) {
+    bar.addEventListener('animationend', function () {
+      if (!userPicked) show((current + 1) % T.length);
+    });
+  });
+  if (reduce) { tabsBox.classList.remove('auto'); }
+  else if ('IntersectionObserver' in window) {
+    tabsBox.classList.add('paused');
+    new IntersectionObserver(function (es) {
+      tabsBox.classList.toggle('paused', !es[0].isIntersecting);
+    }, { threshold: 0.3 }).observe(document.getElementById('motion'));
+  }
+
+  /* ---------- Featured pinned carousel ---------- */
+  (function () {
+    if (reduce) return;
+    var FEAT = [
+      ['Electric ICU bed', 'bed', 'Critical care', 'Multi-position electric bed for intensive care, with powered height and backrest adjustment.', 'assets/products/icu-bed.jpg', '#0B203A', '#D9B06A'],
+      ['Patient trolley', 'trolley', 'Transfer', 'Stretcher trolley with side rails for moving patients between departments.', 'assets/products/patient-trolley.jpg', '#B8863A', '#0B203A'],
+      ['Examination couch', 'couch', 'Clinic', 'Firm, easy-clean couch with adjustable headrest for consultation and examination rooms.', 'assets/products/examination-couch.jpg', '#FBF8F3', '#0B203A'],
+      ['Bedside locker', 'locker', 'Ward', 'Storage for personal belongings, within easy reach of the patient.', 'assets/products/bedside-locker.jpg', '#263747', '#D9B06A']
+    ];
+    var sec = document.getElementById('featured');
+    var stage = document.getElementById('featStage'), prog = document.getElementById('featProg');
+    var nm = document.getElementById('featName'), cat = document.getElementById('featCat'), desc = document.getElementById('featDesc');
+    var cue = sec.querySelector('.feat-cue');
+    var N = FEAT.length, active = -1, ticking = false;
+
+    FEAT.forEach(function (p) {
+      var img = '<img src="' + p[4] + '" alt="" loading="lazy" onerror="this.remove()">';
+      stage.insertAdjacentHTML('beforeend',
+        '<div class="feat-item" aria-hidden="true"><div class="feat-card" style="background:' + p[5] + ';color:' + p[6] + '">'
+        + '<svg class="ico" aria-hidden="true"><use href="#i-' + p[1] + '"/></svg>' + img
+        + '<span class="feat-label">' + p[0] + '</span></div>'
+        + '<a class="feat-pill" href="#range" tabindex="-1">Discover the product</a></div>');
+      prog.insertAdjacentHTML('beforeend', '<span></span>');
+    });
+    var items = Array.prototype.slice.call(stage.children);
+
+    function setText(i) {
+      nm.textContent = FEAT[i][0];
+      cat.textContent = FEAT[i][2];
+      desc.textContent = FEAT[i][3];
+      nm.classList.remove('rise'); void nm.offsetWidth; nm.classList.add('rise');
+    }
+
+    function update() {
+      var r = sec.getBoundingClientRect();
+      var total = sec.offsetHeight - window.innerHeight;
+      var p = Math.min(1, Math.max(0, -r.top / total));
+      var f = p * (N - 1);
+
+      items.forEach(function (el, i) {
+        var d = i - f, a = Math.abs(d);
+        el.style.transform = 'translate(-50%,-50%) translateX(' + (d * 36).toFixed(2) + 'vw) translateZ(' + (-a * 120).toFixed(0) + 'px) rotateY(' + (-d * 22).toFixed(2) + 'deg) rotate(' + (-d * 6).toFixed(2) + 'deg) scale(' + (1 - Math.min(a, 1) * .28).toFixed(3) + ')';
+        el.style.opacity = Math.max(0, 1 - Math.max(0, a - .9) * 2.2).toFixed(3);
+        el.style.zIndex = 20 - Math.round(a * 10);
+        el.classList.toggle('on', a < .5);
+      });
+
+      var idx = Math.round(f);
+      if (idx !== active) { active = idx; setText(idx); }
+
+      Array.prototype.forEach.call(prog.children, function (s, i) {
+        s.style.setProperty('--f', Math.min(1, Math.max(0, f - i + 1)).toFixed(3));
+      });
+      cue.style.opacity = p > .02 ? 0 : 1;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ---------- Reveal on scroll ---------- */
+  var targets = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries, obs) {
+      var k = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        if (en.target.classList.contains('card')) en.target.style.setProperty('--d', (k++ % 4) * 110 + 'ms');
+        en.target.classList.add('in');
+        obs.unobserve(en.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  } else {
+    targets.forEach(function (t) { t.classList.add('in'); });
+  }
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services | CG INFRA</title>
+<meta name="claude:search" content="Services page preview for CG INFRA, a healthcare infrastructure and hospital equipment company. A scroll-drawn building cross-section shows planning, construction, equipment and maintenance stages, with a room explorer, equipment table, process steps and enquiry form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B203A;
+  --slate:#263747;
+  --gold:#D7AC50;
+  --gold-soft:#E8C77F;
+  --gold-deep:#8A6A24;
+  --paper:#F4F6F8;
+  --muted:#5B6B7C;
+  --line:rgba(11,32,58,.14);
+  --serif:"Newsreader", Georgia, serif;
+  --sans:"IBM Plex Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--paper);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto}
+section{position:relative;padding:clamp(90px,11vw,150px) clamp(20px,5vw,72px)}
+.label{font-size:13px;color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.label::before{content:"";width:28px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,58px);line-height:1.1;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--gold-deep)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,72px);color:#fff;transition:background .4s,padding .4s,box-shadow .4s}
+.nav.scrolled{background:rgba(11,32,58,.94);backdrop-filter:blur(10px);padding:12px clamp(20px,5vw,72px);box-shadow:0 1px 0 rgba(215,172,80,.25)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.14em;font-size:14px}
+.brand svg{width:36px;height:36px}
+.nav-links{display:flex;gap:34px;font-size:14px}
+.nav-links a{position:relative;padding:4px 0;opacity:.85;transition:opacity .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--gold);transition:width .4s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{opacity:1}
+.nav-links a:hover::after,.nav-links a[aria-current="page"]::after{width:100%}
+.nav-cta{border:1px solid var(--gold);color:var(--gold);padding:10px 20px;font-size:13px;transition:background .3s,color .3s}
+.nav-cta:hover{background:var(--gold);color:var(--navy)}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--paper);padding:0;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;overflow:hidden}
+.hero-copy{padding:clamp(140px,18vh,180px) clamp(20px,5vw,72px) clamp(60px,8vh,90px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;position:relative;z-index:2}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,6vw,92px);line-height:1;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--gold-deep)}
+.hero .lede{margin-top:26px;max-width:46ch;font-size:17px;color:var(--slate);font-weight:300}
+.stage-index{border-top:1px solid var(--line)}
+.stage-index a{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px;transition:padding-left .5s cubic-bezier(.2,.7,.2,1)}
+.stage-index a:hover{padding-left:12px;color:var(--gold-deep)}
+.stage-index small{font-family:var(--serif);font-size:18px;color:var(--muted)}
+.stage-index span:last-child{color:var(--muted);font-size:13px}
+.hero-art{background:var(--navy);position:relative;display:grid;place-items:center;overflow:hidden}
+.hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(215,172,80,.22),transparent 55%)}
+.hero-art svg{width:min(92%,640px);height:auto;position:relative}
+.plan path,.plan rect,.plan circle{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 3s ease forwards}
+.plan .thin{stroke:rgba(232,199,127,.45);stroke-width:.8}
+.plan .d1{animation-delay:.3s}.plan .d2{animation-delay:.8s}.plan .d3{animation-delay:1.3s}.plan .d4{animation-delay:1.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-caption{position:absolute;left:28px;bottom:24px;color:#fff;font-size:12px;opacity:.6;letter-spacing:.04em}
+
+/* ---------- SCROLL-DRAWN SECTION ---------- */
+.draw-scroll{padding:0;height:400vh;background:var(--paper)}
+.draw-stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:7fr 5fr;align-items:center;gap:clamp(30px,5vw,80px);padding:90px clamp(20px,5vw,72px) 60px;max-width:1440px;margin:0 auto}
+.sheet{position:relative;background-color:#fff;background-image:linear-gradient(rgba(11,32,58,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(11,32,58,.06) 1px,transparent 1px);background-size:40px 40px;box-shadow:0 30px 60px -36px rgba(11,32,58,.35);padding:clamp(16px,2.5vw,36px)}
+.sheet-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.04em;margin-bottom:10px}
+.sheet svg{width:100%;height:auto}
+.sheet .ln{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pathLength:1;stroke-dasharray:1;stroke-dashoffset:1}
+.sheet .ln.gold{stroke:var(--gold-deep);stroke-width:1.8}
+.sheet .ln.thin{stroke-width:.9;opacity:.7}
+.sheet .ln.dash{stroke-dasharray:.04 .03}
+.sheet .scan{stroke:var(--gold);stroke-width:1;opacity:.85}
+.sheet .ground{stroke:var(--navy);stroke-width:2.4}
+.sheet-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+
+.stage-col{position:relative}
+.ticks{list-style:none;display:flex;gap:6px;margin-bottom:34px;border-top:1px solid var(--line);padding-top:16px}
+.ticks li{flex:1;font-size:12px;color:var(--muted);position:relative;padding-top:12px;transition:color .5s}
+.ticks li::before{content:"";position:absolute;left:0;top:-17px;width:100%;height:2px;background:var(--line);transition:background .5s}
+.ticks li.on{color:var(--navy)}
+.ticks li.on::before{background:var(--gold)}
+.stages{position:relative;min-height:420px}
+.stage{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.stage.active{opacity:1;transform:none;pointer-events:auto}
+.stage h3{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.8vw,56px);line-height:1.05;letter-spacing:-.01em}
+.stage h3 em{font-style:italic;color:var(--gold-deep)}
+.stage p.desc{margin-top:20px;font-size:17px;color:var(--slate);font-weight:300;max-width:44ch}
+.stage ul{margin-top:28px;list-style:none;border-top:1px solid var(--line)}
+.stage li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--slate)}
+.stage-count{font-size:13px;color:var(--muted);margin-bottom:14px}
+.scroll-hint{position:absolute;right:clamp(20px,5vw,72px);bottom:28px;font-size:12px;color:var(--muted)}
+
+/* ---------- FLOOR PLAN EXPLORER ---------- */
+.plan-section{background:var(--paper)}
+.plan-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+.plan-head p{max-width:40ch;color:var(--muted);font-size:16px}
+.plan-grid{display:grid;grid-template-columns:7fr 4fr;gap:clamp(30px,4vw,60px);align-items:start}
+.plan-canvas{background:#fff;padding:clamp(20px,3vw,40px);box-shadow:0 30px 60px -36px rgba(11,32,58,.35)}
+.plan-canvas svg{width:100%;height:auto}
+.room{fill:rgba(11,32,58,.03);stroke:var(--navy);stroke-width:1.4;cursor:pointer;transition:fill .35s ease}
+.room:hover,.room:focus{fill:rgba(215,172,80,.22);outline:none}
+.room.active{fill:var(--gold)}
+.room-label{font-family:var(--sans);font-size:12px;fill:var(--muted);pointer-events:none}
+.room-wall{fill:none;stroke:var(--navy);stroke-width:4}
+.plan-detail{position:sticky;top:120px;background:var(--navy);color:#fff;padding:clamp(28px,3vw,44px)}
+.plan-detail .k{font-size:13px;color:var(--gold)}
+.plan-detail h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3vw,42px);margin-top:12px;line-height:1.1}
+.plan-detail p{margin-top:16px;font-size:15px;opacity:.82;font-weight:300}
+.plan-detail dl{margin-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.plan-detail dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+.plan-detail dt{opacity:.6}
+.plan-detail dd{font-weight:500}
+.tbc{font-size:11px;padding:2px 8px;border:1px solid rgba(215,172,80,.7);color:var(--gold);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.plan-hint{font-size:13px;color:var(--muted);margin-top:18px}
+
+/* ---------- EQUIPMENT SPEC SHEET ---------- */
+.equip{background:#fff}
+.spec{width:100%;border-collapse:collapse;margin-top:12px}
+.spec th{font-size:12px;font-weight:500;color:var(--muted);text-align:left;padding:0 20px 14px 0;border-bottom:1px solid var(--navy);letter-spacing:.02em}
+.spec td{padding:26px 20px 26px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px;color:var(--slate);transition:background .4s ease}
+.spec td:first-child{font-family:var(--serif);font-size:clamp(20px,2vw,26px);color:var(--navy);font-weight:400;width:30%;transition:padding .5s cubic-bezier(.2,.7,.2,1)}
+.spec tbody tr:hover td{background:linear-gradient(90deg,rgba(215,172,80,.12),transparent)}
+.spec tbody tr:hover td:first-child{padding-left:14px}
+.spec-note{margin-top:28px;font-size:14px;color:var(--muted)}
+
+/* ---------- PROCESS ---------- */
+.process{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-top:72px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:0;top:14px;height:1px;width:0;background:var(--gold);transition:width 2.4s ease}
+.steps.in::after{width:100%}
+.step{padding-right:28px;position:relative}
+.step .dot{width:29px;height:29px;border:1px solid var(--navy);background:var(--paper);display:grid;place-items:center;font-size:12px;position:relative;z-index:1;margin-bottom:28px}
+.step h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:10px}
+.step p{font-size:14px;color:var(--muted);max-width:26ch}
+
+/* ---------- COMMITMENTS ---------- */
+.commit{background:var(--navy);color:#fff;overflow:hidden}
+.commit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.commit h2{color:#fff}
+.commit h2 em{color:var(--gold-soft)}
+.commit-list{border-top:1px solid rgba(255,255,255,.16)}
+.commit-list div{padding:26px 0;border-bottom:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline}
+.commit-list strong{font-family:var(--serif);font-weight:300;font-size:26px}
+.commit-list span{font-size:13px;color:var(--gold-soft)}
+.commit-list p{grid-column:1/-1;font-size:14px;opacity:.7;margin-top:4px}
+
+/* ---------- ENQUIRY FORM ---------- */
+.enquiry{background:var(--gold);color:var(--navy)}
+.enq-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,100px);align-items:start}
+.enq-grid p.intro{margin-top:22px;font-size:17px;max-width:40ch}
+.enq-grid .note{margin-top:30px;font-size:13px;opacity:.8}
+form.enq{background:var(--navy);color:#fff;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;opacity:.8}
+.field input,.field select,.field textarea{font:inherit;font-size:15px;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.35);padding:10px 0;outline:none;transition:border-color .3s}
+.field select option{color:var(--navy)}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--gold)}
+.field textarea{resize:vertical;min-height:90px}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.4)}
+.submit{grid-column:1/-1;margin-top:8px;display:flex;justify-content:space-between;align-items:center;padding:22px 26px;background:var(--gold);color:var(--navy);font-size:15px;font-weight:500;transition:background .3s}
+.submit:hover{background:var(--gold-soft)}
+.submit span:last-child{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.submit:hover span:last-child{transform:translateX(6px)}
+.form-note{grid-column:1/-1;font-size:12px;opacity:.6}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--navy);color:#fff;padding:90px clamp(20px,5vw,72px) 36px}
+.foot-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:44px}
+.foot-grid h5{font-size:12px;letter-spacing:.06em;color:var(--gold);font-weight:500;margin-bottom:18px}
+.foot-grid ul{list-style:none}
+.foot-grid li{margin-bottom:10px;font-size:14px;opacity:.8}
+.foot-grid li a:hover{color:var(--gold)}
+.foot-big{font-family:var(--serif);font-size:clamp(28px,2.8vw,38px);font-weight:300;line-height:1.2}
+.foot-base{max-width:1280px;margin:70px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;opacity:.6}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:420px}
+  .plan-grid,.commit-grid,.enq-grid{grid-template-columns:1fr}
+  .plan-detail{position:static}
+  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
+  .steps::before,.steps::after{display:none}
+  .nav-links{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .draw-scroll{height:300vh}
+  .draw-stick{grid-template-columns:1fr;gap:24px;padding-top:86px;padding-bottom:24px;align-content:center}
+  .scroll-hint{display:none}
+}
+@media (max-width:640px){
+  .stage-index a{grid-template-columns:50px 1fr}
+  .stage-index span:last-child{display:none}
+  .spec thead{display:none}
+  .spec,.spec tbody,.spec tr,.spec td{display:block;width:100%}
+  .spec tr{border-bottom:1px solid var(--line);padding:18px 0}
+  .spec td{border:0;padding:4px 0}
+  .spec td:first-child{width:auto}
+  .spec td:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);letter-spacing:.04em}
+  form.enq{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .stages{min-height:380px}
+  .ticks li{font-size:11px}
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+  .plan path,.plan rect,.plan circle{stroke-dashoffset:0}
+  .steps::after{width:100%}
+  .draw-scroll{height:auto;padding:clamp(90px,11vw,150px) clamp(20px,5vw,72px)}
+  .draw-stick{position:relative;height:auto}
+  .stage{position:relative;opacity:1;transform:none;margin-bottom:40px}
+  .stages{min-height:0}
+  .stage:not(:first-child){border-top:1px solid var(--line);padding-top:40px}
+  .ticks{display:none}
+  .sheet .ln{stroke-dashoffset:0 !important}
+  .sheet .scan{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="CG INFRA home">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <rect x="1" y="1" width="34" height="34" fill="none" stroke="#D7AC50" stroke-width="1"/>
+      <path d="M10 26 L10 10 L26 10" fill="none" stroke="#D7AC50" stroke-width="2"/>
+      <path d="M16 26 L26 26 L26 16" fill="none" stroke="#fff" stroke-width="1.2"/>
+    </svg>
+    CG INFRA
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#top">Home</a>
+    <a href="#">About</a>
+    <a href="#top" aria-current="page">Services</a>
+    <a href="#equipment">Equipment</a>
+    <a href="#">Projects</a>
+    <a href="#enquiry">Contact</a>
+  </nav>
+  <a href="#enquiry" class="nav-cta">Enquire</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-copy">
+    <div>
+      <p class="label">Services</p>
+      <h1>Four stages, <em>one</em> hospital that works from day one</h1>
+      <p class="lede">From the first floor plan to the final service visit, CG INFRA handles the infrastructure and equipment that a healthcare facility depends on. [Service list to be confirmed]</p>
+    </div>
+    <nav class="stage-index" aria-label="Service stages">
+      <a href="#plan"><small>Plan</small><span>Medical infrastructure design</span><span>&#8594;</span></a>
+      <a href="#plan"><small>Build</small><span>Installation and fit-out</span><span>&#8594;</span></a>
+      <a href="#plan"><small>Equip</small><span>Hospital equipment supply</span><span>&#8594;</span></a>
+      <a href="#plan"><small>Maintain</small><span>Service and support</span><span>&#8594;</span></a>
+    </nav>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg class="plan" viewBox="0 0 560 560">
+      <rect x="40" y="40" width="480" height="480" class="d1"/>
+      <path class="d1" d="M40 200 H300 M300 40 V200 M300 200 V520 M160 200 V360 H40"/>
+      <path class="thin d2" d="M40 280 H160 M300 340 H520 M420 200 V340 M420 340 V520"/>
+      <rect class="d3" x="330" y="230" width="90" height="70"/>
+      <circle class="d3" cx="170" cy="120" r="48"/>
+      <path class="thin d4" d="M80 440 H240 M80 470 H200 M360 380 H480"/>
+    </svg>
+    <span class="hero-caption">Typical floor plan, illustrative only</span>
+  </div>
+</section>
+
+<!-- SCROLL-DRAWN BUILDING SECTION -->
+<section class="draw-scroll" id="plan">
+  <div class="draw-stick">
+
+    <div class="sheet" aria-hidden="true">
+      <div class="sheet-meta"><span>CG INFRA &middot; Typical hospital wing</span><span>Section A-A &middot; Illustrative</span></div>
+      <svg viewBox="0 0 800 560" fill="none">
+        <!-- Stage 1: Plan -->
+        <g id="s1">
+          <path class="ln" pathLength="1" d="M60 180 H740"/>
+          <path class="ln" pathLength="1" d="M60 300 H740"/>
+          <path class="ln" pathLength="1" d="M60 420 H740"/>
+          <path class="ln" pathLength="1" d="M60 180 V420 M740 180 V420"/>
+          <path class="ln thin" pathLength="1" d="M250 180 V300 M470 300 V420 M330 300 V420 M600 180 V300"/>
+          <path class="ln thin dash" pathLength="1" d="M60 240 H250 M250 360 H470"/>
+        </g>
+        <!-- Stage 2: Build -->
+        <g id="s2">
+          <path class="ln gold" pathLength="1" d="M40 110 H760 M40 120 H760"/>
+          <path class="ln" pathLength="1" d="M160 120 V420 M400 120 V420 M640 120 V420"/>
+          <path class="ln thin" pathLength="1" d="M90 200 H710 M90 320 H710"/>
+          <path class="ln thin" pathLength="1" d="M120 250 H700 M120 370 H700"/>
+        </g>
+        <!-- Stage 3: Equip -->
+        <g id="s3">
+          <circle class="ln gold" pathLength="1" cx="200" cy="240" r="34"/>
+          <circle class="ln thin" pathLength="1" cx="200" cy="240" r="18"/>
+          <path class="ln gold" pathLength="1" d="M500 220 H580 V260 H500 Z"/>
+          <path class="ln thin" pathLength="1" d="M540 260 V300 M520 300 H560"/>
+          <path class="ln gold" pathLength="1" d="M300 390 H400 V360 H300 Z"/>
+          <path class="ln thin" pathLength="1" d="M660 200 V240 M640 240 H680"/>
+        </g>
+        <!-- Stage 4: Maintain -->
+        <g id="s4">
+          <circle class="ln gold" pathLength="1" cx="690" cy="70" r="26"/>
+          <path class="ln gold" pathLength="1" d="M678 70 L688 80 L704 62"/>
+          <path class="ln thin dash" pathLength="1" d="M690 96 V120"/>
+          <path class="ln thin" pathLength="1" d="M110 150 L140 130 M130 130 H140 V140"/>
+        </g>
+        <path class="ground" d="M40 470 H760"/>
+        <line class="scan" id="scan" x1="60" y1="60" x2="60" y2="500"/>
+      </svg>
+      <div class="sheet-foot"><span>Scale not shown</span><span id="sheet-stage">Plan</span></div>
+    </div>
+
+    <div class="stage-col">
+      <p class="stage-count" id="count">01 / 04</p>
+      <ol class="ticks" id="ticks">
+        <li class="on">Plan</li><li>Build</li><li>Equip</li><li>Maintain</li>
+      </ol>
+      <div class="stages">
+        <div class="stage active" data-stage="0">
+          <h3>Designed around how <em>patients</em> move</h3>
+          <p class="desc">Planning starts with clinical workflow, not drawings. We map patient, staff and supply routes, then lay out rooms, corridors and future expansion.</p>
+          <ul>
+            <li>Ward, ICU, OT and diagnostic area planning</li>
+            <li>Phased planning for live hospitals</li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="1">
+          <h3>Built to clinical <em>standards</em>, not just codes</h3>
+          <p class="desc">Structure, ducts and services are coordinated around sterile zones, infection control and equipment loads, then delivered by a supervised site team.</p>
+          <ul>
+            <li>Civil and interior fit-out for healthcare spaces</li>
+            <li>Electrical, medical gas and HVAC installation</li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="2">
+          <h3>The right equipment, <em>specified</em> for the room</h3>
+          <p class="desc">Diagnostic, imaging, operation theatre and patient-care equipment, matched to the space, power load and the clinical team that will use it.</p>
+          <ul>
+            <li>Specification and vendor comparison</li>
+            <li>Delivery, positioning and installation, with training at handover</li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="3">
+          <h3>Running <em>without</em> interruption</h3>
+          <p class="desc">Preventive maintenance, calibration and a clear route for breakdown support keep equipment available when clinical teams need it.</p>
+          <ul>
+            <li>Preventive maintenance and calibration schedules</li>
+            <li>Breakdown support with agreed response times</li>
+          </ul>
+        </div>
+      </div>
+      <p class="scroll-hint">Scroll to draw the building</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FLOOR PLAN EXPLORER -->
+<section class="plan-section" id="rooms">
+  <div class="wrap">
+    <div class="plan-head reveal">
+      <div>
+        <p class="label">Hospital areas</p>
+        <h2>Select a room, <em>see</em> what it needs</h2>
+      </div>
+      <p>An illustrative layout. Requirements shown are a preview and will be checked against each facility brief.</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-canvas reveal">
+        <svg viewBox="0 0 640 460" role="group" aria-label="Illustrative hospital floor plan">
+          <rect class="room-wall" x="20" y="20" width="600" height="420" fill="none"/>
+          <rect class="room" id="r1" data-room="ot" tabindex="0" x="30" y="30" width="190" height="180"/>
+          <rect class="room" id="r2" data-room="icu" tabindex="0" x="230" y="30" width="170" height="180"/>
+          <rect class="room" id="r3" data-room="imaging" tabindex="0" x="410" y="30" width="200" height="180"/>
+          <rect class="room" id="r4" data-room="ward" tabindex="0" x="30" y="220" width="250" height="210"/>
+          <rect class="room" id="r5" data-room="lab" tabindex="0" x="290" y="220" width="150" height="100"/>
+          <rect class="room" id="r6" data-room="sterile" tabindex="0" x="450" y="220" width="160" height="100"/>
+          <rect class="room" id="r7" data-room="pharmacy" tabindex="0" x="290" y="330" width="320" height="100"/>
+          <text class="room-label" x="48" y="56">Operation theatre</text>
+          <text class="room-label" x="248" y="56">ICU</text>
+          <text class="room-label" x="428" y="56">Imaging</text>
+          <text class="room-label" x="48" y="246">Patient ward</text>
+          <text class="room-label" x="308" y="246">Laboratory</text>
+          <text class="room-label" x="468" y="246">Sterile store</text>
+          <text class="room-label" x="308" y="356">Pharmacy and supply</text>
+        </svg>
+      </div>
+
+      <aside class="plan-detail reveal" id="detail" aria-live="polite">
+        <p class="k">Selected area</p>
+        <h3 id="d-title">Operation theatre</h3>
+        <p id="d-desc">Sterile surgical environment with controlled airflow, medical gas and power supply.</p>
+        <dl>
+          <div><dt>Key systems</dt><dd id="d-sys">Laminar airflow, medical gas</dd></div>
+          <div><dt>Equipment</dt><dd id="d-eq">Surgical lights, anaesthesia unit</dd></div>
+          <div><dt>Standards</dt><dd>Infection control <span class="tbc">TO CONFIRM</span></dd></div>
+        </dl>
+        <p class="plan-hint">Click any room in the plan to update this panel.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPMENT SPEC SHEET -->
+<section class="equip" id="equipment">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:56px">
+      <p class="label">Equipment supply</p>
+      <h2>What we supply, <em>and where</em> it goes</h2>
+    </div>
+    <table class="spec reveal">
+      <thead>
+        <tr><th>Category</th><th>Typical equipment</th><th>Used in</th><th>Brand partners</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Diagnostic imaging</td><td data-label="Typical equipment">X-ray, ultrasound, CT and MRI systems</td><td data-label="Used in">Radiology, emergency</td><td data-label="Brand partners">[To confirm]</td></tr>
+        <tr><td>Patient monitoring</td><td data-label="Typical equipment">Multi-parameter monitors, central stations</td><td data-label="Used in">ICU, wards, OT</td><td data-label="Brand partners">[To confirm]</td></tr>
+        <tr><td>Operation theatre</td><td data-label="Typical equipment">Surgical lights, tables, anaesthesia units</td><td data-label="Used in">Operation theatres</td><td data-label="Brand partners">[To confirm]</td></tr>
+        <tr><td>Laboratory</td><td data-label="Typical equipment">Analysers, centrifuges, biosafety cabinets</td><td data-label="Used in">Pathology, labs</td><td data-label="Brand partners">[To confirm]</td></tr>
+        <tr><td>Sterilisation</td><td data-label="Typical equipment">Autoclaves, washers, sterile storage</td><td data-label="Used in">CSSD, sterile store</td><td data-label="Brand partners">[To confirm]</td></tr>
+        <tr><td>Patient care</td><td data-label="Typical equipment">Beds, stretchers, infusion and suction units</td><td data-label="Used in">Wards, ICU</td><td data-label="Brand partners">[To confirm]</td></tr>
+      </tbody>
+    </table>
+    <p class="spec-note">Equipment categories are a preview. The final product range and manufacturer partners will be confirmed before publication.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">How a project runs</p>
+      <h2>Five steps from <em>brief</em> to handover</h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step reveal"><div class="dot">1</div><h3>Brief</h3><p>Understand clinical needs, budget and timeline.</p></div>
+      <div class="step reveal"><div class="dot">2</div><h3>Site survey</h3><p>Measure, assess utilities and record existing conditions.</p></div>
+      <div class="step reveal"><div class="dot">3</div><h3>Design and approval</h3><p>Layouts, specifications and sign-off from the client.</p></div>
+      <div class="step reveal"><div class="dot">4</div><h3>Install and commission</h3><p>Supervised works, testing and safety checks.</p></div>
+      <div class="step reveal"><div class="dot">5</div><h3>Handover and support</h3><p>Training, documents and an agreed service plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITMENTS -->
+<section class="commit">
+  <div class="wrap commit-grid">
+    <div class="reveal">
+      <p class="label" style="color:rgba(255,255,255,.7)">Our commitments</p>
+      <h2>Clear service levels, <em>agreed</em> before work starts</h2>
+      <p style="margin-top:22px;opacity:.75;max-width:44ch;font-weight:300">Response times and support coverage will be set out in each contract. The figures below are placeholders.</p>
+    </div>
+    <div class="commit-list reveal">
+      <div><strong>[00] hrs</strong><span>TO CONFIRM</span><p>Target response time for breakdown calls</p></div>
+      <div><strong>[00]%</strong><span>TO CONFIRM</span><p>Planned maintenance completed on schedule</p></div>
+      <div><strong>[00]</strong><span>TO CONFIRM</span><p>Engineers available for site support</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section class="enquiry" id="enquiry">
+  <div class="wrap enq-grid">
+    <div class="reveal">
+      <p class="label" style="color:var(--navy)">Start a project</p>
+      <h2>Tell us what the <em>facility</em> needs</h2>
+      <p class="intro">Share a few details and our team will get back with the next steps.</p>
+      <p class="note">Contact details and response times will be confirmed by CG INFRA before launch.</p>
+    </div>
+    <form class="enq reveal" onsubmit="event.preventDefault();this.querySelector('.submit span').textContent='Enquiry noted (preview only)';">
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" type="text" placeholder="Your name" autocomplete="name" required></div>
+      <div class="field"><label for="f-org">Hospital or organisation</label><input id="f-org" type="text" placeholder="Organisation name" autocomplete="organization"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" placeholder="name@organisation.com" autocomplete="email" required></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" placeholder="Phone number" autocomplete="tel"></div>
+      <div class="field full"><label for="f-service">Service of interest</label>
+        <select id="f-service">
+          <option>Infrastructure planning</option>
+          <option>Build and fit-out</option>
+          <option>Equipment supply</option>
+          <option>Maintenance and support</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field full"><label for="f-msg">Project details</label><textarea id="f-msg" placeholder="Facility type, location, timeline and any key requirements"></textarea></div>
+      <button type="submit" class="submit"><span>Send enquiry</span><span aria-hidden="true">&#8594;</span></button>
+      <p class="form-note">This form is a preview. It does not send data yet.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <p class="foot-big">CG INFRA</p>
+      <p style="margin-top:18px;font-size:14px;opacity:.7;max-width:34ch">Healthcare infrastructure and hospital equipment. [Full legal name and scope to be confirmed]</p>
+    </div>
+    <div>
+      <h5>Company</h5>
+      <ul><li><a href="#">Home</a></li><li><a href="#">About</a></li><li><a href="#">Leadership</a></li><li><a href="#">Careers</a></li></ul>
+    </div>
+    <div>
+      <h5>Services</h5>
+      <ul><li><a href="#plan">Infrastructure</a></li><li><a href="#equipment">Equipment</a></li><li><a href="#plan">Installation</a></li><li><a href="#plan">Maintenance</a></li></ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul><li>[Address to be added]</li><li>[Phone to be added]</li><li>[Email to be added]</li></ul>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>&copy; 2026 CG INFRA. All rights reserved.</span>
+    <span>Privacy &middot; Terms</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var sec=document.getElementById('plan');
+  var scan=document.getElementById('scan');
+  var stageEls=document.querySelectorAll('.stage');
+  var tickEls=document.querySelectorAll('#ticks li');
+  var countEl=document.getElementById('count');
+  var sheetStage=document.getElementById('sheet-stage');
+  var names=['Plan','Build','Equip','Maintain'];
+  var groups=[
+    document.querySelectorAll('#s1 .ln'),
+    document.querySelectorAll('#s2 .ln'),
+    document.querySelectorAll('#s3 .ln'),
+    document.querySelectorAll('#s4 .ln')
+  ];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current=-1;
+
+  function clamp(v){ return v<0?0:(v>1?1:v); }
+
+  function setDraw(p){
+    // Each stage draws across its own quarter of the scroll range
+    for(var i=0;i<4;i++){
+      var lp=clamp(p*4-i);
+      var off=1-lp;
+      for(var j=0;j<groups[i].length;j++){
+        groups[i][j].style.strokeDashoffset=off;
+      }
+    }
+    // Scan line sweeps across the sheet while drawing
+    var x=60+clamp(p)*680;
+    scan.setAttribute('x1',x); scan.setAttribute('x2',x);
+    scan.style.opacity = (p>0 && p<1) ? .85 : 0;
+  }
+
+  function setStage(idx){
+    if(idx===current) return;
+    current=idx;
+    for(var i=0;i<stageEls.length;i++){ stageEls[i].classList.toggle('active', i===idx); }
+    for(var k=0;k<tickEls.length;k++){ tickEls[k].classList.toggle('on', k<=idx); }
+    countEl.textContent='0'+(idx+1)+' / 04';
+    sheetStage.textContent=names[idx];
+  }
+
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var r=sec.getBoundingClientRect();
+    var total=sec.offsetHeight-window.innerHeight;
+    var p=total>0?clamp(-r.top/total):1;
+    setDraw(p);
+    setStage(Math.min(3,Math.floor(p*4)));
+  }
+  function onScroll(){
+    nav.classList.toggle('scrolled', window.scrollY>40);
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  }
+
+  if(reduce){
+    for(var i=0;i<4;i++){ for(var j=0;j<groups[i].length;j++){ groups[i][j].style.strokeDashoffset=0; } }
+    scan.style.display='none';
+  } else {
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+  onScroll();
+
+  // Floor plan explorer
+  var rooms={
+    ot:{t:'Operation theatre',d:'Sterile surgical environment with controlled airflow, medical gas and power supply.',s:'Laminar airflow, medical gas',e:'Surgical lights, anaesthesia unit'},
+    icu:{t:'ICU',d:'Critical care space with continuous monitoring and dense service points at each bed.',s:'Medical gas, power backup, monitoring',e:'Ventilators, monitors, infusion systems'},
+    imaging:{t:'Imaging',d:'Shielded rooms with heavy equipment loads and precise floor and power requirements.',s:'Radiation shielding, dedicated power',e:'X-ray, ultrasound, CT or MRI'},
+    ward:{t:'Patient ward',d:'Bed spaces planned for patient dignity, staff access and easy cleaning.',s:'Nurse call, oxygen outlets, lighting',e:'Beds, monitors, suction units'},
+    lab:{t:'Laboratory',d:'Benches and extraction planned around sample flow and safety cabinets.',s:'Ventilation, drainage, power',e:'Analysers, centrifuges, cabinets'},
+    sterile:{t:'Sterile store',d:'Controlled storage with clean and dirty flow kept apart.',s:'Humidity and temperature control',e:'Autoclaves, sterile storage racks'},
+    pharmacy:{t:'Pharmacy and supply',d:'Secure storage and dispensing with controlled access and inventory tracking.',s:'Access control, temperature monitoring',e:'Refrigerators, storage units'}
+  };
+  var titleEl=document.getElementById('d-title'),descEl=document.getElementById('d-desc'),sysEl=document.getElementById('d-sys'),eqEl=document.getElementById('d-eq');
+  var roomEls=document.querySelectorAll('.room');
+  function select(el){
+    roomEls.forEach(function(r){ r.classList.remove('active'); });
+    el.classList.add('active');
+    var r=rooms[el.getAttribute('data-room')];
+    if(!r) return;
+    titleEl.textContent=r.t; descEl.textContent=r.d; sysEl.textContent=r.s; eqEl.textContent=r.e;
+  }
+  roomEls.forEach(function(el){
+    el.addEventListener('click', function(){ select(el); });
+    el.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); select(el); } });
+  });
+  select(document.getElementById('r1'));
+
+  // Reveal on scroll for regular sections
+  var targets=document.querySelectorAll('.reveal, #steps');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:0.2, rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

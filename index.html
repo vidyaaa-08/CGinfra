@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CG INFRA | Healthcare infrastructure and hospital equipment</title>
+<meta name="description" content="CG INFRA plans, builds and equips hospital infrastructure, from operation theatres and ICUs to medical gas systems and equipment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navbar-footer.css">
+<style>
+:root{
+  --navy:#0B203A;
+  --navy-2:#132D4F;
+  --navy-3:#16304F;
+  --gold:#D7AC50;
+  --gold-soft:#E8C77F;
+  --gold-deep:#8A6A24;
+  --paper:#F4F6F8;
+  --slate:#263747;
+  --muted:#5B6B7C;
+  --line:#D5DCE5;
+  --serif:"Fraunces", Georgia, serif;
+  --sans:"Manrope", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-io:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:var(--sans);background:var(--paper);color:var(--slate);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+section{position:relative;padding:clamp(90px,11vw,150px) clamp(20px,5vw,72px)}
+.wrap{max-width:1280px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.06em;color:var(--muted);margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+.dark .eyebrow{color:rgba(232,199,127,.85)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.1;color:var(--navy);letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--gold-deep)}
+.dark h2{color:#F4F6F8}
+.dark h2 em{color:var(--gold-soft)}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;font-weight:700;font-size:15px;transition:background .4s var(--ease),color .4s var(--ease),transform .5s var(--ease),border-color .4s var(--ease)}
+.btn .arr{display:inline-block;transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn-navy{background:var(--navy);color:#F4F6F8}
+.btn-navy:hover{background:var(--navy-2);transform:translateY(-2px)}
+.btn-line{border:1px solid var(--navy);color:var(--navy)}
+.btn-line:hover{background:var(--navy);color:#F4F6F8}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
+.component-error{position:fixed;z-index:200;top:8px;left:8px;right:8px;padding:12px 16px;color:#fff;background:#9c2f2f;font:600 14px var(--sans)}
+
+/* ---------- Reveal (hides only when JS runs) ---------- */
+html.js [data-reveal]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms)}
+html.js [data-reveal="left"]{transform:translateX(-44px)}
+html.js [data-reveal="scale"]{transform:scale(.92)}
+html.js [data-reveal].in{opacity:1;transform:none}
+/* After the entrance finishes, drop the transition so nothing re-animates later */
+html.js [data-reveal].settled{transition:none}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;background:var(--navy);color:#F4F6F8;display:flex;align-items:center;overflow:hidden;padding:0;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,32,58,.94) 0%,rgba(11,32,58,.82) 42%,rgba(11,32,58,.48) 100%),linear-gradient(0deg,rgba(11,32,58,.42),transparent 55%);pointer-events:none}
+.hero-copy{position:relative;z-index:2;width:100%;padding:clamp(150px,20vh,190px) clamp(20px,5vw,72px) 180px}
+.hero-kicker{color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.04em;margin-bottom:26px;opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease) .3s,transform .8s var(--ease) .3s}
+.is-ready .hero-kicker{opacity:1;transform:none}
+.hero h1{max-width:850px;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,84px);line-height:1.04;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.is-ready .w>span{transform:none}
+.hero-lede{margin-top:28px;max-width:480px;font-size:18px;line-height:1.7;color:#C5D0DE;opacity:0;transition:opacity 1s var(--ease) .9s}
+.is-ready .hero-lede{opacity:1}
+.hero-actions{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px;opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease) 1.1s,transform 1s var(--ease) 1.1s}
+.is-ready .hero-actions{opacity:1;transform:none}
+.hero-actions .btn-line{border-color:rgba(244,246,248,.5);color:#F4F6F8}
+.hero-actions .btn-line:hover{background:#F4F6F8;color:var(--navy)}
+.hero-carousel{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-carousel-track{display:flex;width:300%;height:100%;transition:transform 1.2s var(--ease-io);will-change:transform}
+.hero-slide{position:relative;flex:0 0 33.333333%;height:100%;overflow:hidden}
+.hero-slide--one{background:radial-gradient(ellipse at 72% 42%,rgba(176,197,213,.42),transparent 30%),linear-gradient(125deg,#0B203A 4%,#193652 52%,#657C91 100%)}
+.hero-slide--two{background:radial-gradient(ellipse at 74% 40%,rgba(215,172,80,.34),transparent 32%),linear-gradient(125deg,#102744 0%,#294760 55%,#788898 100%)}
+.hero-slide--three{background:radial-gradient(ellipse at 72% 44%,rgba(198,210,220,.34),transparent 30%),linear-gradient(125deg,#142B47 0%,#263747 53%,#536C7F 100%)}
+.hero-slide::before{content:"";position:absolute;top:12%;right:7%;width:48%;height:76%;border:1px solid rgba(232,199,127,.48);background-image:linear-gradient(rgba(232,199,127,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(232,199,127,.12) 1px,transparent 1px);background-size:44px 44px;box-shadow:inset 0 0 50px rgba(11,32,58,.25),0 30px 70px rgba(11,32,58,.18)}
+.hero-slide--one::before{clip-path:polygon(0 9%,13% 0,100% 0,100% 91%,83% 100%,0 100%)}
+.hero-slide--two::before{right:11%;top:10%;height:78%;transform:skewY(-6deg);clip-path:polygon(8% 0,100% 7%,100% 100%,0 91%)}
+.hero-slide--three::before{right:5%;top:15%;width:52%;height:70%;clip-path:polygon(0 0,88% 0,100% 12%,100% 100%,12% 100%)}
+.hero-slide::after{content:"";position:absolute;right:15%;bottom:18%;width:34%;height:26%;border-top:1px solid rgba(232,199,127,.48);border-right:1px solid rgba(232,199,127,.48);opacity:.8}
+.hero-slide--two::after{right:24%;bottom:20%;width:25%;height:34%;transform:skewY(8deg)}
+.hero-slide--three::after{right:10%;bottom:14%;width:40%;height:20%;transform:skewY(-5deg)}
+.hero-placeholder-label{position:absolute;right:clamp(24px,8vw,120px);bottom:clamp(130px,18vh,210px);z-index:1;padding:10px 14px;border:1px solid rgba(215,172,80,.38);background:rgba(11,32,58,.72);color:#E8C77F;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+.hero-wave{position:absolute;left:0;bottom:-1px;width:200%;height:clamp(70px,9vw,130px);z-index:4;pointer-events:none;animation:wave 16s linear infinite}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- Image slots (shared) ---------- */
+.slot{position:relative;overflow:hidden}
+.slot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform 1.2s var(--ease)}
+.slot > span{position:relative;z-index:2}
+.slot::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(11,32,58,.4),transparent 55%);pointer-events:none}
+.zoomable{cursor:zoom-in}
+.zoomable:hover .slot-img{transform:scale(1.05)}
+.zoom-tag{position:absolute;top:16px;right:16px;z-index:3;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.08em;padding:7px 11px;opacity:0;transform:translateY(-6px);transition:opacity .4s var(--ease),transform .4s var(--ease);pointer-events:none}
+.zoomable:hover .zoom-tag,.zoomable:focus-visible .zoom-tag{opacity:1;transform:none}
+
+/* ---------- INTRO: architectural grid + elevation background ---------- */
+.intro{
+  background-color:#EEF0F2;
+  background-image:
+    radial-gradient(900px 520px at 90% 8%,rgba(232,214,166,.30),transparent 62%),
+    radial-gradient(760px 460px at 4% 98%,rgba(11,32,58,.07),transparent 64%),
+    linear-gradient(165deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 52%);
+  overflow:hidden;
+  isolation:isolate;
+}
+/* Architectural grid, faded toward the edges and slowly drifting */
+.intro::before{
+  content:"";position:absolute;inset:-80px;z-index:-2;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(11,32,58,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(11,32,58,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 82%);
+          mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 82%);
+  animation:intro-grid-drift 26s linear infinite;
+}
+@keyframes intro-grid-drift{to{background-position:56px 56px}}
+
+/* Building elevation, champagne-gold detailing and layered outlines */
+.intro::after{
+  content:"";position:absolute;right:-4%;bottom:-6%;z-index:-1;pointer-events:none;
+  width:min(64vw,920px);aspect-ratio:900/600;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600' fill='none' stroke-width='1.2'%3E%3Ccircle stroke='%230B203A' stroke-opacity='.1' cx='120' cy='110' r='56'/%3E%3Cpath stroke='%230B203A' stroke-opacity='.16' d='M40 560V210H250V130H470V210H700V560'/%3E%3Cpath stroke='%230B203A' stroke-opacity='.12' d='M0 560H900'/%3E%3Cpath stroke='%23B8934A' stroke-opacity='.45' d='M40 300H700M40 420H700'/%3E%3Cpath stroke='%230B203A' stroke-opacity='.12' d='M90 250h70v46H90zM210 250h70v46h-70zM330 250h70v46h-70zM90 330h70v46H90zM210 330h70v46h-70zM330 330h70v46h-70zM90 440h70v60H90zM210 440h70v60h-70zM330 440h70v60h-70zM520 250h70v46h-70zM640 250h70v46h-70zM520 330h70v46h-70zM640 330h70v46h-70z'/%3E%3Cpath stroke='%23B8934A' stroke-opacity='.55' d='M360 150V190M340 170H380'/%3E%3Crect stroke='%23B8934A' stroke-opacity='.35' x='640' y='80' width='160' height='160' transform='rotate(12 720 160)'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:intro-elevation-float 18s ease-in-out infinite alternate;
+}
+@keyframes intro-elevation-float{
+  from{transform:translate3d(0,6px,0)}
+  to{transform:translate3d(-12px,-8px,0)}
+}
+/* Keep the content above the background layers */
+.intro > .wrap{position:relative;z-index:1}
+
+.intro-media{position:relative;height:min(70vh,640px);min-height:460px;align-self:stretch}
+.intro-media::before{content:"";position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--gold);z-index:0;pointer-events:none}
+.intro-media .slot{position:relative;z-index:1;height:100%;background:#16304F;color:#C5D0DE;display:flex;align-items:flex-end;padding:22px;font-size:13px}
+.intro-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,120px);align-items:center}
+.intro-statement{font-family:var(--serif);font-size:clamp(32px,3.8vw,54px);line-height:1.14;color:var(--navy);letter-spacing:-.01em}
+.intro-statement em{font-style:italic;color:var(--gold-deep)}
+.intro-body{font-size:18px;line-height:1.75;color:var(--slate)}
+.intro-list{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+.intro-list li{position:relative;padding:18px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy);transition:padding-left .5s var(--ease),color .3s ease}
+.intro-list li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--gold);transition:width .8s var(--ease)}
+.intro-list li:hover{padding-left:14px;color:var(--gold-deep)}
+.intro-list li:hover::after{width:100%}
+.intro-list.in li::after{width:100%;transition-delay:var(--d,0ms)}
+
+/* ---------- SOLUTIONS (accordion) ---------- */
+.solutions{background:#FFFFFF}
+.sol-grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(40px,6vw,100px);align-items:start}
+.sol-side{position:sticky;top:120px}
+.sol-side p{margin-top:24px;font-size:17px;color:var(--slate);max-width:38ch}
+.sol-side .slot{margin-top:40px;height:300px;background:#16304F;color:#C5D0DE;display:flex;align-items:flex-end;padding:18px;font-size:13px}
+.acc{border-bottom:1px solid var(--line)}
+.acc-item{border-top:1px solid var(--line)}
+.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 0;text-align:left;font-family:var(--serif);font-size:clamp(24px,2.6vw,36px);color:var(--navy);transition:color .3s ease,padding-left .5s var(--ease)}
+.acc-btn:hover{color:var(--gold-deep);padding-left:10px}
+.acc-btn .plus{flex:0 0 auto;width:44px;height:44px;border:1px solid var(--navy);display:grid;place-items:center;font-family:var(--sans);font-size:22px;font-weight:300;transition:transform .6s var(--ease),background .4s ease,color .4s ease}
+.acc-item.open .acc-btn .plus{transform:rotate(45deg);background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-inner{overflow:hidden}
+.acc-content{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:30px}
+.acc-content p{font-size:16px;color:var(--slate);max-width:46ch}
+.acc-content a{font-weight:700;color:var(--navy);border-bottom:1px solid var(--gold);padding-bottom:2px}
+.acc-content a:hover{color:var(--gold-deep)}
+
+/* ---------- EQUIPMENT (horizontal track) ---------- */
+
+
+/* ---------- INFRASTRUCTURE (gold) ---------- */
+.infra{background:var(--gold);color:var(--navy);display:grid;grid-template-columns:1.05fr .95fr;padding:0;overflow:hidden}
+.infra-copy{padding:clamp(90px,11vw,150px) clamp(20px,5vw,72px)}
+.infra h2,.infra h2 em{color:var(--navy)}
+.infra p.lede{margin-top:24px;font-size:18px;line-height:1.75;max-width:52ch}
+.infra-grid{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.infra-cell{padding:22px 0 26px;border-top:1px solid rgba(11,32,58,.5);position:relative}
+.infra-cell span{display:block;font-family:var(--serif);font-size:20px;color:var(--navy-2);margin-bottom:6px}
+.infra-cell strong{font-size:17px;font-weight:700}
+.infra-cell::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--navy);transition:width 1s var(--ease)}
+.infra-cell.in::before{width:100%}
+.infra-visual{position:relative;min-height:620px;background:var(--navy-3);overflow:hidden}
+.infra-visual .slot{position:absolute;inset:0;display:flex;align-items:flex-end;padding:22px;color:#C5D0DE;font-size:13px}
+
+/* ---------- PROJECTS ---------- */
+.projects-showcase{position:relative;isolation:isolate;background:linear-gradient(128deg,#EEF0F2 0%,#F2F1ED 48%,#E9EDF0 100%);overflow:hidden}
+.projects-atmosphere{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.projects-grid-layer,.projects-geometry-layer,.projects-elevation-layer{position:absolute;inset:0;translate:var(--pointer-x,0px) var(--pointer-y,0px);transition:translate .9s var(--ease)}
+.projects-grid-layer{background-image:linear-gradient(rgba(11,32,58,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(11,32,58,.045) 1px,transparent 1px);background-size:48px 48px;opacity:.72;animation:grid-drift 14s ease-in-out infinite alternate}
+.projects-grid-layer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 24.9%,rgba(215,172,80,.11) 25%,transparent 25.1% 74.9%,rgba(11,32,58,.045) 75%,transparent 75.1%)}
+.projects-geometry-layer{inset:8% 2% 5% 2%;opacity:.48;animation:shape-float 12s ease-in-out infinite alternate}
+.projects-geometry-layer::before,.projects-geometry-layer::after{content:"";position:absolute;display:block;border:1px solid rgba(11,32,58,.1);background:linear-gradient(105deg,rgba(255,255,255,.52),rgba(174,190,205,.12) 48%,rgba(255,255,255,.2));box-shadow:inset 0 1px rgba(255,255,255,.75),0 26px 56px -48px rgba(11,32,58,.38)}
+.projects-geometry-layer::before{top:5%;right:5%;width:25%;height:76%;clip-path:polygon(12% 0,100% 9%,100% 90%,12% 100%,0 91%,0 8%)}
+.projects-geometry-layer::after{left:2%;bottom:3%;width:22%;height:28%;clip-path:polygon(0 22%,84% 0,100% 20%,100% 100%,16% 100%,0 80%)}
+.projects-elevation-layer{inset:0;opacity:.66}
+.projects-elevation-layer svg{display:block;width:100%;height:100%}
+.projects-atmosphere::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-34%;width:18%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);animation:light-sweep 13s ease-in-out infinite}
+@keyframes grid-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(8px,-6px,0)}}
+@keyframes shape-float{from{transform:translate3d(0,7px,0)}to{transform:translate3d(0,-8px,0)}}
+@keyframes light-sweep{0%,24%{transform:translateX(0) skewX(-20deg);opacity:0}38%{opacity:.7}65%,100%{transform:translateX(760%) skewX(-20deg);opacity:0}}
+.proj-head{margin-bottom:56px}
+.proj-featured{display:grid;grid-template-columns:1.6fr 1fr;background:#fff;box-shadow:0 40px 80px -56px rgba(11,32,58,.45);margin-bottom:24px}
+.proj-featured .slot{min-height:460px;background:#9FB0C6;color:#0B203A;display:flex;align-items:flex-end;padding:18px;font-size:13px}
+.proj-featured .body{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.proj-featured h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;color:var(--navy)}
+.proj-featured p{line-height:1.7}
+.credit{color:var(--gold-deep);font-weight:700}
+.proj-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.proj-card{background:#fff;padding-bottom:4px}
+.proj-lift{display:flex;flex-direction:column;gap:14px;transition:transform .7s var(--ease),box-shadow .7s var(--ease);height:100%}
+.proj-card:hover .proj-lift{transform:translateY(-8px);box-shadow:0 30px 60px -40px rgba(11,32,58,.4)}
+.proj-card .slot{height:320px;background:#CBD5E1;color:#0B203A;display:flex;align-items:flex-end;padding:18px;font-size:13px}
+.proj-card:nth-child(2) .slot{background:#B9C4D2}
+.proj-card h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--navy);padding:0 22px}
+.proj-card .scope{padding:0 22px 22px;font-size:14px;color:var(--muted)}
+
+/* ---------- STATS ---------- */
+.stats{background:var(--slate);color:#F4F6F8;padding:clamp(70px,8vw,110px) clamp(20px,5vw,72px)}
+.stats-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.stat{border-top:1px solid var(--gold);padding-top:26px;position:relative}
+.stat::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--gold);transition:width 1.2s var(--ease)}
+.stat.in::before{width:100%}
+.stat .num{font-family:var(--serif);font-size:clamp(48px,5vw,72px);line-height:1;color:var(--gold);font-weight:400}
+.stat .txt{margin-top:12px;font-size:16px;color:#E4E9F0}
+
+/* ---------- PROCESS: scroll-drawn pipeline route ---------- */
+.route{
+  position:relative;height:300vh;padding:0;overflow:clip;
+  background-color:#F6F4EF;
+}
+.route::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(11,32,58,.09) 1px,transparent 1.3px);
+  background-size:26px 26px;
+}
+.route-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+
+.route-head{position:absolute;z-index:5;top:clamp(92px,13vh,120px);left:clamp(20px,5vw,72px);max-width:min(560px,70vw)}
+.route-head h2{margin-top:0}
+
+/* Big outlined words in the background, moving at different speeds */
+.ghost{
+  position:absolute;z-index:0;pointer-events:none;white-space:nowrap;
+  font-family:var(--serif);font-size:clamp(90px,15vw,240px);line-height:.9;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:1px rgba(11,32,58,.09);
+  will-change:transform;
+}
+.g1{left:-1%;bottom:4%}
+.g2{right:-2%;top:22%}
+
+/* The route */
+.route-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.route-base{fill:none;stroke:rgba(11,32,58,.14);stroke-width:2;vector-effect:non-scaling-stroke}
+.route-draw{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+
+/* Flow dots trailing the marker (like gas moving through a pipe) */
+.trail{position:absolute;z-index:2;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .4s ease}
+
+/* Moving marker */
+.marker{position:absolute;z-index:4;width:0;height:0;opacity:0;transition:opacity .4s ease}
+.marker i{
+  position:absolute;left:-14px;top:-14px;width:28px;height:28px;
+  background:var(--navy);border:3px solid var(--gold);transform:rotate(45deg);
+  animation:marker-pulse 2s ease-in-out infinite;
+}
+@keyframes marker-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(215,172,80,.55)}
+  60%{box-shadow:0 0 0 16px rgba(215,172,80,0)}
+}
+
+/* Stations on the route */
+.station{position:absolute;z-index:3;width:0;height:0}
+.node{
+  position:absolute;left:-8px;top:-8px;width:16px;height:16px;
+  background:#fff;border:2px solid var(--navy);
+  transition:background .5s var(--ease),border-color .5s var(--ease),transform .5s var(--ease);
+}
+.station.on .node{background:var(--gold);border-color:var(--gold);transform:rotate(45deg)}
+.link{position:absolute;top:0;height:1px;width:36px;background:var(--gold);transform:scaleX(0);transition:transform .8s var(--ease) .2s}
+.station.right .link{left:10px;transform-origin:left}
+.station.left .link{right:10px;transform-origin:right}
+.station.on .link{transform:scaleX(1)}
+
+/* Cards that pop in at each station */
+.card{
+  position:absolute;top:-60px;width:min(290px,26vw);
+  background:#fff;border-top:3px solid var(--navy);
+  padding:22px 24px 24px;box-shadow:0 30px 60px -36px rgba(11,32,58,.4);
+  opacity:0;transition:opacity .7s var(--ease) .15s,transform .8s var(--ease) .15s;
+}
+.station.right .card{left:46px;transform:translateX(-18px)}
+.station.left .card{right:46px;transform:translateX(18px)}
+.station.on .card{opacity:1;transform:none}
+.station.on:hover .card{transform:translateY(-6px)}
+.no{font-size:12px;font-weight:700;color:var(--gold-deep);letter-spacing:.08em}
+.card h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;color:var(--navy);margin:6px 0 8px}
+.card p{font-size:15px;line-height:1.6;color:var(--muted)}
+.tag{display:inline-block;margin-top:14px;padding:5px 9px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:rgba(215,172,80,.18)}
+
+/* Live counter */
+.route-meter{position:absolute;z-index:5;right:clamp(20px,5vw,72px);bottom:40px;display:flex;align-items:center;gap:12px;color:var(--navy);font-size:14px;font-weight:600}
+#routeNum{font-family:var(--serif);font-size:44px;font-weight:400;line-height:1;color:var(--gold-deep)}
+.route-meter i{display:block;position:relative;width:170px;height:2px;background:rgba(11,32,58,.15);overflow:hidden}
+.route-meter b{position:absolute;left:0;top:0;height:100%;width:0;background:var(--gold)}
+
+/* Static layout: mobile and reduced motion */
+.route.static{height:auto;overflow:visible}
+.route.static .route-stick{position:relative;height:auto;overflow:visible;padding:0 clamp(20px,5vw,72px) 40px}
+.route.static .route-head{position:relative;top:auto;left:auto;max-width:none;margin-bottom:56px}
+.route.static .ghost,.route.static .route-svg,.route.static .trail,.route.static .marker,.route.static .route-meter{display:none}
+.route.static .station{position:relative;left:auto !important;top:auto !important;width:auto;height:auto;padding-left:28px;margin-bottom:28px;border-left:1px solid var(--gold)}
+.route.static .station .node{left:-8px;top:8px;transform:rotate(45deg)}
+.route.static .station .link{display:none}
+.route.static .station .card{position:relative;top:auto;left:auto !important;right:auto !important;width:100%;max-width:520px;opacity:1;transform:none}
+
+/* ---------- ENQUIRY: visible blueprint background ---------- */
+.enquiry{
+  position:relative;isolation:isolate;overflow:hidden;color:#F4F6F8;
+  display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,100px);align-items:start;
+  /* Static base layers. These always show, even if the animated layers are off. */
+  background-color:#0B203A;
+  background-image:
+    radial-gradient(860px 520px at 92% 0%,rgba(215,172,80,.28),transparent 62%),
+    radial-gradient(720px 480px at 0% 100%,rgba(143,163,189,.22),transparent 60%),
+    linear-gradient(170deg,#12335C 0%,#0B203A 50%,#07172B 100%);
+}
+
+/* Gold grid, clearly visible and slowly drifting */
+.enquiry::before{
+  content:"";position:absolute;inset:-80px;z-index:-2;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(215,172,80,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(215,172,80,.13) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 45% 45%,#000 35%,transparent 85%);
+          mask-image:radial-gradient(ellipse at 45% 45%,#000 35%,transparent 85%);
+  animation:enq-grid-drift 28s linear infinite;
+}
+@keyframes enq-grid-drift{to{background-position:56px 56px}}
+
+/* Building elevation in gold and blue-grey, floating slowly */
+.enquiry::after{
+  content:"";position:absolute;right:-6%;bottom:-10%;z-index:-1;pointer-events:none;
+  width:min(70vw,980px);aspect-ratio:900/600;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600' fill='none' stroke-width='1.6'%3E%3Cpath stroke='%23D7AC50' stroke-opacity='.42' d='M40 560V210H250V130H470V210H700V560'/%3E%3Cpath stroke='%23D7AC50' stroke-opacity='.3' d='M0 560H900'/%3E%3Cpath stroke='%238FA3BD' stroke-opacity='.34' d='M40 300H700M40 420H700'/%3E%3Cpath stroke='%23D7AC50' stroke-opacity='.4' d='M90 250h70v46H90zM210 250h70v46h-70zM330 250h70v46h-70zM520 250h70v46h-70zM640 250h70v46h-70z'/%3E%3Cpath stroke='%23E8C77F' stroke-opacity='.6' d='M360 150V190M340 170H380'/%3E%3Crect stroke='%23D7AC50' stroke-opacity='.4' x='640' y='80' width='160' height='160' transform='rotate(12 720 160)'/%3E%3Ccircle stroke='%238FA3BD' stroke-opacity='.34' cx='120' cy='110' r='56'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:enq-elevation-float 18s ease-in-out infinite alternate;
+}
+@keyframes enq-elevation-float{
+  from{transform:translate3d(0,6px,0)}
+  to{transform:translate3d(-14px,-10px,0)}
+}
+
+/* Light band sweeping across the text side */
+.enquiry > div:first-child::after{
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:24%;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(232,199,127,.14),transparent);
+  transform:skewX(-20deg);animation:enq-sweep 12s ease-in-out infinite;
+}
+@keyframes enq-sweep{0%,20%{transform:translateX(0) skewX(-20deg);opacity:0}35%{opacity:1}60%,100%{transform:translateX(900%) skewX(-20deg);opacity:0}}
+
+/* Keep content above all background layers */
+.enquiry > *{position:relative;z-index:1}
+.enquiry p.lede{margin-top:24px;font-size:18px;line-height:1.75;color:#C5D0DE;max-width:44ch}
+.enquiry .contact-line{margin-top:34px;color:var(--gold);font-weight:700;line-height:1.9}
+
+/* ---------- FORM ---------- */
+form.enq{position:relative;background:var(--paper);color:var(--slate);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:20px;box-shadow:0 40px 80px -48px rgba(0,0,0,.6)}
+/* Gold line draws across the top of the form, once */
+form.enq::before{
+  content:"";position:absolute;left:0;top:0;height:3px;width:100%;
+  background:linear-gradient(90deg,#D7AC50,#E8C77F 60%,transparent);
+  transform-origin:left;animation:enq-line 1.8s var(--ease) .3s both;
+}
+@keyframes enq-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:600;color:var(--navy)}
+.field input,.field select,.field textarea{height:50px;padding:0 14px;border:1px solid #8494A8;background:#fff;color:var(--navy);font:inherit;outline:none;transition:border-color .3s ease,box-shadow .3s ease}
+.field textarea{height:120px;padding:12px 14px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,172,80,.22)}
+form.enq .btn{grid-column:1/-1;justify-self:start}
+.form-status{grid-column:1/-1;font-size:14px;color:var(--navy);min-height:20px}
+
+#site-footer{position:relative;z-index:2}
+
+/* ---------- LIGHTBOX ---------- */
+.lb{border:0;padding:0;background:transparent;color:#F4F6F8;width:min(1100px,92vw);max-width:92vw;overflow:visible}
+.lb::backdrop{background:rgba(7,23,43,.84);backdrop-filter:blur(6px)}
+.lb[open]{animation:lb-in .6s var(--ease)}
+.lb.closing{animation:lb-out .38s var(--ease) forwards}
+@keyframes lb-in{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes lb-out{to{opacity:0;transform:translateY(20px) scale(.97)}}
+.lb-stage{height:min(70vh,640px);background:var(--navy-3);border:1px solid rgba(215,172,80,.3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lb-stage img{width:100%;height:100%;object-fit:contain}
+.lb-ph{font-family:var(--serif);font-size:clamp(24px,3vw,36px);color:#C5D0DE;text-align:center;padding:24px}
+.lb-cap{margin-top:18px;font-family:var(--serif);font-size:clamp(20px,2.2vw,28px)}
+.lb-close{position:absolute;top:-54px;right:0;width:44px;height:44px;border:1px solid rgba(215,172,80,.6);color:var(--gold);font-size:28px;line-height:1;display:grid;place-items:center;transition:background .4s var(--ease),color .4s var(--ease)}
+.lb-close:hover{background:var(--gold);color:var(--navy)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .intro-grid,.sol-grid,.enquiry{grid-template-columns:1fr}
+  .intro::after{width:min(92vw,640px);opacity:.7}
+  .enquiry::after{width:min(96vw,640px);opacity:.8;right:-10%}
+  .sol-side{position:static}
+  .infra{grid-template-columns:1fr}
+  .infra-visual{min-height:420px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .proj-featured{grid-template-columns:1fr}
+  .proj-featured .slot{min-height:320px}
+}
+@media (max-width:640px){
+  .infra-grid,.proj-row{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  form.enq{grid-template-columns:1fr}
+  .acc-content{grid-template-columns:1fr}
+  .eq-card .slot{height:360px}
+  .lb-close{top:-50px}
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  html.js [data-reveal]{opacity:1 !important;transform:none !important}
+  .w>span{transform:none}
+}
+
+/* ===== EQUIPMENT CSS START ===== */
+#equipment{--gold:#D7AC50;--navy:#0B203A;--paper:#F4F6F8;--bg:var(--navy);--h:min(72vh,560px);--w:calc(var(--h) * .66);--peek:34px;
+  position:relative;background:var(--bg);color:#fff;transition:background-color .6s;padding:0;margin:0}
+#equipment *{box-sizing:border-box}
+#equipment .eq-stage{display:grid;grid-template-columns:minmax(260px,30%) 1fr;align-items:center;gap:40px;padding:60px 0 60px 5vw}
+#equipment h2{font:600 clamp(2rem,3.8vw,3.6rem)/1.08 Oswald,Impact,sans-serif;text-transform:uppercase;margin:0 0 18px;color:#fff}
+#equipment h2 em{font-style:normal;color:var(--gold)}
+#equipment .eq-intro{margin:0 0 24px;max-width:36ch;line-height:1.6;opacity:.85}
+#equipment .eq-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#equipment button{font:inherit;cursor:pointer}
+#equipment :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#equipment .eq-thumb,#equipment .eq-arrow{width:42px;height:42px;border-radius:50%;border:2px solid #ffffff66;background:#ffffff1f center/cover;color:#fff;padding:0}
+#equipment .eq-thumb[aria-current="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+#equipment .eq-arrow{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+#equipment .eq-track{display:flex;gap:20px;overflow-x:auto;padding:0 24px 12px;min-width:0}
+#equipment .eq-card{position:relative;flex:0 0 var(--w);height:var(--h);margin:0;border-radius:14px;overflow:hidden;background:#1b3553;box-shadow:-14px 0 34px #0005}
+#equipment .lift,#equipment .slot{position:absolute;inset:0;margin:0}
+#equipment .slot{display:grid;place-items:center;background:linear-gradient(160deg,#24476b,#0f2845)}
+#equipment .slot>span:not(.zoom-tag){opacity:.55;font-size:.85rem}
+#equipment .slot>.zoom-tag{position:absolute;top:45%;right:auto;left:calc(50% - 30px)}
+#equipment .shot{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity .5s}
+#equipment .shot.on{opacity:1}
+#equipment .lift::after{content:"";position:absolute;inset:0;background:linear-gradient(#000a,#0000 36%,#0000 70%,#0008);pointer-events:none}
+#equipment figcaption{position:absolute;z-index:2;top:30px;left:18px;right:18px;text-align:center;font:600 clamp(1.5rem,2.4vw,2.2rem)/1.1 Oswald,Impact,sans-serif;text-transform:uppercase}
+#equipment .bars{position:absolute;z-index:2;top:12px;left:14px;right:14px;display:flex;gap:5px}
+#equipment .bars i{flex:1;height:3px;border-radius:3px;background:#ffffff55;overflow:hidden}
+#equipment .bars b{display:block;height:100%;width:0;background:#fff}
+#equipment .side{position:absolute;z-index:2;top:50%;width:32px;height:32px;margin-top:-16px;border:0;border-radius:50%;background:#ffffffcc;color:var(--navy)}
+#equipment .side.l{left:12px}#equipment .side.r{right:12px}
+#equipment .enq{position:absolute;z-index:2;left:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:1.6rem;text-decoration:none}
+#equipment .tags{position:absolute;z-index:2;right:14px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#equipment .tags span{background:#fff;color:var(--navy);font-size:.72rem;padding:4px 10px;border-radius:20px}
+#equipment .eq-more{background:var(--gold);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px}
+#equipment .eq-more p{margin:0;font:600 2.4rem/1.1 Oswald,Impact,sans-serif;text-transform:uppercase}
+#equipment .eq-more a{background:var(--navy);color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none}
+
+/* pinned scroll mode (JS adds .pin) */
+#equipment.pin .eq-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#equipment.pin .eq-track{position:relative;display:block;overflow:visible;padding:0;height:var(--h);perspective:1200px}
+#equipment.pin .eq-card{position:absolute;top:0;left:var(--peek);width:var(--w);transform-origin:left center;will-change:transform}
+
+@media (max-width:820px){
+  #equipment{--h:min(52vh,460px);--w:min(calc(var(--h) * .66),74vw);--peek:20px}
+  #equipment .eq-stage{grid-template-columns:minmax(0,1fr);gap:20px;padding:40px 0;align-content:center}
+  #equipment .eq-copy{padding:0 20px}
+  #equipment .eq-intro{display:none}
+  #equipment h2{font-size:2rem}
+  #equipment .eq-track{margin-left:0}
+}
+/* ===== EQUIPMENT CSS END ===== */
+
+
+
+.wk{background:var(--paper)}
+.wk-head{max-width:640px;margin-bottom:48px}
+.wk-head p:last-child{margin-top:16px;color:var(--muted)}
+.wk-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,56px);align-items:start}
+.wk-item{border-bottom:1px solid var(--line);border-left:3px solid transparent;transition:background .4s,border-color .4s}
+.wk-item.open{background:#fff;border-left-color:var(--gold);box-shadow:0 20px 40px -32px rgba(11,32,58,.45)}
+.wk-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 20px;text-align:left;font-family:var(--serif);font-size:clamp(20px,1.8vw,25px);color:var(--navy)}
+.wk-btn i{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#E6EAF0;font:400 20px var(--sans);transition:transform .4s,background .4s}
+.wk-item.open .wk-btn i{transform:rotate(45deg);background:var(--gold)}
+.wk-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility .5s}
+.wk-item.open .wk-panel{grid-template-rows:1fr;visibility:visible}
+.wk-panel>div{overflow:hidden}
+.wk-panel p,.wk-panel ul{margin:0 20px;font-size:15px;color:var(--muted)}
+.wk-panel ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 22px}
+.wk-panel li{padding:5px 12px;border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--navy)}
+.wk-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:24px;padding:22px 24px;border-radius:12px;background:var(--navy);color:#fff}
+.wk-cta a{padding:10px 20px;border-radius:30px;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px}
+.wk-view{position:sticky;top:110px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 40px 70px -48px rgba(11,32,58,.5)}
+.wk-stage{position:relative;aspect-ratio:4/3;max-height:68vh;width:100%}
+.wk-view .wk-photo{position:absolute;inset:0;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,#CBD5E1,#9FB0C6);color:var(--navy);font-size:14px;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .6s,visibility .6s,transform 1s var(--ease)}
+.wk-view .wk-photo.on{opacity:1;visibility:visible;transform:none}
+@media (max-width:900px){.wk-grid{grid-template-columns:1fr}.wk-view{position:static;order:-1}}
+
+</style>
+</head>
+<body>
+<p id="component-error" class="component-error" role="alert" hidden>Page components could not be loaded. Open this page through the local XAMPP server.</p>
+
+<!-- NAV -->
+<div id="site-header"></div>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-carousel" aria-hidden="true">
+    <div class="hero-carousel-track">
+      <div class="hero-slide hero-slide--one"><span class="hero-placeholder-label">Photo placeholder 01</span></div>
+      <div class="hero-slide hero-slide--two"><span class="hero-placeholder-label">Photo placeholder 02</span></div>
+      <div class="hero-slide hero-slide--three"><span class="hero-placeholder-label">Photo placeholder 03</span></div>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p class="hero-kicker">Healthcare infrastructure and hospital equipment</p>
+    <h1 data-split>Hospitals built around the moment of <em>care.</em></h1>
+    <p class="hero-lede">Operation theatres, critical care units, medical gas systems and equipment, planned and delivered as one coordinated project. Our scope also includes hospital beds and furniture for patient rooms, ICUs and clinical spaces.</p>
+    <div class="hero-actions">
+      <a href="#solutions" class="btn btn-navy">Explore solutions <span class="arr" aria-hidden="true">&#8594;</span></a>
+      <a href="#projects" class="btn btn-line">View projects <span class="arr" aria-hidden="true">&#8594;</span></a>
+    </div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 2880 140" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#D7AC50" d="M0 60 C240 140 480 -10 720 60 S1200 140 1440 60 S1920 -10 2160 60 S2640 140 2880 60 V140 H0Z"/>
+  </svg>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="about">
+  <div class="wrap intro-grid">
+    <div class="intro-media" data-reveal="scale">
+      <div class="slot" data-src="images/intro-hospital.jpg"><span>Photo: hospital building exterior</span></div>
+    </div>
+    <div>
+      <p class="eyebrow" data-reveal>Who we are</p>
+      <h2 class="intro-statement" data-reveal="left">One accountable partner, <em>from empty floor to working ward.</em></h2>
+      <p class="intro-body" data-reveal>A hospital project usually passes between consultants, contractors and vendors. CG INFRA brings civil work, engineering services and clinical equipment into a single plan. Our vision is to support functional, dependable care environments through a quality-focused approach that considers clinical needs, infrastructure and equipment together.</p>
+      <p class="eyebrow" data-reveal>Why choose CG INFRA</p>
+      <ul class="intro-list" data-reveal>
+        <li data-reveal style="--d:0ms">One team responsible for design and execution</li>
+        <li data-reveal style="--d:120ms">Services coordinated before walls are closed</li>
+        <li data-reveal style="--d:240ms">Support that continues after handover</li>
+        <li data-reveal style="--d:360ms">Functional designs informed by clinical use</li>
+        <li data-reveal style="--d:480ms">Hospital beds and furniture considered in the context of each room</li>
+        <li data-reveal style="--d:600ms">Quality-focused choices and professional coordination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions" id="solutions">
+  <div class="wrap sol-grid">
+    <div class="sol-side">
+      <p class="eyebrow" data-reveal>Solutions</p>
+      <h2 data-reveal="left">Solutions for every <em>clinical space</em></h2>
+      <p data-reveal>Select a space to see what it typically involves. Each scope is planned around the clinical team that will use it.</p>
+      <div class="slot" data-src="images/engineers-on-site.jpg" data-reveal="scale"><span>Photo: engineers on site</span></div>
+    </div>
+
+    <div class="acc" id="acc">
+      <div class="acc-item open">
+        <button class="acc-btn" aria-expanded="true" aria-controls="s1">Modular operation theatres <span class="plus" aria-hidden="true">+</span></button>
+        <div class="acc-panel" id="s1" role="region"><div class="acc-inner"><div class="acc-content"><p>Sealed wall and ceiling panels, laminar airflow, pendants, surgical lights and control panels.</p><a href="#enquiry">Enquire about OT</a></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false" aria-controls="s2">ICU and NICU <span class="plus" aria-hidden="true">+</span></button>
+        <div class="acc-panel" id="s2" role="region"><div class="acc-inner"><div class="acc-content"><p>Bed-head panels, pendants and isolation rooms planned for continuous monitoring and infection control.</p><a href="#enquiry">Enquire about ICU</a></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false" aria-controls="s3">Medical gas pipelines <span class="plus" aria-hidden="true">+</span></button>
+        <div class="acc-panel" id="s3" role="region"><div class="acc-inner"><div class="acc-content"><p>Manifolds, vacuum, medical air and alarm systems, coordinated with the room layout from the start.</p><a href="#enquiry">Enquire about gas systems</a></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false" aria-controls="s4">HVAC, electrical and MEP <span class="plus" aria-hidden="true">+</span></button>
+        <div class="acc-panel" id="s4" role="region"><div class="acc-inner"><div class="acc-content"><p>Clean air, power backup and fire safety, designed as one services package.</p><a href="#enquiry">Enquire about MEP</a></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false" aria-controls="s5">Labs and cleanrooms <span class="plus" aria-hidden="true">+</span></button>
+        <div class="acc-panel" id="s5" role="region"><div class="acc-inner"><div class="acc-content"><p>Pathology, IVF and CSSD interiors built to controlled-environment requirements.</p><a href="#enquiry">Enquire about labs</a></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false" aria-controls="s6">Turnkey hospital projects <span class="plus" aria-hidden="true">+</span></button>
+        <div class="acc-panel" id="s6" role="region"><div class="acc-inner"><div class="acc-content"><p>From planning through commissioning, under one accountable team.</p><a href="#enquiry">Enquire about a turnkey project</a></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false" aria-controls="s7">Hospital beds and clinical furniture <span class="plus" aria-hidden="true">+</span></button>
+        <div class="acc-panel" id="s7" role="region"><div class="acc-inner"><div class="acc-content"><p>Explore hospital beds, patient room furniture, ICU furniture and clinical furniture options, considered in relation to room use and the project brief.</p><a href="#enquiry">Enquire about hospital furniture</a></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="equipment dark" id="equipment">
+  <div class="eq-stage">
+    <div class="eq-copy">
+      <p class="eyebrow">Equipment showcase</p>
+      <h2>Specified for the <em>room</em> it works in</h2>
+      <p class="eq-intro">Specified, supplied and installed to suit the room it works in. Hospital beds and furniture support patient rooms, ICUs and other clinical settings.</p>
+      <div class="eq-nav">
+        <span class="eq-thumbs eq-nav"></span>
+        <button type="button" class="eq-arrow" id="eqPrev" aria-label="Previous equipment">&#8592;</button>
+        <button type="button" class="eq-arrow" id="eqNext" aria-label="Next equipment">&#8594;</button>
+      </div>
+    </div>
+
+    <div class="eq-track" id="eqTrack">
+      <figure class="eq-card">
+        <div class="lift">
+          <div class="slot" data-src="images/eq-op-table.jpg"><span>Product: OT table</span></div>
+          <figcaption>Operation tables</figcaption>
+        </div>
+      </figure>
+      <figure class="eq-card">
+        <div class="lift">
+          <div class="slot" data-src="images/eq-surgical-light.jpg"><span>Product: surgical light</span></div>
+          <figcaption>Surgical lights</figcaption>
+        </div>
+      </figure>
+      <figure class="eq-card">
+        <div class="lift">
+          <div class="slot" data-src="images/eq-ceiling-pendant.jpg"><span>Product: ceiling pendant</span></div>
+          <figcaption>Pendants and bed-head units</figcaption>
+        </div>
+      </figure>
+      <figure class="eq-card">
+        <div class="lift">
+          <div class="slot" data-src="images/eq-icu-bed.jpg"><span>Product: ICU bed</span></div>
+          <figcaption>Hospital beds and furniture</figcaption>
+        </div>
+      </figure>
+      <div class="eq-card eq-more">
+        <p>Need more equipment?</p>
+        <a href="#contact">Send an enquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- INFRASTRUCTURE -->
+<section class="infra" id="infrastructure">
+  <div class="infra-copy">
+    <p class="eyebrow" data-reveal>Engineering</p>
+    <h2 data-reveal="left">The engineering patients <em>never see.</em></h2>
+    <p class="lede" data-reveal>Air changes, pressure zones, gas outlets and backup power decide how safe a room is. We design them together.</p>
+    <div class="infra-grid">
+      <div class="infra-cell" data-reveal style="--d:0ms"><span>01</span><strong>Infection control</strong></div>
+      <div class="infra-cell" data-reveal style="--d:120ms"><span>02</span><strong>Patient and staff flow</strong></div>
+      <div class="infra-cell" data-reveal style="--d:240ms"><span>03</span><strong>Fire and life safety</strong></div>
+      <div class="infra-cell" data-reveal style="--d:360ms"><span>04</span><strong>Room for expansion</strong></div>
+    </div>
+  </div>
+  <div class="infra-visual" data-reveal>
+    <div class="slot" data-src="images/icu-corridor.jpg"><span>Photo: ICU corridor, wide angle</span></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-showcase" id="projects">
+  <div class="projects-atmosphere" aria-hidden="true">
+    <div class="projects-grid-layer" data-depth=".25"></div>
+    <div class="projects-geometry-layer" data-depth=".52"></div>
+    <div class="projects-elevation-layer" data-depth=".8">
+      <svg viewBox="0 0 1600 650" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <g stroke="#0B203A" stroke-width="1.5" stroke-opacity=".13">
+          <path d="M1040 590V214l164-66 164 49v393M1204 148v442M1368 197v393M1040 270h328M1040 342h328M1040 414h328M1040 486h328"/>
+          <path d="M836 590V296l108-52 96 41v305M944 244v346M1040 285v305M836 352h204M836 418h204M836 484h204"/>
+          <path d="M96 590V412l116-46 112 39v185M212 366v224M324 405v185M96 468h228M96 524h228"/>
+        </g>
+        <g stroke="#B38B43" stroke-width="2" stroke-opacity=".22">
+          <path d="M1204 148V96h164v101M944 244v-52h96v93M212 366v-34h112v73"/>
+          <path d="M1040 590h328M836 590h204M96 590h228"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="wk-head">
+      <p class="eyebrow" data-reveal>Selected projects</p>
+      <h2 data-reveal="left">Work already on the <em>ground</em></h2>
+      <p data-reveal>Choose a project to see its photo and scope of work.</p>
+    </div>
+    <div class="wk-grid">
+      <div data-reveal>
+        <div class="wk-item open">
+          <button type="button" class="wk-btn" aria-expanded="true">Nair Hospital turnkey project <i aria-hidden="true">+</i></button>
+          <div class="wk-panel"><div>
+            <p>Infrastructure, fit-out and MEP work for the Government of Maharashtra, as listed on chamezainfra.com.</p>
+            <ul><li>Infrastructure</li><li>Fit-out</li><li>MEP</li><li>Credit to be confirmed</li></ul>
+          </div></div>
+        </div>
+        <div class="wk-item">
+          <button type="button" class="wk-btn" aria-expanded="false">[Project name], [city] <i aria-hidden="true">+</i></button>
+          <div class="wk-panel"><div><p>[Short project description]</p><ul><li>[Scope of work]</li></ul></div></div>
+        </div>
+        <div class="wk-item">
+          <button type="button" class="wk-btn" aria-expanded="false">[Project name], [city] <i aria-hidden="true">+</i></button>
+          <div class="wk-panel"><div><p>[Short project description]</p><ul><li>[Scope of work]</li></ul></div></div>
+        </div>
+        <div class="wk-cta"><strong>Planning a similar project?</strong><a href="#enquiry">Send an enquiry</a></div>
+      </div>
+      <div class="wk-view" data-reveal="scale">
+        <div class="wk-stage">
+          <div class="slot wk-photo on" data-src="images/nair-hospital.jpg"><span>Photo: Nair Hospital project</span></div>
+          <div class="slot wk-photo" data-src="images/project-2.jpg"><span>Project photo 2</span></div>
+          <div class="slot wk-photo" data-src="images/project-3.jpg"><span>Project photo 3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- STATS -->
+<section class="stats" aria-label="Key figures">
+  <div class="stats-grid">
+    <div class="stat" data-reveal style="--d:0ms"><div class="num">[00+]</div><div class="txt">Years of experience</div></div>
+    <div class="stat" data-reveal style="--d:120ms"><div class="num">[00+]</div><div class="txt">Healthcare projects</div></div>
+    <div class="stat" data-reveal style="--d:240ms"><div class="num">[00+]</div><div class="txt">Operation theatres delivered</div></div>
+    <div class="stat" data-reveal style="--d:360ms"><div class="num">[00]</div><div class="txt">States served</div></div>
+  </div>
+</section>
+<script>
+(function () {
+  var items = document.querySelectorAll('#projects .wk-item');
+  var photos = document.querySelectorAll('#projects .wk-photo');
+  items.forEach(function (item, i) {
+    item.querySelector('.wk-btn').addEventListener('click', function () {
+      items.forEach(function (other, n) {
+        other.classList.toggle('open', n === i);
+        other.querySelector('.wk-btn').setAttribute('aria-expanded', n === i);
+        photos[n].classList.toggle('on', n === i);
+      });
+    });
+  });
+})();
+</script>
+
+<!-- PROCESS -->
+<!-- PROCESS -->
+<section class="route" id="process">
+  <div class="route-stick">
+    <div class="route-head">
+      <p class="eyebrow">How a project moves</p>
+      <h2>From first visit to <em>handover</em></h2>
+    </div>
+
+    <span class="ghost g1" aria-hidden="true">ASSESS</span>
+    <span class="ghost g2" aria-hidden="true">HAND OVER</span>
+
+    <svg class="route-svg" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+      <path class="route-base" d="M40 640 C220 640 250 430 470 430 C660 430 700 230 880 230 C1010 230 1040 150 1140 150"/>
+      <path class="route-draw" id="routePath" d="M40 640 C220 640 250 430 470 430 C660 430 700 230 880 230 C1010 230 1040 150 1140 150"/>
+    </svg>
+
+    <span class="trail" data-o=".09" aria-hidden="true"></span>
+    <span class="trail" data-o=".06" aria-hidden="true"></span>
+    <span class="trail" data-o=".03" aria-hidden="true"></span>
+    <span class="marker" id="marker" aria-hidden="true"><i></i></span>
+
+    <article class="station" data-t=".14">
+      <span class="node" aria-hidden="true"></span>
+      <span class="link" aria-hidden="true"></span>
+      <div class="card">
+        <span class="no">01</span>
+        <h3>Assess</h3>
+        <p>Site visit, clinical needs and budget.</p>
+        <span class="tag">Site survey</span>
+      </div>
+    </article>
+    <article class="station" data-t=".38">
+      <span class="node" aria-hidden="true"></span>
+      <span class="link" aria-hidden="true"></span>
+      <div class="card">
+        <span class="no">02</span>
+        <h3>Design</h3>
+        <p>Layouts, services drawings and equipment list. Equipment and furniture selections are considered against room use and the project brief.</p>
+        <span class="tag">Drawings</span>
+      </div>
+    </article>
+    <article class="station" data-t=".62">
+      <span class="node" aria-hidden="true"></span>
+      <span class="link" aria-hidden="true"></span>
+      <div class="card">
+        <span class="no">03</span>
+        <h3>Build</h3>
+        <p>Civil, MEP, modular installation and checks. Supply and installation follow the agreed project scope.</p>
+        <span class="tag">Installation</span>
+      </div>
+    </article>
+    <article class="station" data-t=".86">
+      <span class="node" aria-hidden="true"></span>
+      <span class="link" aria-hidden="true"></span>
+      <div class="card">
+        <span class="no">04</span>
+        <h3>Hand over</h3>
+        <p>Testing, staff training and maintenance.</p>
+        <span class="tag">Commissioning</span>
+      </div>
+    </article>
+
+    <div class="route-meter" aria-hidden="true">
+      <span id="routeNum">01</span><span class="sep">/ 04</span>
+      <i><b id="routeBar"></b></i>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section class="enquiry dark" id="enquiry">
+  <div>
+    <p class="eyebrow" data-reveal>Start a project</p>
+    <h2 data-reveal="left">Tell us what your <em>hospital</em> needs.</h2>
+    <p class="lede" data-reveal>A new wing, one theatre or a full facility. Hospitals, healthcare institutions and project consultants can share requirements for hospital beds, patient room furniture, ICU furniture or wider healthcare infrastructure.</p>
+    <div class="contact-line" data-reveal>[Phone number]<br>[Email address]</div>
+  </div>
+  <form class="enq" id="homeForm" novalidate data-reveal="scale">
+    <div class="field"><label for="h-name">Name</label><input id="h-name" type="text" autocomplete="name"></div>
+    <div class="field"><label for="h-org">Hospital or organisation</label><input id="h-org" type="text" autocomplete="organization"></div>
+    <div class="field"><label for="h-phone">Phone</label><input id="h-phone" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="h-req">Requirement</label>
+      <select id="h-req">
+        <option>Operation theatre</option>
+        <option>ICU or NICU</option>
+        <option>Medical gas system</option>
+        <option>Equipment supply</option>
+        <option>Hospital beds and furniture</option>
+        <option>Turnkey project</option>
+      </select>
+    </div>
+    <div class="field full"><label for="h-msg">Project details</label><textarea id="h-msg"></textarea></div>
+    <button type="submit" class="btn btn-gold">Send enquiry <span class="arr" aria-hidden="true">&#8594;</span></button>
+    <p class="form-status" id="homeStatus" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<!-- LIGHTBOX -->
+<dialog id="lightbox" class="lb" aria-label="Image preview">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close preview">&times;</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <p class="lb-cap" id="lbCap"></p>
+</dialog>
+
+<!-- FOOTER -->
+<div id="site-footer"></div>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* ---------- Shared navbar and footer ---------- */
+  var componentError = document.getElementById('component-error');
+  Promise.all([
+    { id: 'site-header', url: 'navbar.html' },
+    { id: 'site-footer', url: 'footer.html' }
+  ].map(function (c) {
+    return fetch(c.url).then(function (r) {
+      if (!r.ok) throw new Error('Could not load ' + c.url + ': ' + r.status);
+      return r.text();
+    }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
+  })).then(function () {
+    var links = document.querySelectorAll('#site-header .navlinks a');
+    var menuToggle = document.querySelector('#site-header .menu-toggle');
+    var nav = document.querySelector('#site-header .navlinks');
+    if (!menuToggle || !nav) return;
+    links.forEach(function (link) {
+      if (new URL(link.getAttribute('href'), window.location.href).pathname === window.location.pathname) {
+        link.setAttribute('aria-current', 'true');
+      }
+      link.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      });
+    });
+    menuToggle.addEventListener('click', function () {
+      var open = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!open));
+      menuToggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+      nav.classList.toggle('is-open', !open);
+    });
+  }).catch(function (err) {
+    console.error('Page component loading failed:', err);
+    componentError.hidden = false;
+  });
+
+  /* ---------- Hero: split heading into words ---------- */
+  document.querySelectorAll('[data-split]').forEach(function (h) {
+    var nodes = Array.prototype.slice.call(h.childNodes);
+    h.innerHTML = '';
+    var i = 0;
+    function wordSpan(text) {
+      var w = document.createElement('span');
+      w.className = 'w';
+      var inner = document.createElement('span');
+      inner.appendChild(text);
+      inner.style.transitionDelay = (0.2 + i * 0.08) + 's';
+      i++;
+      w.appendChild(inner);
+      return w;
+    }
+    nodes.forEach(function (node) {
+      if (node.nodeType === 3) {
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { h.appendChild(document.createTextNode(' ')); return; }
+          h.appendChild(wordSpan(document.createTextNode(part)));
+        });
+      } else {
+        h.appendChild(wordSpan(node.cloneNode(true)));
+      }
+    });
+  });
+  requestAnimationFrame(function () {
+    setTimeout(function () { document.body.classList.add('is-ready'); }, reduce ? 0 : 120);
+  });
+
+  var heroTrack = document.querySelector('.hero-carousel-track');
+  if (heroTrack && heroTrack.children.length > 1 && !reduce) {
+    var heroSlideIndex = 0;
+    window.setInterval(function () {
+      heroSlideIndex = (heroSlideIndex + 1) % heroTrack.children.length;
+      heroTrack.style.transform = 'translateX(-' + (heroSlideIndex * 100 / heroTrack.children.length) + '%)';
+    }, 6000);
+  }
+
+  /* ---------- Pointer parallax (projects atmosphere) ---------- */
+  if (finePointer && !reduce) {
+    var proj = document.getElementById('projects');
+    var layers = proj ? proj.querySelectorAll('.projects-atmosphere [data-depth]') : [];
+    var frame = 0, px = 0, py = 0;
+    if (proj) {
+      proj.addEventListener('pointermove', function (e) {
+        px = e.clientX; py = e.clientY;
+        if (frame) return;
+        frame = requestAnimationFrame(function () {
+          frame = 0;
+          var b = proj.getBoundingClientRect();
+          var x = (px - b.left) / b.width - 0.5;
+          var y = (py - b.top) / b.height - 0.5;
+          layers.forEach(function (layer) {
+            var d = Number(layer.getAttribute('data-depth'));
+            layer.style.setProperty('--pointer-x', (x * 22 * d) + 'px');
+            layer.style.setProperty('--pointer-y', (y * 18 * d) + 'px');
+          });
+        });
+      });
+      proj.addEventListener('pointerleave', function () {
+        layers.forEach(function (layer) {
+          layer.style.removeProperty('--pointer-x');
+          layer.style.removeProperty('--pointer-y');
+        });
+      });
+    }
+  }
+
+  /* ---------- Solutions accordion ---------- */
+  var accItems = document.querySelectorAll('#acc .acc-item');
+  accItems.forEach(function (item) {
+    var btn = item.querySelector('.acc-btn');
+    btn.addEventListener('click', function () {
+      var willOpen = !item.classList.contains('open');
+      accItems.forEach(function (other) {
+        other.classList.remove('open');
+        other.querySelector('.acc-btn').setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---------- Equipment track arrows ---------- */
+  var track = document.getElementById('eqTrack');
+  var stepSize = function () { return Math.min(440, track.clientWidth * 0.8); };
+  document.getElementById('eqPrev').addEventListener('click', function () { track.scrollBy({ left: -stepSize(), behavior: 'smooth' }); });
+  document.getElementById('eqNext').addEventListener('click', function () { track.scrollBy({ left: stepSize(), behavior: 'smooth' }); });
+  /* ---------- Process: scroll-drawn pipeline route ---------- */
+  (function () {
+    var route = document.getElementById('process');
+    if (!route) return;
+    var draw = document.getElementById('routePath');
+    var stations = Array.prototype.slice.call(route.querySelectorAll('.station'));
+    var ghosts = route.querySelectorAll('.ghost');
+    var trails = Array.prototype.slice.call(route.querySelectorAll('.trail'));
+    var marker = document.getElementById('marker');
+    var num = document.getElementById('routeNum');
+    var bar = document.getElementById('routeBar');
+    var W = 1200, H = 700;
+    var L = draw.getTotalLength();
+
+    function toPct(pt) { return { x: (pt.x / W * 100) + '%', y: (pt.y / H * 100) + '%' }; }
+
+    draw.style.strokeDasharray = L + ' ' + L;
+
+    stations.forEach(function (s) {
+      var t = parseFloat(s.getAttribute('data-t'));
+      var pt = draw.getPointAtLength(t * L);
+      var p = toPct(pt);
+      s.style.left = p.x;
+      s.style.top = p.y;
+      s.classList.add(pt.x < 600 ? 'right' : 'left');
+      s._t = t;
+    });
+
+    var staticMode = window.matchMedia('(max-width: 800px)').matches ||
+                     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (staticMode) {
+      route.classList.add('static');
+      draw.style.strokeDashoffset = 0;
+      stations.forEach(function (s) { s.classList.add('on'); });
+      return;
+    }
+
+    function update() {
+      var r = route.getBoundingClientRect();
+      var total = route.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+
+      draw.style.strokeDashoffset = (L * (1 - p)).toFixed(2);
+
+      var m = toPct(draw.getPointAtLength(Math.max(0.001, p * L)));
+      marker.style.left = m.x;
+      marker.style.top = m.y;
+      marker.style.opacity = p > 0.002 ? 1 : 0;
+
+      trails.forEach(function (tr) {
+        var o = parseFloat(tr.getAttribute('data-o'));
+        var behind = p - o;
+        if (behind > 0) {
+          var q = toPct(draw.getPointAtLength(behind * L));
+          tr.style.left = q.x;
+          tr.style.top = q.y;
+          tr.style.opacity = 0.75;
+        } else {
+          tr.style.opacity = 0;
+        }
+      });
+
+      var idx = 0;
+      stations.forEach(function (s, i) {
+        var on = p >= s._t - 0.02;
+        s.classList.toggle('on', on);
+        if (on) idx = i;
+      });
+      num.textContent = '0' + (idx + 1);
+      bar.style.width = (p * 100) + '%';
+
+      ghosts[0].style.transform = 'translate3d(0,' + (-p * 160) + 'px,0)';
+      ghosts[1].style.transform = 'translate3d(0,' + (p * -260) + 'px,0)';
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; update(); });
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ---------- Image slots: use the image if it exists, otherwise keep the placeholder ---------- */
+  var slots = document.querySelectorAll('[data-src]');
+  slots.forEach(function (el) {
+    var src = el.getAttribute('data-src');
+    var label = (el.querySelector('span') || {}).textContent || 'Image';
+    el.classList.add('zoomable');
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', 'Open image: ' + label);
+
+    var tag = document.createElement('span');
+    tag.className = 'zoom-tag';
+    tag.setAttribute('aria-hidden', 'true');
+    tag.textContent = 'VIEW';
+    el.appendChild(tag);
+
+    var probe = new Image();
+    probe.onload = function () {
+      var img = document.createElement('img');
+      img.className = 'slot-img';
+      img.src = src;
+      img.alt = '';
+      el.insertBefore(img, el.firstChild);
+      el.classList.add('has-img');
+    };
+    probe.src = src;
+  });
+
+  /* ---------- Lightbox ---------- */
+  var dialog = document.getElementById('lightbox');
+  var stage = document.getElementById('lbStage');
+  var cap = document.getElementById('lbCap');
+  var closeBtn = document.getElementById('lbClose');
+  var lastTrigger = null;
+
+  function openLightbox(el) {
+    var src = el.getAttribute('data-src');
+    var label = (el.querySelector('span') || {}).textContent || 'Image';
+    stage.innerHTML = '';
+    if (el.classList.contains('has-img')) {
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = label;
+      stage.appendChild(img);
+    } else {
+      var ph = document.createElement('div');
+      ph.className = 'lb-ph';
+      ph.textContent = label;
+      stage.appendChild(ph);
+    }
+    cap.textContent = label;
+    lastTrigger = el;
+    dialog.classList.remove('closing');
+    dialog.showModal();
+    closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!dialog.open || dialog.classList.contains('closing')) return;
+    dialog.classList.add('closing');
+    setTimeout(function () {
+      dialog.close();
+      dialog.classList.remove('closing');
+      if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+    }, reduce ? 0 : 380);
+  }
+
+  slots.forEach(function (el) {
+    el.addEventListener('click', function () { openLightbox(el); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(el); }
+    });
+  });
+  closeBtn.addEventListener('click', closeLightbox);
+  dialog.addEventListener('cancel', function (e) { e.preventDefault(); closeLightbox(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) closeLightbox(); });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  function delayOf(el) {
+    return parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+  }
+  function show(el) {
+    el.classList.add('in');
+    // Once the entrance has finished, remove the transition so hover states never re-animate with a delay
+    setTimeout(function () { el.classList.add('settled'); }, delayOf(el) + 1100);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          show(en.target);
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in', 'settled'); });
+  }
+
+  /* ---------- Enquiry form (front-end preview) ---------- */
+  var form = document.getElementById('homeForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('homeStatus').textContent = 'Thank you. Your enquiry is noted. Connect this form to your backend to send it.';
+    form.reset();
+  });
+}());
+</script>
+
+
+<script>
+  
+
+(function () {
+  var seen = false;
+  try { seen = sessionStorage.getItem('cgEntry') === '1'; } catch (e) {}
+  if (location.search.indexOf('intro') > -1) seen = false;
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
+
+  /* YOUR PHOTOS: write your real file paths here (first one is the zoom photo).
+     Names are case sensitive on the live server. Missing files are skipped. */
+  var candidates = [
+    'gallery/ot-1.jpg', 'gallery/icu-1.jpg', 'gallery/infra-1.jpg', 'gallery/equipment-1.jpg',
+    'gallery/ot-2.jpg', 'gallery/icu-2.jpg', 'gallery/infra-2.jpg', 'gallery/equipment-2.jpg',
+    'images/intro-hospital.jpg', 'images/engineers-on-site.jpg', 'images/icu-corridor.jpg', 'images/nair-hospital.jpg'
+  ];
+  var files = [];
+  var shades = ['#263747', '#132D4F', '#6b572c', '#3d5873', '#8d7a4a', '#1d3a5f'];
+  var root = document.documentElement;
+
+  var css = document.createElement('style');
+  css.textContent =
+    'html.cg-entry{overflow:hidden}' +
+    /* hold the hero text until the intro ends, so it animates in afterwards */
+    'html.cg-entry .w>span{transform:translateY(105%)!important;transition:none!important}' +
+    'html.cg-entry .hero-kicker,html.cg-entry .hero-lede,html.cg-entry .hero-actions{opacity:0!important;transition:none!important}' +
+    '#cg-intro{position:fixed;inset:0;z-index:100000;background:#141414;overflow:hidden;color:#fff;font-family:Manrope,system-ui,sans-serif}' +
+    '#cg-wall{position:absolute;left:50%;top:50%}' +
+    '.cg-tile{position:absolute;background-size:cover;background-position:center}' +
+    '#cg-load{position:absolute;left:50%;top:50%;width:28px;height:2px;margin-left:-14px;background:#D7AC50}' +
+    '#cg-title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;text-align:center;text-shadow:0 2px 24px #000a}' +
+    '#cg-title div{font:400 clamp(2.4rem,6vw,5rem)/1.2 Fraunces,Georgia,serif;opacity:0}' +
+    '#cg-skip{position:absolute;right:24px;bottom:20px;background:#0B203Acc;border:1px solid #D7AC50;color:#fff;padding:9px 20px;font:inherit;cursor:pointer}';
+  document.head.appendChild(css);
+  root.classList.add('cg-entry');
+
+  var intro = document.createElement('div');
+  intro.id = 'cg-intro';
+  intro.innerHTML = '<div id="cg-load"></div><div id="cg-wall"></div>' +
+    '<div id="cg-title"><div>CG INFRA</div></div><button id="cg-skip" type="button">Skip</button>';
+  document.body.appendChild(intro);
+
+  function play() {
+  var wall = intro.querySelector('#cg-wall');
+  var w = Math.max(innerWidth * 0.21, 150), h = w * 0.64, gap = w * 0.12;
+  var shift = [0.45, -0.25, 0, -0.4, 0.3];   // staggered columns
+  var n = 1;
+
+  for (var c = -2; c <= 2; c++) {
+    for (var r = -3; r <= 3; r++) {
+      var centre = c === 0 && r === 0;
+      var name = files.length ? files[centre ? 0 : n % files.length] : '';
+      n++;
+      var t = document.createElement('div');
+      t.className = 'cg-tile';
+      t.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + (c * (w + gap) - w / 2) + 'px;top:' +
+        (r * (h + gap) + shift[c + 2] * h - h / 2) + 'px;background-color:' + shades[n % shades.length] +
+        (name ? ';background-image:url("' + name + '")' : '');
+      wall.appendChild(t);
+      t.animate([{ transform: 'translateY(' + (innerHeight * 1.4 + Math.abs(c) * 180) + 'px)' }, { transform: 'none' }],
+        { duration: 1500, delay: 400 + Math.abs(c) * 110 + (r + 3) * 45, easing: 'cubic-bezier(.16,.8,.2,1)', fill: 'both' });
+    }
+  }
+
+  intro.querySelector('#cg-load').animate([{ transform: 'scaleX(.2)' }, { transform: 'scaleX(2)', opacity: 0 }],
+    { duration: 600, fill: 'forwards' });
+
+  // zoom into the centre tile until it fills the screen
+  var scale = Math.max(innerWidth / w, innerHeight / h) * 1.03;
+  wall.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + scale + ')' }],
+    { duration: 1200, delay: 2300, easing: 'cubic-bezier(.75,0,.2,1)', fill: 'forwards' });
+
+  intro.querySelector('#cg-title div').animate(
+    [{ opacity: 0, transform: 'translateY(100%)' }, { opacity: 1, transform: 'none' }],
+    { duration: 700, delay: 3300, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('cgEntry', '1'); } catch (e) {}
+    root.classList.remove('cg-entry');
+    intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: 'forwards' })
+      ;
+    /* timer, not an animation event: the overlay is removed even if animations freeze */
+    setTimeout(function () { intro.remove(); css.remove(); }, 750);
+  }
+  intro.querySelector('#cg-skip').onclick = finish;
+  setTimeout(finish, 4600);
+  }
+
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    files = candidates.filter(function (src) { return loaded[src]; });
+    if (!files.length) console.warn('entry.js: no photos found. Check the paths in "candidates".');
+    play();
+  }
+  var loaded = {}, waiting = candidates.length;
+  candidates.forEach(function (src) {
+    var img = new Image();
+    img.onload = img.onerror = function (e) {
+      if (e.type === 'load') loaded[src] = true;
+      if (--waiting === 0) start();
+    };
+    img.src = src;
+  });
+  setTimeout(start, 1500);
+}());
+
+</script>
+
+
+
+<script>
+/* ===== EQUIPMENT JS START ===== */
+(function(){
+  const sec = document.getElementById('equipment');
+  if (!sec) return;
+  const track = sec.querySelector('#eqTrack');
+  const cards = [...track.querySelectorAll('.eq-card')];
+  const copy = sec.querySelector('.eq-copy');
+  const thumbs = sec.querySelector('.eq-thumbs');
+  const colors = ['#0B203A','#14506B','#1E4A40','#3B3560','#0B203A']; // background per card
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const steps = cards.length - 1;
+  const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+  let active = 0;
+  const stories = [];
+
+  cards.forEach((card, i) => {
+    const slot = card.querySelector('.slot');
+    if (!slot) return;
+    const name = card.querySelector('figcaption').textContent;
+
+    const thumb = document.createElement('button');
+    thumb.type = 'button'; thumb.className = 'eq-thumb';
+    thumb.setAttribute('aria-label', name);
+    thumb.onclick = () => go(i);
+    thumbs.appendChild(thumb);
+
+    card.querySelector('.lift').insertAdjacentHTML('beforeend',
+      '<div class="bars"></div>' +
+      '<button type="button" class="side l" aria-label="Previous photo">&#8249;</button>' +
+      '<button type="button" class="side r" aria-label="Next photo">&#8250;</button>' +
+      '<a class="enq" href="#contact" aria-label="Enquire about ' + name + '">+</a>' +
+      '<div class="tags"><span>Supply</span><span>Installation</span></div>');
+
+    const s = { card, shots: [], n: 0, t: 0 };
+    stories[i] = s;
+    const bars = card.querySelector('.bars');
+    const sides = card.querySelectorAll('.side');
+    sides.forEach(b => b.hidden = true);
+    sides[0].onclick = () => show(s, s.n - 1);
+    sides[1].onclick = () => show(s, s.n + 1);
+
+    // main photo, plus optional -2 and -3 (eq-op-table-2.jpg ...)
+    const base = slot.dataset.src;
+    [base, base.replace('.jpg','-2.jpg'), base.replace('.jpg','-3.jpg')].forEach((src, k) => {
+      const img = new Image();
+      img.onload = () => {
+        const d = document.createElement('div');
+        d.className = 'shot'; d.style.backgroundImage = 'url("' + src + '")'; d.dataset.k = k;
+        slot.appendChild(d);
+        s.shots.push(d); s.shots.sort((a,b) => a.dataset.k - b.dataset.k);
+        bars.innerHTML = '<i><b></b></i>'.repeat(s.shots.length);
+        sides.forEach(b => b.hidden = s.shots.length < 2);
+        if (k === 0) thumb.style.backgroundImage = 'url("' + src + '")';
+        show(s, 0);
+      };
+      img.src = src;
+    });
+  });
+
+  function show(s, n){
+    const len = s.shots.length;
+    if (!len) return;
+    s.n = (n + len) % len; s.t = 0;
+    s.shots.forEach((d,i) => d.classList.toggle('on', i === s.n));
+    s.card.querySelectorAll('.bars b').forEach((b,i) => b.style.width = i < s.n ? '100%' : '0');
+  }
+
+  function range(){ return sec.offsetHeight - innerHeight; }
+
+  function go(i){
+    i = clamp(i, 0, sec.classList.contains('pin') ? steps : cards.length - 1);
+    if (sec.classList.contains('pin')) {
+      scrollTo({ top: scrollY + sec.getBoundingClientRect().top + range() * i / steps, behavior: 'smooth' });
+    } else {
+      cards[i].scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'start' });
+      active = i; paint();
+    }
+  }
+  sec.querySelector('#eqPrev').onclick = () => go(active - 1);
+  sec.querySelector('#eqNext').onclick = () => go(active + 1);
+
+  function paint(){
+    sec.style.setProperty('--bg', colors[active % colors.length]);
+    thumbs.querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-current', i === active));
+  }
+
+  function render(){
+    if (!sec.classList.contains('pin')) return;
+    const r = sec.getBoundingClientRect();
+    const enter = clamp(1 - r.top / innerHeight);           // 0 = below screen, 1 = pinned
+    const p = clamp(-r.top / range()) * steps;              // which card we are on
+    const gap = cards[0].offsetWidth + 20;
+    const peek = parseFloat(getComputedStyle(sec).getPropertyValue('--peek'));
+
+    cards.forEach((c, i) => {
+      const d = i - p;
+      const x = d > 0 ? d * gap : Math.max(d, -1) * peek;   // slide in, then stack behind
+      const swing = (1 - enter) * (1 + i * .25);            // 3D entry, like the video
+      c.style.transform = 'translateX(' + (x + swing * 220) + 'px) rotateY(' + (-Math.min(swing,1) * 70) + 'deg)';
+      c.style.opacity = clamp(2 + d);
+      c.style.visibility = d < -1.99 ? 'hidden' : '';
+    });
+    copy.style.transform = 'translateY(' + (1 - enter) * 80 + 'px)';
+    copy.style.opacity = enter;
+
+    const a = Math.round(p);
+    if (a !== active) { active = a; paint(); }
+  }
+
+  function setup(){
+    const on = !calm.matches && innerHeight > 480;
+    sec.classList.toggle('pin', on);
+    sec.style.height = on ? (innerHeight + steps * innerHeight * .75) + 'px' : '';
+    if (!on) { cards.forEach(c => c.removeAttribute('style')); copy.removeAttribute('style'); }
+    paint(); render();
+  }
+
+  // keyboard users: bring the focused card into view
+  cards.forEach((c,i) => c.addEventListener('focusin', e => {
+    if (e.target.matches(':focus-visible') && i !== active) go(i);
+  }));
+
+  // story progress bar, auto-advance on the active card
+  let last = 0;
+  function tick(now){
+    const s = stories[active], dt = Math.min(now - last, 100); last = now;
+    if (s && s.shots.length > 1 && !calm.matches) {
+      s.t += dt / 3000;
+      const b = s.card.querySelectorAll('.bars b')[s.n];
+      if (b) b.style.width = clamp(s.t) * 100 + '%';
+      if (s.t >= 1) show(s, s.n + 1);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  let queued = false;
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; render(); });
+  }, { passive: true });
+  addEventListener('resize', setup);
+  setup();
+  requestAnimationFrame(tick);
+})();
+/* ===== EQUIPMENT JS END ===== */
+</script>
+
+</body>
+</html>

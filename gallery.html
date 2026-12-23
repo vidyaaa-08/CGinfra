@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Gallery | CG INFRA</title>
+<link rel="stylesheet" href="navbar-footer.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:#F4F4F4;color:#151515}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #D7AC50;outline-offset:3px}
+#rail{position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.item{position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w) * .5625);margin:calc(var(--w) * -.281) 0 0 calc(var(--w) * -.5);border-radius:4px;overflow:hidden;background:linear-gradient(150deg,#263747,#0B203A 60%,#6b572c);color:#fff;will-change:transform}
+.item img,.item video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#1B4470,#0B203A 55%,#06121F)}
+.bg i{position:absolute;inset:-90px;background:center/cover;filter:blur(45px) saturate(1.2);opacity:0;transition:opacity 1.2s;animation:breathe 14s ease-in-out infinite alternate}
+.bg i.on{opacity:1}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#0B203A80,#06121FE0)}
+@keyframes breathe{to{transform:scale(1.15) translate(2%,-2%)}}
+@media(prefers-reduced-motion:reduce){.bg i{animation:none;transition:none}}
+dialog{margin:auto;border:0;padding:0;background:transparent;max-width:94vw;color:#fff;overflow:visible}
+dialog::backdrop{background:rgba(11,32,58,.92)}
+#big{display:block;max-width:94vw;max-height:80vh;width:1100px;object-fit:contain}
+#cap{text-align:center;font-weight:400;margin-top:12px}
+#close{position:absolute;right:0;top:-36px;color:#fff}
+</style>
+</head>
+<body>
+<p id="component-error" role="alert" hidden>Page components could not be loaded. Open this page through the local XAMPP server.</p>
+<div id="site-header"></div>
+<main>
+  <section id="rail">
+    <div class="pin" id="pin">
+      <h1 class="sr">Our Gallery</h1>
+      <div class="bg" id="bg" aria-hidden="true"><i></i><i></i></div>
+      <div id="stack"></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<dialog id="box" aria-label="Photo viewer">
+  <button id="close" type="button">Close</button>
+  <img id="big" alt="">
+  <h2 id="cap"></h2>
+</dialog>
+<script>
+(function () {
+  Promise.all([
+    { id: "site-header", url: "navbar.html" },
+    { id: "site-footer", url: "footer.html" }
+  ].map(function (c) {
+    return fetch(c.url).then(function (r) {
+      if (!r.ok) throw new Error("Could not load " + c.url + ": " + r.status);
+      return r.text();
+    }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
+  })).then(function () {
+    var toggle = document.querySelector("#site-header .menu-toggle");
+    var nav = document.querySelector("#site-header .navlinks");
+    document.querySelectorAll("#site-header a[href^='#'], #site-footer a[href^='#']").forEach(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      if (id && !document.getElementById(id)) a.setAttribute("href", "index.html#" + id);
+    });
+    document.querySelectorAll("#site-header .navlinks a").forEach(function (a) {
+      if (new URL(a.getAttribute("href"), location.href).pathname === location.pathname) a.setAttribute("aria-current", "true");
+    });
+    if (toggle && nav) toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      nav.classList.toggle("is-open", !open);
+    });
+  }).catch(function (e) {
+    console.error("Page component loading failed:", e);
+    document.getElementById("component-error").hidden = false;
+  });
+}());
+
+// [file name in gallery/, caption]  (.mp4 bhi chalega)
+const photos = [
+  ["equipment-1.jpg","Modular operation theatre"],["icu-1.jpg","Intensive care unit"],
+  ["ot-1.jpg","Surgical lights"],["infra-1.jpg","Medical gas pipeline"],
+  ["ot-2.jpg","Theatre scrub area"],["icu-2.jpg","Patient ward"],
+  ["equipment-2.jpg","Patient monitors"],["infra-2.jpg","Hospital corridor"]
+];
+const $ = id => document.getElementById(id);
+const rail = $("rail"), box = $("box");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const last = photos.length - 1;
+let W, H, step, p = 0, active = -1;
+
+const items = photos.map(([file, caption], i) => {
+  const isVideo = file.endsWith(".mp4");
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "item";
+  b.setAttribute("aria-label", caption);
+  b.textContent = caption;
+  const m = document.createElement(isVideo ? "video" : "img");
+  if (isVideo) { m.muted = m.loop = m.playsInline = true; } else m.alt = "";
+  m.onerror = () => m.remove();
+  m.src = "gallery/" + file;
+  b.appendChild(m);
+  b.onclick = () => {
+    if (i !== active || isVideo) return go(i);
+    $("big").src = m.src; $("big").alt = caption; $("cap").textContent = caption;
+    box.showModal();
+  };
+  b.onfocus = () => { if (b.matches(":focus-visible")) go(i); };
+  $("stack").appendChild(b);
+
+  return { b };
+});
+
+const top0 = () => rail.getBoundingClientRect().top + scrollY;
+function go(i) { scrollTo({ top: top0() + i * step, behavior: calm ? "instant" : "smooth" }); }
+
+function render() {
+  p = Math.min(last, Math.max(0, -rail.getBoundingClientRect().top / step));
+  const small = .32, gap = 30;
+  const near = H / 2 + gap + H * small / 2, far = H * small + gap;
+  items.forEach(({ b }, i) => {
+    const d = i - p, a = Math.abs(d), t = Math.min(a, 1);
+    const y = Math.sign(d) * (t * near + Math.max(0, a - 1) * far);
+    b.style.transform = `translate3d(0,${y}px,0) scale(${1 - (1 - small) * t})`;
+    b.style.filter = `brightness(${1 - .45 * t})`;
+  });
+  const n = Math.round(p);
+  if (n !== active) {
+    active = n;
+    // background = current photo, crossfade between two layers
+    const layers = $("bg").children, next = layers[0].classList.contains("on") ? 1 : 0;
+    const file = photos[n][0];
+    layers[next].style.backgroundImage = file.endsWith(".mp4") ? "none" : `url("gallery/${file}")`;
+    layers[next].classList.add("on");
+    layers[1 - next].classList.remove("on");
+    items.forEach(({ b }, i) => {
+      const v = b.querySelector("video");
+      if (v) i === n ? v.play().catch(() => {}) : v.pause();
+    });
+  }
+}
+
+function size() {
+  W = Math.min(innerWidth < 700 ? innerWidth * .86 : innerWidth * .48, innerHeight * .9);
+  H = W * .5625;
+  step = innerHeight * .5;
+  $("pin").style.setProperty("--w", W + "px");
+  rail.style.height = innerHeight + last * step + "px";
+  render();
+}
+
+addEventListener("scroll", render, { passive: true });
+addEventListener("resize", size);
+$("close").onclick = () => box.close();
+size();
+</script>
+</body>
+</html>
