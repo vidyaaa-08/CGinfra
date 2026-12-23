@@ -1755,6 +1755,18 @@
         order: 0
       }
 
+      .intro-media {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3
+      }
+
+      .intro-badge {
+        position: static;
+        max-width: none;
+        margin-top: 16px
+      }
+
       .principles {
         grid-template-columns: 1fr
       }
@@ -1767,12 +1779,14 @@
         grid-template-columns: 1fr
       }
 
+      .lead .slot,
       .lead:last-child .slot {
-        height: 460px
+        height: 320px
       }
 
       .stats-grid {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+        transform: translateY(-24px)
       }
 
       .stat {
@@ -1780,12 +1794,29 @@
         border-bottom: 1px solid rgba(11, 32, 58, .18)
       }
 
+      .cap-tab {
+        padding: 18px 0
+      }
+
+      .cta-actions .btn {
+        width: 100%
+      }
+
+      .lb {
+        width: 94vw
+      }
+
       .lb-close {
-        top: -50px
+        top: 10px;
+        right: 10px
       }
 
       .hero-blue {
         display: none
+      }
+
+      .hero-pills {
+        flex-wrap: wrap
       }
 
       .hero-controls {

@@ -1983,6 +1983,44 @@
 
     @media (max-width:640px) {
 
+      .hero-copy {
+        padding-top: clamp(110px, 16vh, 140px);
+        padding-bottom: 120px
+      }
+
+      .hero-actions {
+        margin-top: 28px
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 15px 22px
+      }
+
+      .hero-placeholder-label {
+        display: none
+      }
+
+      .intro-media {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3
+      }
+
+      .intro-media::before {
+        inset: 14px -10px -10px 14px
+      }
+
+      .sol-side .slot {
+        height: 240px;
+        margin-top: 24px
+      }
+
+      .infra-visual {
+        min-height: 300px
+      }
+
       .infra-grid,
       .proj-row {
         grid-template-columns: 1fr
@@ -1996,16 +2034,22 @@
         grid-template-columns: 1fr
       }
 
+      form.enq .btn {
+        width: 100%;
+        justify-content: center
+      }
+
       .acc-content {
         grid-template-columns: 1fr
       }
 
-      .eq-card .slot {
-        height: 360px
+      .wk-view {
+        padding: 6px
       }
 
       .lb-close {
-        top: -50px
+        top: 10px;
+        right: 10px
       }
     }
 

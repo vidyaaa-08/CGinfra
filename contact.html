@@ -161,9 +161,15 @@ form.enq{background:var(--paper);color:var(--slate);padding:clamp(28px,3.4vw,44p
   .ch:last-child{border-bottom:0}
 }
 @media (max-width:640px){
-  form.enq{grid-template-columns:1fr}
+  .hero{padding:clamp(116px,16vh,140px) 20px clamp(84px,12vh,110px)}
+  .hero-placeholder-label{display:none}
+  .hero-quick strong{font-size:20px}
+  .enq-grid > *{min-width:0}
+  form.enq{grid-template-columns:1fr;padding:24px 18px}
   .submit{width:100%;justify-content:center}
-  .office,.office.main{padding:26px 22px}
+  .office,.office.main{padding:26px 20px;min-width:0}
+  .office dl div{grid-template-columns:1fr;gap:2px}
+  .closing-actions .btn{width:100%}
 }
 
 /* ---------- REDUCED MOTION ---------- */

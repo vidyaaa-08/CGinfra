@@ -269,16 +269,27 @@
 
 @media (max-width:899.98px){
   .site-header{gap:12px}
+  .site-header > *{min-width:0}
   .nav-cta{display:none}
   .nav-cta-mobile{
     display:inline-flex;align-self:flex-start;align-items:center;gap:10px;
     margin-top:24px;padding:16px 22px;
     color:#F4F6F8;background:#0B203A;font-size:14px;font-weight:700;
   }
+  .navlinks{padding:96px clamp(20px,6vw,48px) 36px}
+  .footer-intro{flex:1 1 100%;min-width:0}
+  .footer-links{flex:1 1 150px;min-width:0}
 }
 @media (max-width:480px){
-  .site-header{padding-top:8px;padding-bottom:8px}
-  .brand-logo{height:52px}
+  .site-header{padding:8px 16px;gap:8px}
+  .brand-logo{height:46px}
+  .menu-toggle{gap:8px;font-size:11px;letter-spacing:.12em}
+  .menu-icon{width:22px}
+  .navlinks a.main-link{font-size:clamp(28px,8vw,40px)}
+  .site-footer{padding:48px 16px 24px;gap:32px}
+  .footer-columns{gap:28px}
+  .footer-brand .brand-logo{height:76px}
+  .footer-bottom{overflow-wrap:anywhere}
 }
 @media (prefers-reduced-motion:reduce){
   .navlinks,.navlinks a,.menu-icon i,.menu-text > span,.nav-secondary a{transition-duration:.01ms !important;transition-delay:0s !important}
