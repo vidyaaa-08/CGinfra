@@ -173,135 +173,57 @@
       transform: none
     }
 
-    /* =========== HERO =========== */
+    /* =========== AUTO-SCROLL HERO BANNER =========== */
     .hero {
       position: relative;
-      min-height: 100svh;
+      min-height: 82svh;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 130px 20px 100px;
-      background: radial-gradient(1000px 600px at 50% 42%, rgba(215, 172, 80, .14), transparent 62%), radial-gradient(760px 560px at 14% 84%, rgba(26, 68, 118, .42), transparent 62%), radial-gradient(760px 560px at 86% 18%, rgba(26, 68, 118, .34), transparent 60%), linear-gradient(180deg, #08182C 0%, #050F1D 100%)
+      padding: 120px 20px 84px;
+      background: #08182C;
+      isolation: isolate
     }
 
-    .hero::before {
-      content: "";
+    .hero-carousel {
       position: absolute;
       inset: 0;
-      pointer-events: none;
-      background-image: linear-gradient(rgba(215, 172, 80, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(215, 172, 80, .05) 1px, transparent 1px);
-      background-size: 64px 64px;
-      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 18%, transparent 76%);
-      mask-image: radial-gradient(ellipse at 50% 50%, #000 18%, transparent 76%)
+      z-index: 0;
+      overflow: hidden
     }
 
-    .hero-ring {
-      position: absolute;
-      width: min(76vw, 840px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 1px solid rgba(215, 172, 80, .14);
-      pointer-events: none;
-      animation: spin 70s linear infinite
+    .hero-track {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      transition: transform 1.15s cubic-bezier(.7, 0, .2, 1);
+      will-change: transform
     }
 
-    .hero-ring::before,
-    .hero-ring::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      border: 1px dashed rgba(215, 172, 80, .12)
+    .hero-slide {
+      position: relative;
+      flex: 0 0 25%;
+      height: 100%;
+      overflow: hidden
     }
 
-    .hero-ring::before {
-      inset: 14%
-    }
-
-    .hero-ring::after {
-      inset: 30%;
-      border-style: solid;
-      border-color: rgba(255, 255, 255, .06)
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg)
-      }
-    }
-
-    .orbit-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 1
-    }
-
-    .orbit-plate {
-      position: absolute;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(233, 201, 131, .32);
-      box-shadow: 0 34px 70px -26px rgba(0, 0, 0, .8);
-      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--rot, 0deg));
-      transition: transform 1.1s var(--ease);
-      cursor: pointer
-    }
-
-    .orbit-plate img {
+    .hero-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .8s var(--ease)
+      object-position: center
     }
 
-    .orbit-plate:hover img {
-      transform: scale(1.08)
-    }
-
-    .orbit-plate span {
+    .hero::after {
+      content: "";
       position: absolute;
-      left: 10px;
-      bottom: 8px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(5, 15, 29, .76)
-    }
-
-    .op-1 {
-      width: clamp(140px, 17vw, 250px);
-      aspect-ratio: 4/3;
-      top: 14%;
-      left: 4%;
-      --rot: -6deg
-    }
-
-    .op-2 {
-      width: clamp(130px, 15vw, 220px);
-      aspect-ratio: 3/4;
-      top: 16%;
-      right: 5%;
-      --rot: 5deg
-    }
-
-    .op-3 {
-      width: clamp(145px, 16vw, 240px);
-      aspect-ratio: 4/3;
-      bottom: 14%;
-      left: 8%;
-      --rot: 4deg
-    }
-
-    .op-4 {
-      width: clamp(155px, 18vw, 270px);
-      aspect-ratio: 16/10;
-      bottom: 12%;
-      right: 6%;
-      --rot: -4deg
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(5, 15, 29, .62) 0%, rgba(5, 15, 29, .54) 48%, rgba(5, 15, 29, .84) 100%),
+        radial-gradient(ellipse at center, rgba(11, 32, 58, .35), rgba(5, 15, 29, .78))
     }
 
     .hero-center {
@@ -314,10 +236,11 @@
     .hero-title {
       font-family: var(--serif);
       font-weight: 300;
-      font-size: clamp(54px, 9.2vw, 132px);
-      line-height: .92;
+      font-size: clamp(46px, 7.6vw, 112px);
+      line-height: .96;
       letter-spacing: -.03em;
-      margin-top: 22px
+      margin-top: 20px;
+      text-shadow: 0 10px 36px rgba(0, 0, 0, .42)
     }
 
     .hero-title em {
@@ -330,15 +253,16 @@
     }
 
     .hero-sub {
-      max-width: 46ch;
-      margin: 28px auto 0;
+      max-width: 48ch;
+      margin: 24px auto 0;
       font-size: 16px;
       line-height: 1.72;
-      color: #BAC8D9
+      color: #DCE5F0;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, .45)
     }
 
     .hero-actions {
-      margin-top: 34px;
+      margin-top: 32px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -369,30 +293,57 @@
 
     .btn-ghost {
       padding: 14px 26px;
-      border: 1px solid rgba(233, 201, 131, .4);
+      border: 1px solid rgba(233, 201, 131, .55);
+      background: rgba(5, 15, 29, .38);
+      backdrop-filter: blur(6px);
       font-weight: 600
     }
 
     .btn-ghost:hover {
       border-color: var(--gold);
-      background: rgba(215, 172, 80, .12);
+      background: rgba(215, 172, 80, .18);
       transform: translateY(-2px)
+    }
+
+    .hero-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .hero-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .36);
+      cursor: pointer;
+      transition: background .35s, width .35s var(--ease)
+    }
+
+    .hero-dot.on {
+      width: 48px;
+      background: var(--gold)
     }
 
     .hero-stats {
       position: absolute;
       left: 50%;
-      bottom: 30px;
+      bottom: 48px;
       transform: translateX(-50%);
       z-index: 3;
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .14em;
       text-transform: uppercase;
-      color: rgba(233, 201, 131, .82);
+      color: rgba(233, 201, 131, .88);
       white-space: nowrap
     }
 
@@ -1428,16 +1379,13 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="top">
-      <div class="hero-ring" aria-hidden="true"></div>
-      <div class="orbit-layer" aria-hidden="true">
-        <div class="orbit-plate op-1" data-depth=".9" data-open="0"><img src="images/homeimg1.png" alt=""><span>OT
-            Suite</span></div>
-        <div class="orbit-plate op-2" data-depth="1.2" data-open="1"><img src="images/aboutbanner3.png" alt=""><span>ICU
-            Bay</span></div>
-        <div class="orbit-plate op-3" data-depth=".75" data-open="2"><img src="gallery/ot-1.jpg"
-            alt=""><span>Surgical</span></div>
-        <div class="orbit-plate op-4" data-depth="1.05" data-open="9"><img src="images/homebanner2.png"
-            alt=""><span>Suite</span></div>
+      <div class="hero-carousel" aria-hidden="true">
+        <div class="hero-track" id="heroTrack">
+          <div class="hero-slide"><img src="images/homeimg1.png" alt=""></div>
+          <div class="hero-slide"><img src="images/aboutbanner3.png" alt=""></div>
+          <div class="hero-slide"><img src="images/homebanner3.png" alt=""></div>
+          <div class="hero-slide"><img src="images/homebanner2.png" alt=""></div>
+        </div>
       </div>
       <div class="hero-center">
         <p class="kicker">CG INFRA &middot; Gallery</p>
@@ -1446,39 +1394,18 @@
           hospital architecture and medical systems.</p>
         <div class="hero-actions">
           <a href="#gallery" class="btn btn-gold">Browse the gallery <span aria-hidden="true">&#8595;</span></a>
-          <a href="#spotlight" class="btn btn-ghost">Featured projects <span aria-hidden="true">&#8594;</span></a>
+          <a href="project.html" class="btn btn-ghost">View projects <span aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
       <div class="hero-stats" aria-hidden="true">
         <span id="heroTotal">13 Photos</span><span class="dot"></span><span>04 Disciplines</span><span
           class="dot"></span><span>Scroll to explore</span>
       </div>
-    </section>
-
-    <!-- SPOTLIGHT -->
-    <section class="spotlight" id="spotlight">
-      <div class="wrap">
-        <div class="spot-head">
-          <div data-reveal="left">
-            <p class="kicker">Highlights</p>
-            <h2>Four rooms, <em>one standard.</em></h2>
-          </div>
-          <p data-reveal="right">Select a highlight to preview it, or open it for a closer look.</p>
-        </div>
-        <div class="spot-grid">
-          <div class="spot-list" id="spotList" data-reveal="left"></div>
-          <div class="spot-stage" id="spotStage" data-reveal="scale" role="button" tabindex="0"
-            aria-label="Open featured image">
-            <div id="spotSlides"></div>
-            <div class="spot-overlay">
-              <div>
-                <p class="cat" id="spotCat"></p>
-                <h3 id="spotTitle"></h3>
-              </div>
-              <span class="inspect">Open &#8599;</span>
-            </div>
-          </div>
-        </div>
+      <div class="hero-dots" id="heroDots" aria-label="Hero banner slides">
+        <button type="button" class="hero-dot on" aria-label="Slide 1"></button>
+        <button type="button" class="hero-dot" aria-label="Slide 2"></button>
+        <button type="button" class="hero-dot" aria-label="Slide 3"></button>
+        <button type="button" class="hero-dot" aria-label="Slide 4"></button>
       </div>
     </section>
 
@@ -1622,54 +1549,24 @@
       addEventListener("scroll", updateRail, { passive: true });
       updateRail();
 
-      /* ---------- Hero parallax & plate clicks ---------- */
-      var orbit = document.querySelectorAll(".orbit-plate");
-      orbit.forEach(function (p) { p.addEventListener("click", function () { openLightbox(Number(p.dataset.open)); }); });
-      if (fine && !reduce) {
-        document.querySelector(".hero").addEventListener("pointermove", function (e) {
-          var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-          orbit.forEach(function (p) {
-            var d = Number(p.dataset.depth || 1);
-            p.style.setProperty("--px", (x * 46 * d) + "px");
-            p.style.setProperty("--py", (y * 34 * d) + "px");
-          });
+      /* ---------- Auto-scroll hero banner ---------- */
+      var heroTrack = document.getElementById("heroTrack");
+      var heroDots = document.querySelectorAll("#heroDots .hero-dot");
+      if (heroTrack && heroDots.length) {
+        var heroIdx = 0;
+        var heroTotal = heroDots.length;
+        function setHeroSlide(n) {
+          heroIdx = (n + heroTotal) % heroTotal;
+          heroTrack.style.transform = "translateX(-" + (heroIdx * 100 / heroTotal) + "%)";
+          heroDots.forEach(function (d, i) { d.classList.toggle("on", i === heroIdx); });
+        }
+        heroDots.forEach(function (d, i) {
+          d.addEventListener("click", function () { setHeroSlide(i); });
         });
+        if (!reduce) {
+          setInterval(function () { setHeroSlide(heroIdx + 1); }, 4500);
+        }
       }
-
-      /* ---------- Spotlight ---------- */
-      var spotList = document.getElementById("spotList"), spotSlides = document.getElementById("spotSlides");
-      var spotCat = document.getElementById("spotCat"), spotTitle = document.getElementById("spotTitle");
-      var spotBtns = [], spotEls = [], spotIdx = 0;
-      SPOTLIGHT_IDS.forEach(function (itemIdx, n) {
-        var it = ITEMS[itemIdx];
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "spot-btn" + (n === 0 ? " on" : "");
-        b.innerHTML = '<span class="num">' + pad(n + 1) + '</span><span><span class="lbl">' + it.title + '</span><span class="sub">' + it.subtitle + '</span></span><span class="arr" aria-hidden="true">&#8599;</span>';
-        b.addEventListener("mouseenter", function () { setSpot(n); });
-        b.addEventListener("focus", function () { setSpot(n); });
-        b.addEventListener("click", function () { setSpot(n); openLightbox(itemIdx); });
-        spotList.appendChild(b);
-        spotBtns.push(b);
-        var s = document.createElement("div");
-        s.className = "spot-slide" + (n === 0 ? " on" : "");
-        s.innerHTML = '<img src="' + it.src + '" alt="' + it.title + '">';
-        spotSlides.appendChild(s);
-        spotEls.push(s);
-      });
-      function setSpot(n) {
-        spotIdx = n;
-        spotBtns.forEach(function (b, i) { b.classList.toggle("on", i === n); });
-        spotEls.forEach(function (s, i) { s.classList.toggle("on", i === n); });
-        spotCat.textContent = LABEL[ITEMS[SPOTLIGHT_IDS[n]].cat];
-        spotTitle.textContent = ITEMS[SPOTLIGHT_IDS[n]].title;
-      }
-      setSpot(0);
-      var spotStage = document.getElementById("spotStage");
-      spotStage.addEventListener("click", function () { openLightbox(SPOTLIGHT_IDS[spotIdx]); });
-      spotStage.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(SPOTLIGHT_IDS[spotIdx]); }
-      });
 
       /* ---------- Gallery grid & filters ---------- */
       var gFilters = document.getElementById("gFilters"), gGrid = document.getElementById("gGrid");

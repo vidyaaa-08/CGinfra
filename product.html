@@ -397,192 +397,105 @@
       }
     }
 
-    /* ---------- FEATURED: PINNED CAROUSEL (matches reference video composition) ---------- */
+    /* ---------- FEATURED: DRAG WHEEL ---------- */
     .feat {
       padding: 0;
       height: 420vh;
-      background: #F6EDE4;
-      color: var(--ink)
+      background: #FAF3EC
     }
 
     .feat-sticky {
       position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden
+      top: var(--hdr, 84px);
+      height: calc(100vh - var(--hdr, 84px));
+      height: calc(100svh - var(--hdr, 84px));
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none
     }
 
-    .feat-mound {
-      position: absolute;
-      left: -14%;
-      right: -14%;
-      bottom: -40vh;
-      height: 92vh;
-      background: var(--navy);
-      border-radius: 50% 50% 0 0/42% 42% 0 0;
-      z-index: 1
+    /* ---------- FEATURED: animated background ---------- */
+    .feat-sticky {
+      background: #FAF3EC;
+      transition: background-color .8s
     }
 
-    .feat-arc {
-      position: absolute;
-      left: 0;
-      top: 23vh;
-      width: 100%;
-      height: 30vh;
-      z-index: 2;
-      pointer-events: none;
-      overflow: visible
+    #featWheel>path {
+      transition: fill .8s
     }
 
-    .feat-name {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: clamp(84px, 11vh, 120px);
-      text-align: center;
-      font-family: var(--serif);
-      font-weight: 300;
-      text-transform: uppercase;
-      font-size: clamp(40px, 7vw, 112px);
-      line-height: .95;
-      letter-spacing: -.005em;
-      color: #9A7230;
-      z-index: 4;
-      padding: 0 20px
-    }
-
-    .feat-name.rise {
-      animation: rise .7s var(--ease) backwards
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(16px)
-      }
-    }
-
-    .feat-stage {
-      position: absolute;
-      inset: 0;
-      perspective: 1400px;
-      z-index: 3
-    }
-
-    .feat-item {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      height: min(46vh, 420px);
-      aspect-ratio: 3/4;
-      transform-style: preserve-3d;
-      will-change: transform, opacity
-    }
-
-    .feat-card {
+    .feat-fx {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      border-radius: 12px;
-      box-shadow: 0 40px 60px -30px rgba(11, 32, 58, .6)
+      pointer-events: none
     }
 
-    .feat-card .ico {
-      position: absolute;
-      inset: 18% 20% 42%;
-      width: auto;
-      height: auto
-    }
-
-    .feat-card img {
+    /* blueprint / floor plan */
+    .feat-fx .plan-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover
+      fill: none;
+      stroke: var(--brass);
+      stroke-width: 1.2;
+      opacity: .35
     }
 
-    .feat-label {
+    .feat-fx .plan-bg path {
+      stroke-dasharray: 1;
+      animation: fx-draw 9s ease-in-out infinite;
+      animation-delay: var(--w)
+    }
+
+    @keyframes fx-draw {
+      0% {
+        stroke-dashoffset: 1;
+        opacity: 0
+      }
+
+      5% {
+        opacity: 1
+      }
+
+      45%,
+      75% {
+        stroke-dashoffset: 0;
+        opacity: 1
+      }
+
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0
+      }
+    }
+
+    /* waves */
+    .feat-fx .wave {
       position: absolute;
       left: 0;
-      right: 0;
       bottom: 0;
-      padding: 18px 16px 20px;
-      text-align: center;
-      font-family: var(--serif);
-      font-size: clamp(18px, 1.8vw, 26px);
-      line-height: 1.1
+      width: 200%;
+      height: 26%;
+      fill: var(--brass-2);
+      opacity: .1;
+      animation: fx-wave 16s linear infinite
     }
 
-    .feat-pill {
-      position: absolute;
-      left: 50%;
-      bottom: -58px;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      background: #fff;
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 9px 18px;
-      border-radius: 999px;
-      box-shadow: 0 10px 24px -12px rgba(11, 32, 58, .5);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .4s ease
+    .feat-fx .wave.two {
+      height: 19%;
+      opacity: .14;
+      animation-duration: 10s;
+      animation-direction: reverse
     }
 
-    .feat-item.on .feat-pill {
-      opacity: 1;
-      pointer-events: auto
-    }
-
-    .feat-meta {
-      position: absolute;
-      left: clamp(20px, 5vw, 72px);
-      right: clamp(20px, 5vw, 72px);
-      bottom: clamp(28px, 6vh, 56px);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      z-index: 4
-    }
-
-    .feat-cat {
-      font-size: 14px;
-      color: var(--brass-2);
-      font-weight: 500;
-      margin-bottom: 6px
-    }
-
-    .feat-desc {
-      font-size: 15px;
-      color: rgba(255, 255, 255, .82);
-      max-width: 38ch
-    }
-
-    .feat-prog {
-      display: flex;
-      gap: 10px;
-      flex: none
-    }
-
-    .feat-prog span {
-      position: relative;
-      width: 40px;
-      height: 2px;
-      background: rgba(255, 255, 255, .22);
-      overflow: hidden
-    }
-
-    .feat-prog span::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--brass-2);
-      transform: scaleX(var(--f, 0));
-      transform-origin: left
+    @keyframes fx-wave {
+      to {
+        transform: translateX(-50%)
+      }
     }
 
     .feat-cue {
@@ -590,65 +503,140 @@
       left: 50%;
       bottom: 14px;
       transform: translateX(-50%);
-      font-size: 13px;
-      color: rgba(255, 255, 255, .7);
-      transition: opacity .4s;
-      z-index: 4;
+      z-index: 30;
+      font: 500 12px var(--sans);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #fff;
+      pointer-events: none
+    }
+
+    .feat-line {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      z-index: 30;
+      height: 3px;
+      width: 100%;
+      background: var(--brass-2);
+      transform: scaleX(0);
+      transform-origin: left
+    }
+
+    .feat-sticky.dragging {
+      cursor: grabbing
+    }
+
+    .feat-bg {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      width: max(96vw, 900px);
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      pointer-events: none
+    }
+
+    .feat-bg svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible
+    }
+
+    .feat-stage {
+      position: absolute;
+      inset: 0
+    }
+
+    .feat-item {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--s);
+      height: var(--s);
+      perspective: 1100px;
+      will-change: transform
+    }
+
+    .feat-spin {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 26px 24px rgba(7, 23, 43, .32))
+    }
+
+    .feat-spin svg,
+    .feat-spin img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none
+    }
+
+    /* asli photo load ho jaye to drawing chhup jati hai */
+    .feat-item.has-photo svg {
+      display: none
+    }
+
+    .feat-item.spin .feat-spin {
+      animation: feat-spin 1.1s cubic-bezier(.45, .05, .25, 1)
+    }
+
+    @keyframes feat-spin {
+      from {
+        transform: rotateY(0)
+      }
+
+      to {
+        transform: rotateY(360deg)
+      }
+    }
+
+    .feat-pill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px -10px rgba(11, 32, 58, .45);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .25s
+    }
+
+    .feat-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--brass);
+      transform: rotate(45deg)
+    }
+
+    .feat-pill.show {
+      opacity: 1
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
       white-space: nowrap
-    }
-
-    @media (max-width:640px) {
-      .feat-meta {
-        flex-direction: column-reverse;
-        align-items: flex-start
-      }
-
-      .feat-desc {
-        display: none
-      }
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      .feat {
-        height: auto;
-        padding: 90px clamp(20px, 5vw, 72px);
-        background: var(--paper)
-      }
-
-      .feat-sticky {
-        position: relative;
-        height: auto;
-        overflow: visible
-      }
-
-      .feat-mound,
-      .feat-arc,
-      .feat-name,
-      .feat-meta,
-      .feat-cue,
-      .feat-pill {
-        display: none
-      }
-
-      .feat-stage {
-        position: relative;
-        inset: auto;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 24px;
-        perspective: none
-      }
-
-      .feat-item {
-        position: relative;
-        left: auto;
-        top: auto;
-        height: 360px;
-        width: auto;
-        aspect-ratio: auto;
-        transform: none !important;
-        opacity: 1 !important
-      }
     }
 
     /* ---------- RANGE ---------- */
@@ -1345,18 +1333,6 @@
         width: 100%
       }
 
-      .feat-item {
-        height: min(38vh, 320px)
-      }
-
-      .feat-name {
-        font-size: clamp(30px, 9vw, 48px)
-      }
-
-      .feat-pill {
-        bottom: -46px
-      }
-
       .tabs {
         overflow-x: auto;
         flex-wrap: nowrap;
@@ -1510,30 +1486,166 @@
     </div>
   </section>
 
-  <!-- FEATURED: pinned carousel (reference composition) -->
-  <section class="feat" id="featured" aria-label="Featured products">
+  <!-- FEATURED: drag wheel -->
+  <section class="feat" id="featured" aria-label="Featured products" tabindex="0">
     <div class="feat-sticky">
-      <div class="feat-mound" aria-hidden="true"></div>
-      <svg class="feat-arc" viewBox="0 0 1400 400" aria-hidden="true">
-        <defs>
-          <path id="arcPath" d="M-40 340 Q700 -40 1440 340" />
-        </defs>
-        <text font-family="Newsreader, Georgia, serif" font-size="130" font-weight="300" fill="#D9B06A" opacity=".9">
-          <textPath href="#arcPath" textLength="1480" lengthAdjust="spacingAndGlyphs">CARE · PRECISION · SUPPORT · CARE
-          </textPath>
-        </text>
-      </svg>
-      <h2 class="feat-name" id="featName">Electric ICU bed</h2>
-      <div class="feat-stage" id="featStage"></div>
-      <div class="feat-meta">
-        <div>
-          <p class="feat-cat" id="featCat">Critical care</p>
-          <p class="feat-desc" id="featDesc">Multi-position electric bed for intensive care, with powered height and
-            backrest adjustment.</p>
-        </div>
-        <div class="feat-prog" id="featProg" aria-hidden="true"></div>
+      <div class="feat-fx" aria-hidden="true">
+        <svg class="plan-bg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMin slice">
+          <path pathLength="1" style="--w:0.0s" d="M40 40H360V250H40Z" />
+          <path pathLength="1" style="--w:0.5s" d="M40 160H150M230 160H360" />
+          <path pathLength="1" style="--w:1.0s" d="M150 40V120" />
+          <path pathLength="1" style="--w:1.5s" d="M150 160A40 40 0 0 1 190 200" />
+          <path pathLength="1" style="--w:2.0s" d="M1040 30H1360V280H1040Z" />
+          <path pathLength="1" style="--w:0.0s" d="M1200 30V130M1200 200V280" />
+          <path pathLength="1" style="--w:0.5s" d="M1040 150H1130" />
+          <path pathLength="1" style="--w:1.0s" d="M1200 200A50 50 0 0 0 1150 250" />
+          <path pathLength="1" style="--w:1.5s" d="M430 60H560V120H430ZM445 72H490V108H445Z" />
+          <path pathLength="1" style="--w:2.0s" d="M860 70H990V130H860ZM940 82H978V118H940Z" />
+        </svg>
       </div>
+      <div class="feat-bg" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000">
+          <g id="featWheel">
+            <path
+              d="M436.4 26.4Q500.0 0.0 563.6 26.4L789.9 120.1Q853.6 146.4 879.9 210.1L973.6 436.4Q1000.0 500.0 973.6 563.6L879.9 789.9Q853.6 853.6 789.9 879.9L563.6 973.6Q500.0 1000.0 436.4 973.6L210.1 879.9Q146.4 853.6 120.1 789.9L26.4 563.6Q0.0 500.0 26.4 436.4L120.1 210.1Q146.4 146.4 210.1 120.1Z"
+              fill="#0B203A" />
+          </g>
+        </svg>
+      </div>
+      <div class="feat-fx" aria-hidden="true">
+        <svg class="wave" viewBox="0 0 2880 200" preserveAspectRatio="none">
+          <path
+            d="M0 60Q180 0 360 60Q540 120 720 60Q900 0 1080 60Q1260 120 1440 60Q1620 0 1800 60Q1980 120 2160 60Q2340 0 2520 60Q2700 120 2880 60V200H0Z" />
+        </svg>
+        <svg class="wave two" viewBox="0 0 2880 200" preserveAspectRatio="none">
+          <path
+            d="M0 60Q180 0 360 60Q540 120 720 60Q900 0 1080 60Q1260 120 1440 60Q1620 0 1800 60Q1980 120 2160 60Q2340 0 2520 60Q2700 120 2880 60V200H0Z" />
+        </svg>
+      </div>
+      <div class="feat-stage" id="featStage">
+        <div class="feat-item" data-name="Electric ICU bed">
+          <div class="feat-spin">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Electric ICU bed">
+              <rect x="28" y="108" width="24" height="178" rx="10" fill="#5B6B7C" />
+              <rect x="34" y="116" width="12" height="160" rx="6" fill="#D5DDE7" />
+              <rect x="348" y="160" width="24" height="126" rx="10" fill="#5B6B7C" />
+              <rect x="48" y="214" width="304" height="34" rx="8" fill="#132D4F" />
+              <path d="M50 216L58 190L156 150Q170 145 176 158L186 184L346 184V216Z" fill="#FFFFFF" />
+              <rect x="72" y="128" width="66" height="30" rx="14" fill="#D5DDE7" transform="rotate(-22 105 143)" />
+              <path d="M168 180H346V216H168Z" fill="#D9B06A" />
+              <path d="M190 184H320M200 184V150H312V184M228 150V184M256 150V184M284 150V184" stroke="#D5DDE7"
+                stroke-width="8" fill="none" stroke-linecap="round" />
+              <rect x="96" y="248" width="18" height="42" rx="3" fill="#5B6B7C" />
+              <rect x="286" y="248" width="18" height="42" rx="3" fill="#5B6B7C" />
+              <rect x="70" y="278" width="260" height="14" rx="6" fill="#D5DDE7" />
+              <circle cx="78" cy="308" r="20" fill="#263747" />
+              <circle cx="78" cy="308" r="8" fill="#D5DDE7" />
+              <circle cx="322" cy="308" r="20" fill="#263747" />
+              <circle cx="322" cy="308" r="8" fill="#D5DDE7" />
+            </svg>
+            <img src="assets/products/cutout/icu-bed.png" alt="Electric ICU bed" draggable="false"
+              onload="this.closest('.feat-item').classList.add('has-photo')" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="feat-item" data-name="Patient trolley">
+          <div class="feat-spin">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Patient trolley">
+              <rect x="40" y="174" width="320" height="30" rx="10" fill="#132D4F" />
+              <rect x="52" y="146" width="296" height="32" rx="14" fill="#FFFFFF" />
+              <rect x="62" y="132" width="70" height="24" rx="12" fill="#D5DDE7" />
+              <path d="M110 146V112H310V146M150 112V146M190 112V146M230 112V146M270 112V146" stroke="#D9B06A"
+                stroke-width="9" fill="none" stroke-linecap="round" />
+              <path d="M100 204L280 284M280 204L100 284" stroke="#D5DDE7" stroke-width="14" stroke-linecap="round" />
+              <rect x="72" y="268" width="256" height="18" rx="6" fill="#5B6B7C" />
+              <circle cx="90" cy="308" r="22" fill="#263747" />
+              <circle cx="90" cy="308" r="9" fill="#D5DDE7" />
+              <circle cx="310" cy="308" r="22" fill="#263747" />
+              <circle cx="310" cy="308" r="9" fill="#D5DDE7" />
+            </svg>
+            <img src="assets/products/cutout/patient-trolley.png" alt="Patient trolley" draggable="false"
+              onload="this.closest('.feat-item').classList.add('has-photo')" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="feat-item" data-name="Examination couch">
+          <div class="feat-spin">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Examination couch">
+              <rect x="46" y="192" width="308" height="38" rx="14" fill="#132D4F" />
+              <path d="M58 196L44 132Q42 120 54 118L78 116Q88 116 92 126L120 196Z" fill="#132D4F" />
+              <rect x="120" y="182" width="226" height="18" rx="8" fill="#D9B06A" />
+              <rect x="64" y="230" width="14" height="82" rx="4" fill="#D5DDE7" />
+              <rect x="322" y="230" width="14" height="82" rx="4" fill="#D5DDE7" />
+              <rect x="78" y="270" width="244" height="12" rx="6" fill="#5B6B7C" />
+              <rect x="116" y="240" width="168" height="26" rx="6" fill="#FFFFFF" />
+              <rect x="178" y="249" width="44" height="8" rx="4" fill="#D9B06A" />
+              <rect x="54" y="308" width="34" height="12" rx="4" fill="#5B6B7C" />
+              <rect x="312" y="308" width="34" height="12" rx="4" fill="#5B6B7C" />
+            </svg>
+            <img src="assets/products/cutout/examination-couch.png" alt="Examination couch" draggable="false"
+              onload="this.closest('.feat-item').classList.add('has-photo')" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="feat-item" data-name="Bedside locker">
+          <div class="feat-spin">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Bedside locker">
+              <rect x="96" y="70" width="208" height="22" rx="8" fill="#D9B06A" />
+              <rect x="108" y="90" width="184" height="220" rx="8" fill="#FFFFFF" />
+              <rect x="122" y="104" width="156" height="54" rx="6" fill="#D5DDE7" />
+              <rect x="122" y="168" width="156" height="128" rx="6" fill="#D5DDE7" />
+              <rect x="176" y="124" width="48" height="10" rx="5" fill="#132D4F" />
+              <rect x="250" y="200" width="10" height="54" rx="5" fill="#132D4F" />
+              <rect x="122" y="224" width="120" height="6" rx="3" fill="#FFFFFF" />
+              <rect x="118" y="308" width="18" height="18" rx="4" fill="#5B6B7C" />
+              <rect x="264" y="308" width="18" height="18" rx="4" fill="#5B6B7C" />
+            </svg>
+            <img src="assets/products/cutout/bedside-locker.png" alt="Bedside locker" draggable="false"
+              onload="this.closest('.feat-item').classList.add('has-photo')" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="feat-item" data-name="Overbed table">
+          <div class="feat-spin">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Overbed table">
+              <rect x="52" y="96" width="296" height="30" rx="10" fill="#D9B06A" />
+              <rect x="62" y="126" width="276" height="10" rx="4" fill="#132D4F" />
+              <rect x="262" y="136" width="22" height="160" rx="4" fill="#D5DDE7" />
+              <rect x="268" y="150" width="10" height="120" rx="3" fill="#5B6B7C" />
+              <rect x="92" y="288" width="226" height="18" rx="9" fill="#132D4F" />
+              <circle cx="104" cy="316" r="14" fill="#263747" />
+              <circle cx="104" cy="316" r="6" fill="#D5DDE7" />
+              <circle cx="306" cy="316" r="14" fill="#263747" />
+              <circle cx="306" cy="316" r="6" fill="#D5DDE7" />
+              <rect x="96" y="62" width="36" height="34" rx="6" fill="#FFFFFF" />
+              <path d="M132 70Q152 72 132 88" stroke="#FFFFFF" stroke-width="7" fill="none" />
+              <rect x="166" y="80" width="92" height="16" rx="4" fill="#D5DDE7" />
+            </svg>
+            <img src="assets/products/cutout/overbed-table.png" alt="Overbed table" draggable="false"
+              onload="this.closest('.feat-item').classList.add('has-photo')" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="feat-item" data-name="Wheelchair">
+          <div class="feat-spin">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Wheelchair">
+              <path d="M118 78Q132 70 138 84L164 204H270L300 282" stroke="#5B6B7C" stroke-width="18" fill="none"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M132 92L158 196" stroke="#132D4F" stroke-width="34" stroke-linecap="round" />
+              <rect x="150" y="192" width="132" height="26" rx="10" fill="#132D4F" />
+              <rect x="170" y="164" width="100" height="14" rx="7" fill="#D9B06A" />
+              <rect x="288" y="280" width="56" height="12" rx="5" fill="#D9B06A" />
+              <circle cx="158" cy="248" r="76" fill="none" stroke="#263747" stroke-width="18" />
+              <circle cx="158" cy="248" r="58" fill="none" stroke="#D5DDE7" stroke-width="6" />
+              <path d="M158 190V306M100 248H216M117 207L199 289M199 207L117 289" stroke="#D5DDE7" stroke-width="5" />
+              <circle cx="158" cy="248" r="12" fill="#D9B06A" />
+              <circle cx="304" cy="306" r="20" fill="#263747" />
+              <circle cx="304" cy="306" r="8" fill="#D5DDE7" />
+            </svg>
+            <img src="assets/products/cutout/wheelchair.png" alt="Wheelchair" draggable="false"
+              onload="this.closest('.feat-item').classList.add('has-photo')" onerror="this.remove()">
+          </div>
+        </div>
+      </div>
+      <span class="feat-pill" id="featPill" aria-hidden="true">Discover the product</span>
+      <p class="sr-only" id="featName" aria-live="polite"></p>
       <p class="feat-cue">Scroll to discover</p>
+      <i class="feat-line" id="featLine" aria-hidden="true"></i>
     </div>
   </section>
 
@@ -1821,68 +1933,138 @@
           }, { threshold: 0.3 }).observe(document.getElementById('motion'));
         }
 
-        /* ---------- Featured pinned carousel ---------- */
+        /* ---------- Featured drag wheel ---------- */
         (function () {
-          if (reduce) return;
-          var FEAT = [
-            ['Electric ICU bed', 'bed', 'Critical care', 'Multi-position electric bed for intensive care, with powered height and backrest adjustment.', 'assets/products/icu-bed.jpg', '#0B203A', '#D9B06A'],
-            ['Patient trolley', 'trolley', 'Transfer', 'Stretcher trolley with side rails for moving patients between departments.', 'assets/products/patient-trolley.jpg', '#B8863A', '#0B203A'],
-            ['Examination couch', 'couch', 'Clinic', 'Firm, easy-clean couch with adjustable headrest for consultation and examination rooms.', 'assets/products/examination-couch.jpg', '#FBF8F3', '#0B203A'],
-            ['Bedside locker', 'locker', 'Ward', 'Storage for personal belongings, within easy reach of the patient.', 'assets/products/bedside-locker.jpg', '#263747', '#D9B06A']
-          ];
-          var sec = document.getElementById('featured');
-          var stage = document.getElementById('featStage'), prog = document.getElementById('featProg');
-          var nm = document.getElementById('featName'), cat = document.getElementById('featCat'), desc = document.getElementById('featDesc');
-          var cue = sec.querySelector('.feat-cue');
-          var N = FEAT.length, active = -1, ticking = false;
+          var outer = document.getElementById('featured');
+          var sec = outer.querySelector('.feat-sticky');
+          var line = document.getElementById('featLine');
+          var items = Array.prototype.slice.call(document.querySelectorAll('#featStage .feat-item'));
+          var wheel = document.getElementById('featWheel');
+          var pill = document.getElementById('featPill');
+          var live = document.getElementById('featName');
+          var N = items.length;
+          var pos = 0, target = 0, raf = 0, W = 0, H = 0, size = 0, gap = 0;
+          var down = null, moved = 0;
 
-          FEAT.forEach(function (p) {
-            var img = '<img src="' + p[4] + '" alt="" loading="lazy" onerror="this.remove()">';
-            stage.insertAdjacentHTML('beforeend',
-              '<div class="feat-item" aria-hidden="true"><div class="feat-card" style="background:' + p[5] + ';color:' + p[6] + '">'
-              + '<svg class="ico" aria-hidden="true"><use href="#i-' + p[1] + '"/></svg>' + img
-              + '<span class="feat-label">' + p[0] + '</span></div>'
-              + '<a class="feat-pill" href="#range" tabindex="-1">Discover the product</a></div>');
-            prog.insertAdjacentHTML('beforeend', '<span></span>');
-          });
-          var items = Array.prototype.slice.call(stage.children);
-
-          function setText(i) {
-            nm.textContent = FEAT[i][0];
-            cat.textContent = FEAT[i][2];
-            desc.textContent = FEAT[i][3];
-            nm.classList.remove('rise'); void nm.offsetWidth; nm.classList.add('rise');
+          function measure() {
+            var header = document.querySelector('#site-header .site-header');
+            if (header) outer.style.setProperty('--hdr', header.offsetHeight + 'px');
+            W = sec.clientWidth;
+            H = sec.clientHeight;
+            var small = W < 700;
+            size = small ? Math.min(H * .7, W * .74) : Math.min(H * .84, W * .4);
+            gap = small ? W * .68 : W * .335;
+            sec.style.setProperty('--s', size + 'px');
+            onScroll();
+            render();
           }
 
-          function update() {
-            var r = sec.getBoundingClientRect();
-            var total = sec.offsetHeight - window.innerHeight;
-            var p = Math.min(1, Math.max(0, -r.top / total));
-            var f = p * (N - 1);
+          /* page scroll se wheel ghumta hai */
+          function range() { return outer.offsetHeight - sec.offsetHeight; }
+          function top0() { return outer.getBoundingClientRect().top + window.scrollY - (parseFloat(outer.style.getPropertyValue('--hdr')) || 84); }
+          var THEMES = [['#FAF3EC', '#0B203A'], ['#EEF2F6', '#263747'], ['#F8EEDB', '#6B4E1E'],
+          ['#EAF1EF', '#123C45'], ['#F6ECE7', '#2B2A4C'], ['#EDF0F7', '#07172B']];
+          var shape = wheel.querySelector('path');
+          function theme(i) { sec.style.backgroundColor = THEMES[i % THEMES.length][0]; shape.style.fill = THEMES[i % THEMES.length][1]; }
+          function onScroll() {
+            var p = Math.min(1, Math.max(0, (window.scrollY - top0()) / range()));
+            target = p * (N - 1);
+            line.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+            theme(Math.round(target));
+            live.textContent = items[Math.round(target)].dataset.name;
+            run();
+          }
+          function go(i, smooth) {
+            i = Math.min(N - 1, Math.max(0, i));
+            window.scrollTo({ top: top0() + i / (N - 1) * range(), behavior: smooth && !reduce ? 'smooth' : 'instant' });
+          }
 
+          function render() {
             items.forEach(function (el, i) {
-              var d = i - f, a = Math.abs(d);
-              el.style.transform = 'translate(-50%,-50%) translateX(' + (d * 36).toFixed(2) + 'vw) translateZ(' + (-a * 120).toFixed(0) + 'px) rotateY(' + (-d * 22).toFixed(2) + 'deg) rotate(' + (-d * 6).toFixed(2) + 'deg) scale(' + (1 - Math.min(a, 1) * .28).toFixed(3) + ')';
-              el.style.opacity = Math.max(0, 1 - Math.max(0, a - .9) * 2.2).toFixed(3);
-              el.style.zIndex = 20 - Math.round(a * 10);
-              el.classList.toggle('on', a < .5);
+              var d = ((i - pos) % N + N + N / 2) % N - N / 2;
+              var a = Math.abs(d);
+              var x = d * gap;
+              var y = d * H * .06 + Math.min(a, 2) * H * .02;
+              var rot = d < 0 ? -d * 20 : d * 3;
+              var sc = 1 - Math.min(a, 2) * .2;
+              el.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+              el.style.filter = a > .15 ? 'blur(' + Math.min(3, (a - .15) * 2).toFixed(1) + 'px)' : 'none';
+              el.style.zIndex = 20 - Math.round(a * 5);
+              el.style.visibility = a > 2.4 ? 'hidden' : 'visible';
             });
-
-            var idx = Math.round(f);
-            if (idx !== active) { active = idx; setText(idx); }
-
-            Array.prototype.forEach.call(prog.children, function (s, i) {
-              s.style.setProperty('--f', Math.min(1, Math.max(0, f - i + 1)).toFixed(3));
-            });
-            cue.style.opacity = p > .02 ? 0 : 1;
-            ticking = false;
+            wheel.setAttribute('transform', 'rotate(' + (-pos * 34).toFixed(2) + ' 500 500)');
           }
 
-          window.addEventListener('scroll', function () {
-            if (!ticking) { ticking = true; requestAnimationFrame(update); }
-          }, { passive: true });
-          window.addEventListener('resize', update);
-          update();
+          function tick() {
+            pos += (target - pos) * (reduce ? 1 : .11);
+            if (Math.abs(target - pos) < .001) { pos = target; raf = 0; }
+            else raf = requestAnimationFrame(tick);
+            render();
+          }
+          function run() { if (!raf) raf = requestAnimationFrame(tick); }
+
+          function spin(el) {
+            if (reduce || el.classList.contains('spin')) return;
+            el.classList.add('spin');
+          }
+
+          items.forEach(function (el) {
+            el.addEventListener('pointerenter', function (e) {
+              if (e.pointerType === 'mouse' && !down) spin(el);
+            });
+            el.addEventListener('animationend', function () { el.classList.remove('spin'); });
+          });
+
+          sec.addEventListener('pointerdown', function (e) {
+            if (e.button !== 0 || e.target.closest('button')) return;
+            down = { x: e.clientX, y: window.scrollY, start: Math.round(target), item: e.target.closest('.feat-item') };
+            moved = 0;
+            sec.setPointerCapture(e.pointerId);
+            sec.classList.add('dragging');
+          });
+
+          sec.addEventListener('pointermove', function (e) {
+            var box = sec.getBoundingClientRect();
+            pill.style.transform = 'translate(' + (e.clientX - box.left + 18) + 'px,' + (e.clientY - box.top - 34) + 'px)';
+            if (down) {
+              var dx = e.clientX - down.x;
+              moved = Math.max(moved, Math.abs(dx));
+              window.scrollTo({ top: down.y - dx / gap * range() / (N - 1), behavior: 'instant' });
+            }
+            pill.classList.toggle('show', e.pointerType === 'mouse' && !down && !!e.target.closest('.feat-item'));
+          });
+
+          function release(e) {
+            if (!down) return;
+            var item = down.item, dx = e.clientX - down.x, start = down.start;
+            down = null;
+            sec.classList.remove('dragging');
+            if (e.type !== 'pointerup') return;
+            if (moved < 6) {
+              if (!item) return;
+              var i = items.indexOf(item);
+              if (i === start) document.getElementById('range').scrollIntoView();
+              else go(i, true);
+              return;
+            }
+            var t = Math.round(target);
+            if (t === start && Math.abs(dx) > 40) t += dx < 0 ? 1 : -1;
+            go(t, true);
+          }
+          sec.addEventListener('pointerup', release);
+          sec.addEventListener('pointercancel', release);
+          sec.addEventListener('pointerleave', function () { pill.classList.remove('show'); });
+
+          sec.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') go(Math.round(target) - 1, true);
+            if (e.key === 'ArrowRight') go(Math.round(target) + 1, true);
+          });
+
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', measure);
+          window.addEventListener('load', measure);
+          new MutationObserver(measure).observe(document.getElementById('site-header'), { childList: true });
+          measure();
         })();
 
         /* ---------- Reveal on scroll ---------- */
