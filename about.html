@@ -1140,8 +1140,31 @@
 
     /* ---------- MISSION ---------- */
     .mission {
-      background: var(--paper);
-      overflow: hidden
+      background: transparent;
+      overflow: hidden;
+      padding-bottom: calc(clamp(90px, 10vw, 150px) + 170px);
+    }
+
+    /* Background image layer */
+    .mission-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .mission-img {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -15%;
+      bottom: -15%;
+      background:
+        linear-gradient(180deg, rgba(11, 32, 58, 0) 0%, rgba(11, 32, 58, .25) 100%),
+        url("images/about6.png") center / cover no-repeat;
+      transform: translate3d(0, var(--sy, 0px), 0);
+      will-change: transform;
     }
 
     .mission::before {
@@ -1282,7 +1305,32 @@
 
     /* ---------- STANDARDS ---------- */
     .standards {
-      background: #fff
+      position: relative;
+      z-index: 2;
+      margin-top: -170px;
+      padding-top: clamp(90px, 10vw, 150px);
+      border-radius: 40px 40px 0 0;
+      box-shadow: 0 -40px 60px -30px rgba(11, 32, 58, .35);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(215, 172, 80, .14), transparent 40%),
+        linear-gradient(180deg, #F7F9FA 0%, #E6ECF1 100%);
+    }
+
+    .standards::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(11, 32, 58, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 32, 58, .05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .standards>.wrap {
+      position: relative;
+      z-index: 1;
     }
 
     .std-grid {
@@ -1828,14 +1876,37 @@
         width: 42px;
         height: 42px
       }
+    }
 
-      .intro-badge {
-        position: relative;
-        left: auto;
-        bottom: auto;
-        margin-top: -30px;
-        margin-left: 16px;
-        max-width: none
+    @media (max-width:480px) {
+      .hero {
+        padding-bottom: 92px
+      }
+
+      .hero-pills {
+        gap: 8px
+      }
+
+      .pill {
+        padding: 8px 12px;
+        font-size: 12px
+      }
+
+      .tl-slot {
+        height: 200px
+      }
+
+      .cap-tab {
+        font-size: 16px;
+        gap: 10px
+      }
+
+      .stat {
+        padding: 28px 20px
+      }
+
+      .quote {
+        padding: 28px 20px
       }
     }
 
@@ -1879,6 +1950,10 @@
 
       .tl-rail i {
         transform: scaleY(1)
+      }
+
+      .mission-img {
+        transform: none
       }
     }
 
@@ -2068,7 +2143,7 @@
   <section class="intro" id="about">
     <div class="wrap intro-grid">
       <div class="intro-media" data-reveal="clip-left">
-        <div class="slot zoomable" data-src="images/about-atrium.jpg" role="button" tabindex="0"
+        <div class="slot zoomable" data-src="images/aboutimg.png" role="button" tabindex="0"
           aria-label="Open image: Photo: hospital atrium"><span>Photo: hospital atrium</span></div>
         <div class="intro-badge" data-reveal="right" style="--d:200ms">
           <b>Full-cycle delivery</b>
@@ -2218,7 +2293,7 @@
 
       <div class="cap-panel" data-reveal="tilt-right">
         <div class="cap-pane on" role="tabpanel" id="cap-1" aria-labelledby="tab-1">
-          <div class="slot zoomable" data-src="images/cap-planning.jpg" role="button" tabindex="0"
+          <div class="slot zoomable" data-src="images/about1.png" role="button" tabindex="0"
             aria-label="Open image: Photo: planning"><span>Photo: planning</span></div>
           <h3>Medical infrastructure planning</h3>
           <p>Layout, workflow and utility planning for wards, operation theatres, ICUs and diagnostic areas.</p>
@@ -2226,21 +2301,21 @@
           </div>
         </div>
         <div class="cap-pane" role="tabpanel" id="cap-2" aria-labelledby="tab-2">
-          <div class="slot zoomable" data-src="images/cap-equipment.jpg" role="button" tabindex="0"
+          <div class="slot zoomable" data-src="images/about2.png" role="button" tabindex="0"
             aria-label="Open image: Photo: equipment"><span>Photo: equipment</span></div>
           <h3>Hospital equipment supply</h3>
           <p>Sourcing and supply of diagnostic, imaging and patient-care equipment from trusted manufacturers.</p>
           <div class="chips"><span>Diagnostic</span><span>Imaging</span><span>Patient care</span></div>
         </div>
         <div class="cap-pane" role="tabpanel" id="cap-3" aria-labelledby="tab-3">
-          <div class="slot zoomable" data-src="images/cap-install.jpg" role="button" tabindex="0"
+          <div class="slot zoomable" data-src="images/about4.png" role="button" tabindex="0"
             aria-label="Open image: Photo: installation"><span>Photo: installation</span></div>
           <h3>Installation and commissioning</h3>
           <p>Technical installation, testing and handover, completed to the required standards.</p>
           <div class="chips"><span>Testing</span><span>Handover</span><span>Standards</span></div>
         </div>
         <div class="cap-pane" role="tabpanel" id="cap-4" aria-labelledby="tab-4">
-          <div class="slot zoomable" data-src="images/cap-maintenance.jpg" role="button" tabindex="0"
+          <div class="slot zoomable" data-src="images/about6.png" role="button" tabindex="0"
             aria-label="Open image: Photo: maintenance"><span>Photo: maintenance</span></div>
           <h3>Maintenance and support</h3>
           <p>Preventive maintenance and service support to keep facilities running without interruption.</p>
@@ -2251,7 +2326,10 @@
   </section>
 
   <!-- MISSION -->
-  <section class="mission">
+  <section class="mission" id="mission">
+    <div class="mission-media" aria-hidden="true">
+      <div class="mission-img"></div>
+    </div>
     <div class="wrap mission-grid">
       <div class="quote" data-reveal="clip-left">
         <p class="eyebrow">Our approach</p>
@@ -2276,239 +2354,7 @@
       </div>
     </div>
   </section>
-  <STYLE>
-    .std2 {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(90px, 10vw, 140px) clamp(20px, 5vw, 72px);
-      background-color: #DCE3EB;
-      isolation: isolate
-    }
 
-    .std2-bg {
-      position: absolute;
-      inset: -8% 0;
-      z-index: -2;
-      background-image: var(--bgimg, linear-gradient(135deg, #C9D2DD, #E9EDF2));
-      background-size: cover;
-      background-position: center;
-      transform: translate3d(0, var(--sy, 0px), 0);
-      will-change: transform
-    }
-
-    .std2-veil {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(180deg, rgba(244, 246, 248, .93) 0%, rgba(244, 246, 248, .82) 50%, rgba(244, 246, 248, .95) 100%)
-    }
-
-    .std2-wrap {
-      position: relative;
-      max-width: 1280px;
-      margin: 0 auto
-    }
-
-    .std2-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      flex-wrap: wrap;
-      margin-bottom: 56px
-    }
-
-    .std2-kick {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-      margin-bottom: 16px
-    }
-
-    .std2-kick::before {
-      content: "";
-      width: 40px;
-      height: 2px;
-      background: var(--gold)
-    }
-
-    .std2 h2 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(38px, 4.8vw, 64px);
-      line-height: 1.04;
-      color: var(--navy);
-      letter-spacing: -.015em
-    }
-
-    .std2 h2 em {
-      font-style: italic;
-      color: var(--gold-deep)
-    }
-
-    .std2-note {
-      max-width: 38ch;
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--muted)
-    }
-
-    .std2-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px
-    }
-
-    .std2-card {
-      position: relative;
-      overflow: hidden;
-      background: #fff;
-      padding: 36px 28px 30px;
-      border-radius: 6px;
-      box-shadow: 0 30px 60px -40px rgba(11, 32, 58, .4);
-      opacity: 0;
-      transform: translateY(90px);
-      filter: blur(6px);
-      transition: transform .6s var(--ease), box-shadow .6s var(--ease)
-    }
-
-    .std2-card.in {
-      opacity: 1;
-      transform: none;
-      filter: none;
-      animation: std2Up 1.2s var(--ease) var(--d, 0ms) backwards
-    }
-
-    .std2-card.in:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 40px 70px -34px rgba(11, 32, 58, .5)
-    }
-
-    .std2-card::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .8s var(--ease)
-    }
-
-    .std2-card:hover::after {
-      transform: scaleX(1)
-    }
-
-    @keyframes std2Up {
-      from {
-        opacity: 0;
-        transform: translateY(90px);
-        filter: blur(6px)
-      }
-    }
-
-    .std2-no {
-      position: absolute;
-      top: 26px;
-      right: 26px;
-      font-family: var(--serif);
-      font-size: 15px;
-      color: rgba(11, 32, 58, .32)
-    }
-
-    .std2-ico {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      display: grid;
-      place-items: center;
-      color: var(--gold-deep);
-      transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease)
-    }
-
-    .std2-ico svg {
-      width: 26px;
-      height: 26px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round
-    }
-
-    .std2-card:hover .std2-ico {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: var(--gold-soft)
-    }
-
-    .std2-card h3 {
-      margin-top: 28px;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 28px;
-      line-height: 1.1;
-      color: var(--navy)
-    }
-
-    .std2-card p {
-      margin-top: 12px;
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--muted)
-    }
-
-    .std2-tag {
-      display: inline-block;
-      margin-top: 18px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .08em;
-      padding: 4px 9px;
-      border: 1px solid rgba(138, 106, 36, .55);
-      color: var(--gold-deep)
-    }
-
-    @media (max-width:1000px) {
-      .std2-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
-    }
-
-    @media (max-width:640px) {
-      .std2-grid {
-        grid-template-columns: 1fr
-      }
-
-      .std2-head {
-        margin-bottom: 36px
-      }
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      .std2-bg {
-        transform: none
-      }
-
-      .std2-card {
-        opacity: 1;
-        transform: none;
-        filter: none
-      }
-
-      .std2-card.in {
-        animation: none
-      }
-    }
-  </STYLE>
   <!-- STANDARDS -->
   <section class="standards">
     <div class="wrap">
@@ -2581,7 +2427,7 @@
           <p class="role">Leadership, strategy and client relations</p>
         </div>
         <div class="lead" data-reveal="scale" style="--d:120ms">
-          <div class="slot zoomable" data-src="images/leader-tech.jpg" role="button" tabindex="0"
+          <div class="slot zoomable" data-src="images/aboutimg.png" role="button" tabindex="0"
             aria-label="Open image: Photo pending, Technical Head">
             <span class="ph-line">PHOTO PENDING</span>
             <span class="role-hover">Engineering and project delivery</span>
@@ -2668,9 +2514,17 @@
           return r.text();
         }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
       })).then(function () {
+        var header = document.querySelector('#site-header .site-header');
         var links = document.querySelectorAll('#site-header .navlinks a');
         var menuToggle = document.querySelector('#site-header .menu-toggle');
         var nav = document.querySelector('#site-header .navlinks');
+        if (header) {
+          var syncHeader = function () {
+            header.classList.toggle('is-scrolled', window.scrollY > 40);
+          };
+          syncHeader();
+          window.addEventListener('scroll', syncHeader, { passive: true });
+        }
         if (!menuToggle || !nav) return;
         links.forEach(function (link) {
           if (new URL(link.getAttribute('href'), window.location.href).pathname === window.location.pathname) {
@@ -2760,6 +2614,16 @@
         if (reduce) rail.style.setProperty('--p', 1);
       }
 
+      /* ---------- Mission: background parallax ---------- */
+      var missionSection = document.getElementById('mission');
+      var missionImg = document.querySelector('.mission-img');
+      function missionParallax() {
+        if (!missionSection || !missionImg || reduce) return;
+        var r = missionSection.getBoundingClientRect();
+        var sy = Math.max(-120, Math.min(120, -r.top * 0.22));
+        missionImg.style.setProperty('--sy', sy.toFixed(1) + 'px');
+      }
+
       var scrollTick = false;
       window.addEventListener('scroll', function () {
         if (scrollTick) return;
@@ -2768,11 +2632,13 @@
           scrollTick = false;
           parallax();
           railProgress();
+          missionParallax();
         });
       }, { passive: true });
-      window.addEventListener('resize', function () { parallax(); railProgress(); });
+      window.addEventListener('resize', function () { parallax(); railProgress(); missionParallax(); });
       parallax();
       railProgress();
+      missionParallax();
 
       /* ---------- Capabilities: tabs ---------- */
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.cap-tab'));

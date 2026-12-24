@@ -2074,6 +2074,45 @@
         top: 10px;
         right: 10px
       }
+
+      .wk-cta a {
+        width: 100%;
+        text-align: center
+      }
+    }
+
+    @media (max-width:480px) {
+      .hero-copy {
+        padding-bottom: 52px
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 10.5vw, 52px)
+      }
+
+      .hero-script {
+        font-size: clamp(22px, 6.5vw, 28px)
+      }
+
+      #equipment {
+        --h: min(50svh, 400px);
+        --w: min(calc(var(--h) * .72), 78vw);
+        --peek: 14px
+      }
+
+      #equipment .eq-nav {
+        gap: 6px
+      }
+
+      #equipment .eq-thumb,
+      #equipment .eq-arrow {
+        width: 36px;
+        height: 36px
+      }
+
+      .route.static .station .card {
+        padding: 18px 18px 20px
+      }
     }
 
     /* ---------- REDUCED MOTION ---------- */
@@ -2865,7 +2904,7 @@
       </div>
     </div>
     <div class="infra-visual" data-reveal="clip-right">
-      <div class="slot" data-src="images/icu-corridor.jpg"><span>Photo: ICU corridor, wide angle</span></div>
+      <div class="slot" data-src="images/homeimg2.png"></div>
     </div>
   </section>
 
@@ -2941,10 +2980,10 @@
         </div>
         <div class="wk-view" data-reveal="tilt-right">
           <div class="wk-stage">
-            <div class="slot wk-photo on" data-src="images/nair-hospital.jpg"><span>Photo: Nair Hospital project</span>
+            <div class="slot wk-photo on" data-src="images/homeimg5.png">
             </div>
-            <div class="slot wk-photo" data-src="images/project-2.jpg"><span>Project photo 2</span></div>
-            <div class="slot wk-photo" data-src="images/project-3.jpg"><span>Project photo 3</span></div>
+            <div class="slot wk-photo" data-src="images/homeimg3.png"></div>
+            <div class="slot wk-photo" data-src="images/homeimg4.png"></div>
           </div>
         </div>
       </div>

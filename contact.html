@@ -417,9 +417,17 @@ form.enq{background:var(--paper);color:var(--slate);padding:clamp(28px,3.4vw,44p
       return r.text();
     }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
   })).then(function () {
+    var header = document.querySelector('#site-header .site-header');
     var links = document.querySelectorAll('#site-header .navlinks a');
     var menuToggle = document.querySelector('#site-header .menu-toggle');
     var nav = document.querySelector('#site-header .navlinks');
+    if (header) {
+      var syncHeader = function () {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+      };
+      syncHeader();
+      window.addEventListener('scroll', syncHeader, { passive: true });
+    }
     var activeLink = null;
     document.querySelectorAll('#site-header a[href^="#"], #site-footer a[href^="#"]').forEach(function (link) {
       var targetId = link.getAttribute('href').slice(1);

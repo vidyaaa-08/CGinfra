@@ -1327,13 +1327,38 @@
         display: none
       }
 
+      .hero {
+        min-height: 78svh;
+        padding: 110px 16px 86px
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center
+      }
+
       .hero-stats {
-        gap: 12px;
-        font-size: 10px
+        gap: 10px;
+        font-size: 10px;
+        white-space: normal;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 92%;
+        bottom: 44px
       }
 
       .g-bar {
-        border-radius: 18px
+        border-radius: 18px;
+        padding: 12px
+      }
+
+      .g-filters {
+        width: 100%
+      }
+
+      .g-chip {
+        padding: 8px 13px;
+        font-size: 11px
       }
 
       .plate,
@@ -1342,6 +1367,16 @@
       .plate.p-half,
       .plate.p-third {
         grid-column: span 12
+      }
+
+      .closing-btns .btn {
+        width: 100%;
+        justify-content: center
+      }
+
+      .lb-stage {
+        min-height: 220px;
+        height: 38vh
       }
 
       .cursor-pill {
@@ -1491,8 +1526,16 @@
           return r.text();
         }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
       })).then(function () {
+        var header = document.querySelector("#site-header .site-header");
         var toggle = document.querySelector("#site-header .menu-toggle");
         var nav = document.querySelector("#site-header .navlinks");
+        if (header) {
+          var syncHeader = function () {
+            header.classList.toggle("is-scrolled", window.scrollY > 40);
+          };
+          syncHeader();
+          window.addEventListener("scroll", syncHeader, { passive: true });
+        }
         document.querySelectorAll("#site-header .navlinks a").forEach(function (a) {
           if (new URL(a.getAttribute("href"), location.href).pathname === location.pathname) a.setAttribute("aria-current", "true");
         });

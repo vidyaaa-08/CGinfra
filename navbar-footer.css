@@ -16,7 +16,7 @@
   background: rgba(11, 32, 58, .96);
   border-bottom: 1px solid rgba(215, 172, 80, .24);
   box-shadow: 0 10px 28px rgba(7, 23, 43, .12);
-  backdrop-filter: blur(14px);
+  backdrop-filter: none;
   transition: padding .3s ease, background .3s ease;
 }
 
@@ -677,6 +677,29 @@
 
   .footer-bottom {
     overflow-wrap: anywhere
+  }
+}
+
+@media (max-width:380px) {
+  .site-header {
+    padding: 8px 12px;
+    gap: 6px
+  }
+
+  .brand-logo {
+    height: 40px
+  }
+
+  .menu-toggle {
+    min-height: 40px;
+    padding: 0 10px;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: .1em
+  }
+
+  .menu-icon {
+    width: 20px
   }
 }
 
