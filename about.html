@@ -2276,7 +2276,239 @@
       </div>
     </div>
   </section>
+  <STYLE>
+    .std2 {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(90px, 10vw, 140px) clamp(20px, 5vw, 72px);
+      background-color: #DCE3EB;
+      isolation: isolate
+    }
 
+    .std2-bg {
+      position: absolute;
+      inset: -8% 0;
+      z-index: -2;
+      background-image: var(--bgimg, linear-gradient(135deg, #C9D2DD, #E9EDF2));
+      background-size: cover;
+      background-position: center;
+      transform: translate3d(0, var(--sy, 0px), 0);
+      will-change: transform
+    }
+
+    .std2-veil {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(244, 246, 248, .93) 0%, rgba(244, 246, 248, .82) 50%, rgba(244, 246, 248, .95) 100%)
+    }
+
+    .std2-wrap {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto
+    }
+
+    .std2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 56px
+    }
+
+    .std2-kick {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 16px
+    }
+
+    .std2-kick::before {
+      content: "";
+      width: 40px;
+      height: 2px;
+      background: var(--gold)
+    }
+
+    .std2 h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(38px, 4.8vw, 64px);
+      line-height: 1.04;
+      color: var(--navy);
+      letter-spacing: -.015em
+    }
+
+    .std2 h2 em {
+      font-style: italic;
+      color: var(--gold-deep)
+    }
+
+    .std2-note {
+      max-width: 38ch;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted)
+    }
+
+    .std2-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px
+    }
+
+    .std2-card {
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      padding: 36px 28px 30px;
+      border-radius: 6px;
+      box-shadow: 0 30px 60px -40px rgba(11, 32, 58, .4);
+      opacity: 0;
+      transform: translateY(90px);
+      filter: blur(6px);
+      transition: transform .6s var(--ease), box-shadow .6s var(--ease)
+    }
+
+    .std2-card.in {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      animation: std2Up 1.2s var(--ease) var(--d, 0ms) backwards
+    }
+
+    .std2-card.in:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 40px 70px -34px rgba(11, 32, 58, .5)
+    }
+
+    .std2-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .8s var(--ease)
+    }
+
+    .std2-card:hover::after {
+      transform: scaleX(1)
+    }
+
+    @keyframes std2Up {
+      from {
+        opacity: 0;
+        transform: translateY(90px);
+        filter: blur(6px)
+      }
+    }
+
+    .std2-no {
+      position: absolute;
+      top: 26px;
+      right: 26px;
+      font-family: var(--serif);
+      font-size: 15px;
+      color: rgba(11, 32, 58, .32)
+    }
+
+    .std2-ico {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold-deep);
+      transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease)
+    }
+
+    .std2-ico svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .std2-card:hover .std2-ico {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold-soft)
+    }
+
+    .std2-card h3 {
+      margin-top: 28px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.1;
+      color: var(--navy)
+    }
+
+    .std2-card p {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted)
+    }
+
+    .std2-tag {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      padding: 4px 9px;
+      border: 1px solid rgba(138, 106, 36, .55);
+      color: var(--gold-deep)
+    }
+
+    @media (max-width:1000px) {
+      .std2-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width:640px) {
+      .std2-grid {
+        grid-template-columns: 1fr
+      }
+
+      .std2-head {
+        margin-bottom: 36px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .std2-bg {
+        transform: none
+      }
+
+      .std2-card {
+        opacity: 1;
+        transform: none;
+        filter: none
+      }
+
+      .std2-card.in {
+        animation: none
+      }
+    }
+  </STYLE>
   <!-- STANDARDS -->
   <section class="standards">
     <div class="wrap">
