@@ -2508,22 +2508,7 @@
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta" id="enquiry">
-    <div class="wrap cta-grid">
-      <div data-reveal="left">
-        <p class="eyebrow" style="color:var(--navy)">Your project next</p>
-        <h2>Have a facility in <em>mind</em>?</h2>
-        <p>Share your brief and our team will respond with the next steps.</p>
-      </div>
-      <div class="cta-actions" data-reveal="right" style="--d:150ms">
-        <a href="contact.html" class="btn magnetic"><span>Send a project enquiry</span><span class="arr"
-            aria-hidden="true">&#8594;</span></a>
-        <a href="contact.html" class="btn ghost magnetic"><span>Request an equipment quotation</span><span class="arr"
-            aria-hidden="true">&#8594;</span></a>
-      </div>
-    </div>
-  </section>
+
 
   <!-- LIGHTBOX -->
   <dialog id="lightbox" class="lb" aria-label="Image preview">
@@ -2534,7 +2519,6 @@
 
   <!-- Cursor preview for the index -->
   <div class="index-preview" id="indexPreview" aria-hidden="true">
-    <div class="slot"><span id="prevLabel">Project</span></div>
   </div>
 
   <!-- FOOTER -->
@@ -2898,7 +2882,7 @@
         c.style.setProperty('--c', COL[p.cat][0]);
         c.style.setProperty('--t', COL[p.cat][1]);
         c.innerHTML = '<div class="ds-band"><small>' + LABEL[p.cat] + '</small><b>' + pad(j + 1) + '</b></div>'
-          + '<div class="ds-img"><span class="ds-ph">' + p.ph + '</span><img src="' + p.src + '" alt="" onerror="this.remove()"></div>'
+          + '<div class="ds-img shine shine-' + ((j % 4) + 1) + '"><span class="ds-ph">' + p.ph + '</span><img src="' + p.src + '" alt="" onerror="this.remove()"></div>'
           + '<div class="ds-foot"><span>' + p.name + '</span><span>View details &rarr;</span></div>';
         stack.appendChild(c);
         return c;
@@ -3035,9 +3019,9 @@
 
       imgTrack.style.setProperty('--n', N);
       txtTrack.style.setProperty('--n', N);
-      P.forEach(function (p) {
+      P.forEach(function (p, i) {
         imgTrack.insertAdjacentHTML('beforeend',
-          '<div class="pv-img-item"><span class="ph">' + p.name + '</span><img src="' + p.img + '" alt="" onerror="this.remove()"></div>');
+          '<div class="pv-img-item shine shine-' + ((i % 4) + 1) + '"><span class="ph">' + p.name + '</span><img src="' + p.img + '" alt="" onerror="this.remove()"></div>');
         var tags = p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
         txtTrack.insertAdjacentHTML('beforeend',
           '<div class="pv-text-item"><div class="pv-inner"><h3 class="pv-name">' + p.name + '</h3>'

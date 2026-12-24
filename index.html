@@ -2641,6 +2641,161 @@
       }
     }
   </style>
+  <!-- Shine sweep effect on images -->
+  <style>
+    .wk-stage.shine {
+      overflow: hidden
+    }
+
+    .shine::after,
+    .intro-media .slot::before,
+    .sol-side .slot::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+      transform: translateX(-160%) skewX(-20deg);
+      animation: img-shine 6s ease-in-out infinite
+    }
+
+    @keyframes img-shine {
+      0% {
+        transform: translateX(-160%) skewX(-20deg)
+      }
+
+      20%,
+      100% {
+        transform: translateX(260%) skewX(-20deg)
+      }
+    }
+
+    /* one after another */
+    .shine-2::after {
+      animation-delay: .8s
+    }
+
+    .shine-3::after {
+      animation-delay: 1.6s
+    }
+
+    .shine-4::after {
+      animation-delay: 2.4s
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .shine::after,
+      .intro-media .slot::before,
+      .sol-side .slot::before {
+        animation: none
+      }
+    }
+  </style>
+  <!-- Hero slider: arrows, dots, gold curve -->
+  <style>
+    .hero-carousel .hero-slide::before,
+    .hero-carousel .hero-slide::after {
+      display: none
+    }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      translate: 0 -50%;
+      z-index: 5;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 199, 127, .6);
+      background: rgba(11, 32, 58, .6);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      transition: background .3s, color .3s
+    }
+
+    .hero-arrow:hover {
+      background: #D7AC50;
+      color: #0B203A
+    }
+
+    .hero-arrow--prev {
+      left: clamp(10px, 2.5vw, 32px)
+    }
+
+    .hero-arrow--next {
+      right: clamp(10px, 2.5vw, 32px)
+    }
+
+    .hero-dots {
+      position: absolute;
+      left: 50%;
+      translate: -50% 0;
+      bottom: clamp(62px, 8vw, 110px);
+      z-index: 5;
+      display: flex;
+      gap: 10px
+    }
+
+    .hero-dot {
+      width: 26px;
+      height: 3px;
+      background: rgba(255, 255, 255, .4);
+      transition: width .35s, background .35s
+    }
+
+    .hero-dot.is-on {
+      width: 46px;
+      background: #D7AC50
+    }
+
+    .hero-curve {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: clamp(50px, 6.5vw, 100px);
+      z-index: 4;
+      fill: #D7AC50;
+      pointer-events: none
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, min(6.4vw, 10.5vh), 96px)
+    }
+
+    .hero .hero-copy {
+      padding-bottom: clamp(100px, 13vw, 180px)
+    }
+
+    @media (max-width:640px) {
+      .hero-arrow {
+        top: auto;
+        bottom: 66px;
+        translate: none;
+        width: 40px;
+        height: 40px;
+        font-size: 22px
+      }
+
+      .hero h1 {
+        font-size: clamp(40px, min(6.4vw, 10.5vh), 96px)
+      }
+
+      .hero .hero-copy {
+        padding-bottom: 130px
+      }
+
+      .hero-dots {
+        bottom: 84px
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -2672,9 +2827,14 @@
   </style>
   <!-- HERO -->
   <section class="hero" id="top" style="padding:0">
-    <!-- Place hero.jpg in the project root (falls back to images/homebanner1.png if missing) -->
-    <img class="hero-bg-img" src="hero.jpg" alt="Hospital infrastructure and medical equipment environment"
-      onerror="this.onerror=null;this.src='images/homebanner1.png';">
+    <!-- 3 auto-scroll slides: images/homebanner1.png, 2 and 3 -->
+    <div class="hero-carousel">
+      <div class="hero-carousel-track">
+        <div class="hero-slide hero-slide--one"></div>
+        <div class="hero-slide hero-slide--two"></div>
+        <div class="hero-slide hero-slide--three"></div>
+      </div>
+    </div>
     <div class="hero-copy">
       <!-- Sample copy — replace with final approved messaging -->
       <p class="hero-script">Spaces built for care</p>
@@ -2682,6 +2842,16 @@
       <p class="hero-sub">Operation theatres, critical care units, medical gas systems and hospital equipment, planned
         and delivered as one coordinated project. [Sample text — confirm before launch]</p>
     </div>
+    <button type="button" class="hero-arrow hero-arrow--prev" aria-label="Previous slide">&#8249;</button>
+    <button type="button" class="hero-arrow hero-arrow--next" aria-label="Next slide">&#8250;</button>
+    <div class="hero-dots">
+      <button type="button" class="hero-dot is-on" aria-label="Slide 1"></button>
+      <button type="button" class="hero-dot" aria-label="Slide 2"></button>
+      <button type="button" class="hero-dot" aria-label="Slide 3"></button>
+    </div>
+    <svg class="hero-curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 C240 34 480 52 720 52 C960 52 1200 32 1440 0 V90 H0 Z" />
+    </svg>
   </section>
 
   <!-- INTRO -->
@@ -2832,7 +3002,7 @@
 
       <div class="eq-track" id="eqTrack">
         <!-- 1. OPERATION TABLES -->
-        <figure class="eq-card">
+        <figure class="eq-card shine shine-1">
           <div class="lift">
             <div class="slot" data-src="images/homeOperation Tables.png" data-src-2="images/homeimg1.png"
               data-src-3="gallery/ot-1.jpg"
@@ -2843,7 +3013,7 @@
         </figure>
 
         <!-- 2. SURGICAL LIGHTS -->
-        <figure class="eq-card">
+        <figure class="eq-card shine shine-2">
           <div class="lift">
             <div class="slot" data-src="images/homeSurgical Lights.png" data-src-2="images/homebanner3.png"
               data-src-3="images/homeimg1.png"
@@ -2854,7 +3024,7 @@
         </figure>
 
         <!-- 3. PENDANTS AND BED-HEAD UNITS -->
-        <figure class="eq-card">
+        <figure class="eq-card shine shine-3">
           <div class="lift">
             <div class="slot" data-src="images/homeMedical Pendants.png" data-src-2="images/aboutbanner3.png"
               data-src-3="images/homebanner1.png"
@@ -2865,7 +3035,7 @@
         </figure>
 
         <!-- 4. HOSPITAL BEDS AND FURNITURE -->
-        <figure class="eq-card">
+        <figure class="eq-card shine shine-4">
           <div class="lift">
             <div class="slot" data-src="images/homeHospital beds and furniture.png" data-src-2="images/homebanner2.png"
               data-src-3="images/aboutbanner3.png"
@@ -2903,7 +3073,7 @@
         </div>
       </div>
     </div>
-    <div class="infra-visual" data-reveal="clip-right">
+    <div class="infra-visual shine shine-2" data-reveal="clip-right">
       <div class="slot" data-src="images/homeimg2.png"></div>
     </div>
   </section>
@@ -2979,7 +3149,7 @@
           <div class="wk-cta"><strong>Planning a similar project?</strong><a href="#enquiry">Send an enquiry</a></div>
         </div>
         <div class="wk-view" data-reveal="tilt-right">
-          <div class="wk-stage">
+          <div class="wk-stage shine shine-3">
             <div class="slot wk-photo on" data-src="images/homeimg5.png">
             </div>
             <div class="slot wk-photo" data-src="images/homeimg3.png"></div>
@@ -3233,13 +3403,27 @@
         setTimeout(function () { document.body.classList.add('is-ready'); }, reduce ? 0 : 120);
       });
 
+      /* ---------- Hero slider: auto scroll, arrows, dots ---------- */
       var heroTrack = document.querySelector('.hero-carousel-track');
-      if (heroTrack && heroTrack.children.length > 1 && !reduce) {
-        var heroSlideIndex = 0;
-        window.setInterval(function () {
-          heroSlideIndex = (heroSlideIndex + 1) % heroTrack.children.length;
-          heroTrack.style.transform = 'translateX(-' + (heroSlideIndex * 100 / heroTrack.children.length) + '%)';
-        }, 6000);
+      if (heroTrack) {
+        var heroDots = document.querySelectorAll('.hero-dot');
+        var heroTotal = heroTrack.children.length;
+        var heroIndex = 0;
+        var heroTimer = null;
+        var showSlide = function (n) {
+          heroIndex = (n + heroTotal) % heroTotal;
+          heroTrack.style.transform = 'translateX(-' + (heroIndex * 100 / heroTotal) + '%)';
+          heroDots.forEach(function (dot, i) { dot.classList.toggle('is-on', i === heroIndex); });
+        };
+        var autoPlay = function () {
+          window.clearInterval(heroTimer);
+          if (!reduce) heroTimer = window.setInterval(function () { showSlide(heroIndex + 1); }, 5000);
+        };
+        var goTo = function (n) { showSlide(n); autoPlay(); };
+        document.querySelector('.hero-arrow--prev').addEventListener('click', function () { goTo(heroIndex - 1); });
+        document.querySelector('.hero-arrow--next').addEventListener('click', function () { goTo(heroIndex + 1); });
+        heroDots.forEach(function (dot, i) { dot.addEventListener('click', function () { goTo(i); }); });
+        autoPlay();
       }
 
       /* ---------- Pointer parallax (projects atmosphere) ---------- */

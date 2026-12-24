@@ -2082,6 +2082,131 @@
       }
     }
   </style>
+  <!-- Standards: hover card changes the background image -->
+  <style>
+    .standards {
+      padding-left: 0;
+      padding-right: 0;
+      padding-bottom: 0
+    }
+
+    .standards>.wrap {
+      padding: 0 clamp(20px, 5vw, 72px)
+    }
+
+    .sx {
+      position: relative;
+      z-index: 1;
+      min-height: min(88vh, 720px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 220px clamp(16px, 5vw, 72px) 36px;
+      background: var(--navy);
+      overflow: hidden;
+      isolation: isolate
+    }
+
+    .sx-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      transform: scale(1.08);
+      transition: opacity .8s var(--ease), transform 5s var(--ease)
+    }
+
+    .sx-bg.on {
+      opacity: 1;
+      transform: none;
+      animation: sx-flash .9s var(--ease)
+    }
+
+    /* bright flash while the image changes */
+    @keyframes sx-flash {
+      from {
+        filter: brightness(2.6) saturate(.3)
+      }
+
+      to {
+        filter: none
+      }
+    }
+
+    .sx-cards {
+      width: 100%;
+      max-width: 1280px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px
+    }
+
+    .sx-cards .std {
+      border: 0;
+      padding: 30px 26px 34px;
+      text-align: center;
+      background: rgba(255, 255, 255, .88);
+      color: var(--navy);
+      cursor: pointer
+    }
+
+    html.js .sx-cards .std.in,
+    html:not(.js) .sx-cards .std {
+      transition: translate .5s var(--ease), background .4s, box-shadow .5s
+    }
+
+    .sx-cards .std .ico {
+      margin: 0 auto
+    }
+
+    .sx-cards .std h3 {
+      margin-top: 18px
+    }
+
+    .sx-cards .std.on {
+      background: var(--gold);
+      translate: 0 -22px;
+      box-shadow: 0 30px 50px -20px rgba(7, 23, 43, .6)
+    }
+
+    .sx-cards .std.on h3,
+    .sx-cards .std.on p {
+      color: var(--navy)
+    }
+
+    .sx-cards .std.on .ico {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold)
+    }
+
+    .sx-cards .std.on .tbc {
+      color: var(--navy);
+      border-color: rgba(11, 32, 58, .5)
+    }
+
+    @media (max-width:1000px) {
+      .sx-cards {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .sx-cards .std.on {
+        translate: 0 -6px
+      }
+    }
+
+    @media (max-width:600px) {
+      .sx {
+        padding-top: 160px
+      }
+
+      .sx-cards {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -2364,8 +2489,14 @@
           <h2 data-reveal="clip-up" style="--d:80ms">Quality, safety and <em>compliance</em></h2>
         </div>
       </div>
-      <div class="std-grid">
-        <div class="std" data-reveal="flip" style="--d:0ms">
+    </div>
+    <div class="sx">
+      <div class="sx-bg on" style="background-image:url('images/about6.png')"></div>
+      <div class="sx-bg" style="background-image:url('images/aboutbanner1.png')"></div>
+      <div class="sx-bg" style="background-image:url('images/aboutbanner2.png')"></div>
+      <div class="sx-bg" style="background-image:url('images/aboutbanner3.png')"></div>
+      <div class="sx-cards">
+        <div class="std" tabindex="0" data-reveal="flip" style="--d:0ms">
           <div class="ico"><svg viewBox="0 0 24 24">
               <path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" />
               <path d="M8.5 12l2.5 2.5L16 9.5" />
@@ -2374,7 +2505,7 @@
           <p>Standards and certifications will be listed once confirmed.</p>
           <span class="tbc">TO CONFIRM</span>
         </div>
-        <div class="std" data-reveal="flip" style="--d:120ms">
+        <div class="std" tabindex="0" data-reveal="flip" style="--d:120ms">
           <div class="ico"><svg viewBox="0 0 24 24">
               <path d="M12 3l9 16H3z" />
               <path d="M12 10v4M12 16.5v.5" />
@@ -2383,7 +2514,7 @@
           <p>Site and patient safety procedures to be described by management.</p>
           <span class="tbc">TO CONFIRM</span>
         </div>
-        <div class="std" data-reveal="flip" style="--d:240ms">
+        <div class="std" tabindex="0" data-reveal="flip" style="--d:240ms">
           <div class="ico"><svg viewBox="0 0 24 24">
               <rect x="5" y="3" width="14" height="18" />
               <path d="M9 8h6M9 12h6M9 16h4" />
@@ -2392,7 +2523,7 @@
           <p>Regulatory approvals and registrations to be added after verification.</p>
           <span class="tbc">TO CONFIRM</span>
         </div>
-        <div class="std" data-reveal="flip" style="--d:360ms">
+        <div class="std" tabindex="0" data-reveal="flip" style="--d:360ms">
           <div class="ico"><svg viewBox="0 0 24 24">
               <path d="M4 13a8 8 0 0116 0" />
               <rect x="3" y="13" width="4" height="6" />
@@ -2405,6 +2536,33 @@
       </div>
     </div>
   </section>
+
+  <script>
+    (function () {
+      var box = document.querySelector('.sx');
+      var cards = box.querySelectorAll('.std');
+      var bgs = box.querySelectorAll('.sx-bg');
+      var current = 0, paused = false;
+      function show(n) {
+        current = n;
+        cards.forEach(function (c, i) { c.classList.toggle('on', i === n); });
+        bgs.forEach(function (g, i) { g.classList.toggle('on', i === n); });
+      }
+      cards.forEach(function (c, i) {
+        ['mouseenter', 'focus', 'click'].forEach(function (type) {
+          c.addEventListener(type, function () { if (i !== current) show(i); });
+        });
+      });
+      box.addEventListener('mouseenter', function () { paused = true; });
+      box.addEventListener('mouseleave', function () { paused = false; });
+      show(0);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(function () {
+          if (!paused && !box.contains(document.activeElement)) show((current + 1) % cards.length);
+        }, 4000);
+      }
+    }());
+  </script>
 
   <!-- LEADERSHIP -->
   <section class="leaders">
@@ -2448,24 +2606,7 @@
     </div>
   </section>
 
-  <!-- ENQUIRY CTA -->
-  <section class="cta" id="enquiry">
-    <div class="wrap cta-grid">
-      <div data-reveal="left">
-        <p class="eyebrow" style="color:var(--navy)">Start a conversation</p>
-        <h2>Planning a new facility or <em>upgrading</em> an existing one?</h2>
-        <p>Share your project brief and our team will respond with the next steps.</p>
-      </div>
-      <div class="cta-actions" data-reveal="right" style="--d:150ms">
-        <a href="#" class="btn magnetic"><span>Send a project enquiry</span><span class="arr"
-            aria-hidden="true">&#8594;</span></a>
-        <a href="#" class="btn ghost magnetic"><span>Request an equipment quotation</span><span class="arr"
-            aria-hidden="true">&#8594;</span></a>
-        <a href="#" class="btn ghost magnetic"><span>Download company profile</span><span class="arr"
-            aria-hidden="true">&#8594;</span></a>
-      </div>
-    </div>
-  </section>
+
 
   <!-- LIGHTBOX -->
   <dialog id="lightbox" class="lb" aria-label="Image preview">

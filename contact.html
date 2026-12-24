@@ -1,511 +1,1287 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Contact | CG INFRA</title>
-<meta name="description" content="Contact CG INFRA for healthcare infrastructure, hospital equipment and project enquiries.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="navbar-footer.css">
-<style>
-:root{
-  --navy:#0B203A;
-  --navy-2:#132D4F;
-  --slate:#263747;
-  --gold:#D7AC50;
-  --gold-soft:#E8C77F;
-  --gold-deep:#8A6A24;
-  --paper:#F4F6F8;
-  --muted:#5B6B7C;
-  --line:rgba(11,32,58,.14);
-  --serif:"Newsreader", Georgia, serif;
-  --sans:"IBM Plex Sans", system-ui, sans-serif;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  color-scheme: light;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:var(--sans);background:var(--paper);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-section{position:relative;padding:clamp(80px,9vw,130px) clamp(20px,5vw,72px)}
-.wrap{max-width:1280px;margin:0 auto}
-.label{font-size:13px;color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.label::before{content:"";width:28px;height:1px;background:var(--gold)}
-h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,58px);line-height:1.1;letter-spacing:-.01em}
-h2 em{font-style:italic;color:var(--gold-deep)}
-.component-error{position:fixed;z-index:100;top:8px;left:8px;right:8px;padding:12px 16px;color:#fff;background:#9c2f2f;font:600 14px var(--sans)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact | CG INFRA</title>
+  <meta name="description"
+    content="Contact CG INFRA for healthcare infrastructure, hospital equipment and project enquiries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="navbar-footer.css">
+  <style>
+    :root {
+      --navy: #0B203A;
+      --navy-2: #132D4F;
+      --slate: #263747;
+      --gold: #D7AC50;
+      --gold-soft: #E8C77F;
+      --gold-deep: #8A6A24;
+      --paper: #F4F6F8;
+      --muted: #5B6B7C;
+      --line: rgba(11, 32, 58, .14);
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      color-scheme: light;
+    }
 
-/* ---------- Reveal (hides only when JS runs) ---------- */
-html.motion-enabled .reveal:not(.in){opacity:0;transform:translateY(30px)}
-html.motion-enabled .reveal.in{opacity:1;transform:none}
-.reveal{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
 
-/* ---------- HERO ---------- */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--navy);color:#fff;padding:clamp(150px,20vh,190px) clamp(20px,5vw,72px) clamp(110px,14vh,150px);overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,32,58,.94) 0%,rgba(11,32,58,.82) 42%,rgba(11,32,58,.48) 100%),linear-gradient(0deg,rgba(11,32,58,.42),transparent 55%);pointer-events:none}
-.hero-carousel{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.hero-carousel-track{display:flex;width:300%;height:100%;transition:transform 1.2s cubic-bezier(.7,0,.2,1);will-change:transform}
-.hero-slide{position:relative;flex:0 0 33.333333%;height:100%;overflow:hidden}
-.hero-slide--one{background:radial-gradient(ellipse at 72% 42%,rgba(176,197,213,.42),transparent 30%),linear-gradient(125deg,#0B203A 4%,#193652 52%,#657C91 100%)}
-.hero-slide--two{background:radial-gradient(ellipse at 74% 40%,rgba(215,172,80,.34),transparent 32%),linear-gradient(125deg,#102744 0%,#294760 55%,#788898 100%)}
-.hero-slide--three{background:radial-gradient(ellipse at 72% 44%,rgba(198,210,220,.34),transparent 30%),linear-gradient(125deg,#142B47 0%,#263747 53%,#536C7F 100%)}
-.hero-slide::before{content:"";position:absolute;top:12%;right:7%;width:48%;height:76%;border:1px solid rgba(232,199,127,.48);background-image:linear-gradient(rgba(232,199,127,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(232,199,127,.12) 1px,transparent 1px);background-size:44px 44px;box-shadow:inset 0 0 50px rgba(11,32,58,.25),0 30px 70px rgba(11,32,58,.18)}
-.hero-slide--one::before{clip-path:polygon(0 9%,13% 0,100% 0,100% 91%,83% 100%,0 100%)}
-.hero-slide--two::before{right:11%;top:10%;height:78%;transform:skewY(-6deg);clip-path:polygon(8% 0,100% 7%,100% 100%,0 91%)}
-.hero-slide--three::before{right:5%;top:15%;width:52%;height:70%;clip-path:polygon(0 0,88% 0,100% 12%,100% 100%,12% 100%)}
-.hero-slide::after{content:"";position:absolute;right:15%;bottom:18%;width:34%;height:26%;border-top:1px solid rgba(232,199,127,.48);border-right:1px solid rgba(232,199,127,.48);opacity:.8}
-.hero-slide--two::after{right:24%;bottom:20%;width:25%;height:34%;transform:skewY(8deg)}
-.hero-slide--three::after{right:10%;bottom:14%;width:40%;height:20%;transform:skewY(-5deg)}
-.hero-placeholder-label{position:absolute;right:clamp(24px,8vw,120px);bottom:clamp(130px,18vh,210px);z-index:1;padding:10px 14px;border:1px solid rgba(215,172,80,.38);background:rgba(11,32,58,.72);color:#E8C77F;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.hero-inner{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:end}
-.kicker{font-size:13px;color:var(--gold);letter-spacing:.06em;margin-bottom:22px}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,6.2vw,92px);line-height:1.02;letter-spacing:-.02em}
-.hero h1 em{font-style:italic;color:var(--gold-soft)}
-.hero .lede{margin-top:26px;max-width:46ch;font-size:17px;color:rgba(255,255,255,.8);font-weight:300}
-.hero-quick{display:grid;border-top:1px solid rgba(255,255,255,.16)}
-.hero-quick a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16);transition:padding .5s var(--ease),color .3s ease}
-.hero-quick a:hover{padding-left:12px;color:var(--gold-soft)}
-.hero-quick strong{font-family:var(--serif);font-weight:300;font-size:24px}
-.hero-quick span{font-size:13px;opacity:.65}
-.hero-quick em{font-style:normal;color:var(--gold);font-size:18px}
-.hero-wave{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(60px,8vw,110px);display:block;z-index:4;pointer-events:none}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px
+    }
 
-/* ---------- ENQUIRY (directly after hero) ---------- */
-.enquiry{background:#fff;padding-top:clamp(70px,7vw,100px)}
-.enq-grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(40px,6vw,90px);align-items:start}
-.enq-side h2{font-size:clamp(34px,4vw,52px)}
-.enq-side p{margin-top:20px;font-size:16px;color:var(--muted);max-width:40ch}
-.enq-steps{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
-.enq-steps li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
-.enq-steps span{font-family:var(--serif);font-size:20px;color:var(--gold-deep)}
-.enq-steps strong{display:block;font-weight:500;font-size:15px}
-.enq-steps p{font-size:14px;color:var(--muted);margin-top:2px}
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
 
-form.enq{background:var(--paper);color:var(--slate);padding:clamp(28px,3.4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:3px solid var(--gold)}
-.field{display:flex;flex-direction:column;gap:8px}
-.field.full{grid-column:1 / -1}
-.field label{font-size:13px;font-weight:600;color:var(--navy)}
-.field input,.field select,.field textarea{height:48px;padding:0 14px;border:1px solid #8494A8;background:#fff;color:var(--navy);outline:none;transition:border-color .3s ease,box-shadow .3s ease}
-.field textarea{height:auto;min-height:100px;padding:12px 14px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,172,80,.22)}
-.field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#9c2f2f}
-.field .err{font-size:12px;color:#9c2f2f;min-height:0}
-.check{grid-column:1 / -1;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--slate)}
-.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--navy)}
-.submit{grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border:0;background:var(--navy);color:#fff;font-weight:600;font-size:15px;cursor:pointer;transition:background .3s ease,transform .4s var(--ease)}
-.submit:hover{background:var(--navy-2);transform:translateY(-2px)}
-.submit span:last-child{transition:transform .4s var(--ease)}
-.submit:hover span:last-child{transform:translateX(6px)}
-.form-status{grid-column:1 / -1;font-size:14px;color:var(--navy);min-height:20px}
-.form-note{grid-column:1 / -1;font-size:12px;color:var(--muted)}
+    a {
+      color: inherit;
+      text-decoration: none
+    }
 
-/* ---------- CHANNELS (compact) ---------- */
-.channels{background:var(--paper);padding-top:clamp(60px,6vw,90px);padding-bottom:clamp(60px,6vw,90px)}
-.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.ch{padding:32px 32px 30px 0;border-right:1px solid var(--line);position:relative}
-.ch + .ch{padding-left:32px}
-.ch:last-child{border-right:0}
-.ch::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:width 1.1s var(--ease)}
-.ch.in::before{width:100%}
-.ch .k{font-size:12px;letter-spacing:.06em;color:var(--gold-deep);font-weight:500}
-.ch h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin:10px 0 10px}
-.ch p{font-size:14px;color:var(--slate);line-height:1.65;max-width:34ch}
-.ch a.big{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--navy);border-bottom:1px solid var(--gold);padding-bottom:2px;transition:color .3s ease}
-.ch a.big:hover{color:var(--gold-deep)}
-.tbc{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.06em;color:var(--gold-deep);border:1px solid rgba(138,106,36,.5);padding:2px 8px}
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
 
-/* ---------- OFFICES (compact) ---------- */
-.offices{background:#fff;padding-top:clamp(60px,6vw,90px);padding-bottom:clamp(60px,6vw,90px)}
-.off-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
-.off-head p{max-width:40ch;color:var(--muted);font-size:15px}
-.off-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,36px)}
-.office{background:var(--paper);padding:30px 28px;position:relative}
-.office.main{background:var(--navy);color:#F4F6F8;padding:38px 36px}
-.office .city{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
-.office.main .city{color:#fff;font-size:32px}
-.office .addr{margin-top:12px;font-size:15px;color:var(--slate);line-height:1.7}
-.office.main .addr{color:rgba(255,255,255,.78)}
-.office dl{margin-top:20px;border-top:1px solid var(--line)}
-.office.main dl{border-color:rgba(255,255,255,.16)}
-.office dl div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.office.main dl div{border-color:rgba(255,255,255,.12)}
-.office dt{color:var(--muted)}
-.office.main dt{color:rgba(255,255,255,.55)}
-.office dd{color:var(--navy);font-weight:500}
-.office.main dd{color:#fff}
-.office.main .tbc{color:var(--gold);border-color:rgba(215,172,80,.6)}
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px
+    }
 
-/* ---------- CLOSING STRIP ---------- */
-.closing{background:var(--gold);color:var(--navy);padding-top:clamp(60px,6vw,90px);padding-bottom:clamp(60px,6vw,90px)}
-.closing-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
-.closing h2{font-size:clamp(34px,4vw,56px)}
-.closing h2 em{color:var(--navy)}
-.closing p{margin-top:16px;font-size:16px;max-width:44ch}
-.closing-actions{display:flex;flex-direction:column;gap:14px}
-.btn{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;background:var(--navy);color:#fff;font-size:15px;transition:background .3s ease,color .3s ease}
-.btn span:last-child{transition:transform .4s var(--ease)}
-.btn:hover span:last-child{transform:translateX(8px)}
-.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
-.btn.ghost:hover{background:var(--navy);color:#fff}
+    section {
+      position: relative;
+      padding: clamp(80px, 9vw, 130px) clamp(20px, 5vw, 72px)
+    }
 
-/* ---------- RESPONSIVE ---------- */
-@media (max-width:1000px){
-  .hero-inner,.enq-grid,.closing-grid,.off-grid{grid-template-columns:1fr}
-  .ch-grid{grid-template-columns:1fr}
-  .ch,.ch + .ch{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}
-  .ch:last-child{border-bottom:0}
-}
-@media (max-width:640px){
-  .hero{padding:clamp(116px,16vh,140px) 20px clamp(84px,12vh,110px)}
-  .hero-placeholder-label{display:none}
-  .hero-quick strong{font-size:20px}
-  .enq-grid > *{min-width:0}
-  form.enq{grid-template-columns:1fr;padding:24px 18px}
-  .submit{width:100%;justify-content:center}
-  .office,.office.main{padding:26px 20px;min-width:0}
-  .office dl div{grid-template-columns:1fr;gap:2px}
-  .closing-actions .btn{width:100%}
-}
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto
+    }
 
-/* ---------- REDUCED MOTION ---------- */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-  .reveal{opacity:1 !important;transform:none !important}
-  .ch::before{width:100% !important}
-}
+    .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .label::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold)
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(34px, 4.2vw, 58px);
+      line-height: 1.1;
+      letter-spacing: -.01em
+    }
+
+    h2 em {
+      font-style: italic;
+      color: var(--gold-deep)
+    }
+
+    .component-error {
+      position: fixed;
+      z-index: 100;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      padding: 12px 16px;
+      color: #fff;
+      background: #9c2f2f;
+      font: 600 14px var(--sans)
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap
+    }
+
+    /* ---------- Reveal (hides only when JS runs) ---------- */
+    html.motion-enabled .reveal:not(.in) {
+      opacity: 0;
+      transform: translateY(30px)
+    }
+
+    html.motion-enabled .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    .reveal {
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+      transition-delay: var(--d, 0ms)
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      padding: clamp(150px, 20vh, 190px) clamp(20px, 5vw, 72px) clamp(110px, 14vh, 150px);
+      overflow: hidden;
+      isolation: isolate
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(11, 32, 58, .94) 0%, rgba(11, 32, 58, .82) 42%, rgba(11, 32, 58, .48) 100%), linear-gradient(0deg, rgba(11, 32, 58, .42), transparent 55%);
+      pointer-events: none
+    }
+
+    .hero-carousel {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none
+    }
+
+    .hero-carousel-track {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      transition: transform 1.2s cubic-bezier(.7, 0, .2, 1);
+      will-change: transform
+    }
+
+    .hero-slide {
+      position: relative;
+      flex: 0 0 33.333333%;
+      height: 100%;
+      overflow: hidden
+    }
+
+    .hero-slide--one {
+      background: radial-gradient(ellipse at 72% 42%, rgba(176, 197, 213, .42), transparent 30%), linear-gradient(125deg, #0B203A 4%, #193652 52%, #657C91 100%)
+    }
+
+    .hero-slide--two {
+      background: radial-gradient(ellipse at 74% 40%, rgba(215, 172, 80, .34), transparent 32%), linear-gradient(125deg, #102744 0%, #294760 55%, #788898 100%)
+    }
+
+    .hero-slide--three {
+      background: radial-gradient(ellipse at 72% 44%, rgba(198, 210, 220, .34), transparent 30%), linear-gradient(125deg, #142B47 0%, #263747 53%, #536C7F 100%)
+    }
+
+    .hero-slide::before {
+      content: "";
+      position: absolute;
+      top: 12%;
+      right: 7%;
+      width: 48%;
+      height: 76%;
+      border: 1px solid rgba(232, 199, 127, .48);
+      background-image: linear-gradient(rgba(232, 199, 127, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 199, 127, .12) 1px, transparent 1px);
+      background-size: 44px 44px;
+      box-shadow: inset 0 0 50px rgba(11, 32, 58, .25), 0 30px 70px rgba(11, 32, 58, .18)
+    }
+
+    .hero-slide--one::before {
+      clip-path: polygon(0 9%, 13% 0, 100% 0, 100% 91%, 83% 100%, 0 100%)
+    }
+
+    .hero-slide--two::before {
+      right: 11%;
+      top: 10%;
+      height: 78%;
+      transform: skewY(-6deg);
+      clip-path: polygon(8% 0, 100% 7%, 100% 100%, 0 91%)
+    }
+
+    .hero-slide--three::before {
+      right: 5%;
+      top: 15%;
+      width: 52%;
+      height: 70%;
+      clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 100%, 12% 100%)
+    }
+
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      right: 15%;
+      bottom: 18%;
+      width: 34%;
+      height: 26%;
+      border-top: 1px solid rgba(232, 199, 127, .48);
+      border-right: 1px solid rgba(232, 199, 127, .48);
+      opacity: .8
+    }
+
+    .hero-slide--two::after {
+      right: 24%;
+      bottom: 20%;
+      width: 25%;
+      height: 34%;
+      transform: skewY(8deg)
+    }
+
+    .hero-slide--three::after {
+      right: 10%;
+      bottom: 14%;
+      width: 40%;
+      height: 20%;
+      transform: skewY(-5deg)
+    }
+
+    .hero-placeholder-label {
+      position: absolute;
+      right: clamp(24px, 8vw, 120px);
+      bottom: clamp(130px, 18vh, 210px);
+      z-index: 1;
+      padding: 10px 14px;
+      border: 1px solid rgba(215, 172, 80, .38);
+      background: rgba(11, 32, 58, .72);
+      color: #E8C77F;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: end
+    }
+
+    .kicker {
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: .06em;
+      margin-bottom: 22px
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(46px, 6.2vw, 92px);
+      line-height: 1.02;
+      letter-spacing: -.02em
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-soft)
+    }
+
+    .hero .lede {
+      margin-top: 26px;
+      max-width: 46ch;
+      font-size: 17px;
+      color: rgba(255, 255, 255, .8);
+      font-weight: 300
+    }
+
+    .hero-quick {
+      display: grid;
+      border-top: 1px solid rgba(255, 255, 255, .16)
+    }
+
+    .hero-quick a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .16);
+      transition: padding .5s var(--ease), color .3s ease
+    }
+
+    .hero-quick a:hover {
+      padding-left: 12px;
+      color: var(--gold-soft)
+    }
+
+    .hero-quick strong {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 24px
+    }
+
+    .hero-quick span {
+      font-size: 13px;
+      opacity: .65
+    }
+
+    .hero-quick em {
+      font-style: normal;
+      color: var(--gold);
+      font-size: 18px
+    }
+
+    .hero-wave {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: clamp(60px, 8vw, 110px);
+      display: block;
+      z-index: 4;
+      pointer-events: none
+    }
+
+    /* ---------- ENQUIRY (directly after hero) ---------- */
+    .enquiry {
+      background: #fff;
+      padding-top: clamp(70px, 7vw, 100px)
+    }
+
+    .enq-grid {
+      display: grid;
+      grid-template-columns: 4fr 7fr;
+      gap: clamp(40px, 6vw, 90px);
+      align-items: start
+    }
+
+    .enq-side h2 {
+      font-size: clamp(34px, 4vw, 52px)
+    }
+
+    .enq-side p {
+      margin-top: 20px;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 40ch
+    }
+
+    .enq-steps {
+      list-style: none;
+      margin-top: 36px;
+      border-top: 1px solid var(--line)
+    }
+
+    .enq-steps li {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .enq-steps span {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--gold-deep)
+    }
+
+    .enq-steps strong {
+      display: block;
+      font-weight: 500;
+      font-size: 15px
+    }
+
+    .enq-steps p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    form.enq {
+      background: var(--paper);
+      color: var(--slate);
+      padding: clamp(28px, 3.4vw, 44px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      border-top: 3px solid var(--gold)
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .field.full {
+      grid-column: 1 / -1
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy)
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid #8494A8;
+      background: #fff;
+      color: var(--navy);
+      outline: none;
+      transition: border-color .3s ease, box-shadow .3s ease
+    }
+
+    .field textarea {
+      height: auto;
+      min-height: 100px;
+      padding: 12px 14px;
+      resize: vertical
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(215, 172, 80, .22)
+    }
+
+    .field input[aria-invalid="true"],
+    .field select[aria-invalid="true"],
+    .field textarea[aria-invalid="true"] {
+      border-color: #9c2f2f
+    }
+
+    .field .err {
+      font-size: 12px;
+      color: #9c2f2f;
+      min-height: 0
+    }
+
+    .check {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--slate)
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--navy)
+    }
+
+    .submit {
+      grid-column: 1 / -1;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 30px;
+      border: 0;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background .3s ease, transform .4s var(--ease)
+    }
+
+    .submit:hover {
+      background: var(--navy-2);
+      transform: translateY(-2px)
+    }
+
+    .submit span:last-child {
+      transition: transform .4s var(--ease)
+    }
+
+    .submit:hover span:last-child {
+      transform: translateX(6px)
+    }
+
+    .form-status {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      color: var(--navy);
+      min-height: 20px
+    }
+
+    .form-note {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    /* ---------- CHANNELS (compact) ---------- */
+    .channels {
+      background: var(--paper);
+      padding-top: clamp(60px, 6vw, 90px);
+      padding-bottom: clamp(60px, 6vw, 90px)
+    }
+
+    .ch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line)
+    }
+
+    .ch {
+      padding: 32px 32px 30px 0;
+      border-right: 1px solid var(--line);
+      position: relative
+    }
+
+    .ch+.ch {
+      padding-left: 32px
+    }
+
+    .ch:last-child {
+      border-right: 0
+    }
+
+    .ch::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      height: 2px;
+      width: 0;
+      background: var(--gold);
+      transition: width 1.1s var(--ease)
+    }
+
+    .ch.in::before {
+      width: 100%
+    }
+
+    .ch .k {
+      font-size: 12px;
+      letter-spacing: .06em;
+      color: var(--gold-deep);
+      font-weight: 500
+    }
+
+    .ch h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.15;
+      margin: 10px 0 10px
+    }
+
+    .ch p {
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.65;
+      max-width: 34ch
+    }
+
+    .ch a.big {
+      display: inline-block;
+      margin-top: 14px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      transition: color .3s ease
+    }
+
+    .ch a.big:hover {
+      color: var(--gold-deep)
+    }
+
+    .tbc {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 10px;
+      letter-spacing: .06em;
+      color: var(--gold-deep);
+      border: 1px solid rgba(138, 106, 36, .5);
+      padding: 2px 8px
+    }
+
+    /* ---------- OFFICES (compact) ---------- */
+    .offices {
+      background: #fff;
+      padding-top: clamp(60px, 6vw, 90px);
+      padding-bottom: clamp(60px, 6vw, 90px)
+    }
+
+    .off-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 40px
+    }
+
+    .off-head p {
+      max-width: 40ch;
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .off-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(20px, 3vw, 36px)
+    }
+
+    .office {
+      background: var(--paper);
+      padding: 30px 28px;
+      position: relative
+    }
+
+    .office.main {
+      background: var(--navy);
+      color: #F4F6F8;
+      padding: 38px 36px
+    }
+
+    .office .city {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.15
+    }
+
+    .office.main .city {
+      color: #fff;
+      font-size: 32px
+    }
+
+    .office .addr {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--slate);
+      line-height: 1.7
+    }
+
+    .office.main .addr {
+      color: rgba(255, 255, 255, .78)
+    }
+
+    .office dl {
+      margin-top: 20px;
+      border-top: 1px solid var(--line)
+    }
+
+    .office.main dl {
+      border-color: rgba(255, 255, 255, .16)
+    }
+
+    .office dl div {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px
+    }
+
+    .office.main dl div {
+      border-color: rgba(255, 255, 255, .12)
+    }
+
+    .office dt {
+      color: var(--muted)
+    }
+
+    .office.main dt {
+      color: rgba(255, 255, 255, .55)
+    }
+
+    .office dd {
+      color: var(--navy);
+      font-weight: 500
+    }
+
+    .office.main dd {
+      color: #fff
+    }
+
+    .office.main .tbc {
+      color: var(--gold);
+      border-color: rgba(215, 172, 80, .6)
+    }
+
+    /* ---------- CLOSING STRIP ---------- */
+    .closing {
+      background: var(--gold);
+      color: var(--navy);
+      padding-top: clamp(60px, 6vw, 90px);
+      padding-bottom: clamp(60px, 6vw, 90px)
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: center
+    }
+
+    .closing h2 {
+      font-size: clamp(34px, 4vw, 56px)
+    }
+
+    .closing h2 em {
+      color: var(--navy)
+    }
+
+    .closing p {
+      margin-top: 16px;
+      font-size: 16px;
+      max-width: 44ch
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 26px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      transition: background .3s ease, color .3s ease
+    }
+
+    .btn span:last-child {
+      transition: transform .4s var(--ease)
+    }
+
+    .btn:hover span:last-child {
+      transform: translateX(8px)
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--navy)
+    }
+
+    .btn.ghost:hover {
+      background: var(--navy);
+      color: #fff
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:1000px) {
+
+      .hero-inner,
+      .enq-grid,
+      .closing-grid,
+      .off-grid {
+        grid-template-columns: 1fr
+      }
+
+      .ch-grid {
+        grid-template-columns: 1fr
+      }
+
+      .ch,
+      .ch+.ch {
+        padding: 28px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .ch:last-child {
+        border-bottom: 0
+      }
+    }
+
+    @media (max-width:640px) {
+      .hero {
+        padding: clamp(116px, 16vh, 140px) 20px clamp(84px, 12vh, 110px)
+      }
+
+      .hero-placeholder-label {
+        display: none
+      }
+
+      .hero-quick strong {
+        font-size: 20px
+      }
+
+      .enq-grid>* {
+        min-width: 0
+      }
+
+      form.enq {
+        grid-template-columns: 1fr;
+        padding: 24px 18px
+      }
+
+      .submit {
+        width: 100%;
+        justify-content: center
+      }
+
+      .office,
+      .office.main {
+        padding: 26px 20px;
+        min-width: 0
+      }
+
+      .office dl div {
+        grid-template-columns: 1fr;
+        gap: 2px
+      }
+
+      .closing-actions .btn {
+        width: 100%
+      }
+    }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      .ch::before {
+        width: 100% !important
+      }
+    }
 
 
 
-/* ---------- Map inside the enquiry left column ---------- */
-.enq-side .map{margin-top:32px;position:relative;height:240px;background:#E7EBEF;overflow:hidden;border-top:3px solid var(--gold)}
-.enq-side .map svg{width:100%;height:100%;display:block}
-.enq-side .map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:12px;letter-spacing:.06em;background:var(--navy);color:#fff;padding:10px 14px;white-space:nowrap}
-.enq-side .map .pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--navy);transform:translateX(-50%) rotate(45deg)}
-@media (max-width:1000px){
-  .enq-side .map{height:220px}
-}
-</style>
+    /* ---------- Map inside the enquiry left column ---------- */
+    .enq-side .map {
+      margin-top: 32px;
+      position: relative;
+      height: 240px;
+      background: #E7EBEF;
+      overflow: hidden;
+      border-top: 3px solid var(--gold)
+    }
+
+    .enq-side .map svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .enq-side .map .pin {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -100%);
+      font-size: 12px;
+      letter-spacing: .06em;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      white-space: nowrap
+    }
+
+    .enq-side .map .pin::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 10px;
+      height: 10px;
+      background: var(--navy);
+      transform: translateX(-50%) rotate(45deg)
+    }
+
+    @media (max-width:1000px) {
+      .enq-side .map {
+        height: 220px
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<p id="component-error" class="component-error" role="alert" hidden>Page components could not be loaded. Open this page through the local XAMPP server.</p>
+  <p id="component-error" class="component-error" role="alert" hidden>Page components could not be loaded. Open this
+    page through the local XAMPP server.</p>
 
-<!-- NAV -->
-<div id="site-header"></div>
+  <!-- NAV -->
+  <div id="site-header"></div>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-carousel" aria-hidden="true">
-    <div class="hero-carousel-track">
-      <div class="hero-slide hero-slide--one"><span class="hero-placeholder-label">Photo placeholder 01</span></div>
-      <div class="hero-slide hero-slide--two"><span class="hero-placeholder-label">Photo placeholder 02</span></div>
-      <div class="hero-slide hero-slide--three"><span class="hero-placeholder-label">Photo placeholder 03</span></div>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-carousel" aria-hidden="true">
+      <div class="hero-carousel-track">
+        <div class="hero-slide hero-slide--one"><span class="hero-placeholder-label">Photo placeholder 01</span></div>
+        <div class="hero-slide hero-slide--two"><span class="hero-placeholder-label">Photo placeholder 02</span></div>
+        <div class="hero-slide hero-slide--three"><span class="hero-placeholder-label">Photo placeholder 03</span></div>
+      </div>
     </div>
-  </div>
-  <div class="hero-inner">
-    <div class="reveal">
-      <p class="kicker">Contact CG INFRA</p>
-      <h1>Let's talk about the <em>space</em> you are building</h1>
-      <p class="lede">Whether it is a new hospital, one operation theatre or a service contract for equipment already in use, our team will respond with clear next steps. [Response time to be confirmed]</p>
+    <div class="hero-inner">
+      <div class="reveal">
+        <p class="kicker">Contact CG INFRA</p>
+        <h1>Let's talk about the <em>space</em> you are building</h1>
+        <p class="lede">Whether it is a new hospital, one operation theatre or a service contract for equipment already
+          in use, our team will respond with clear next steps. [Response time to be confirmed]</p>
+      </div>
+      <nav class="hero-quick reveal" aria-label="Quick contact options">
+        <a href="#enquiry"><strong>Project enquiry</strong><span>Planning or construction</span><em
+            aria-hidden="true">&#8594;</em></a>
+        <a href="#enquiry"><strong>Equipment quotation</strong><span>Specification and supply</span><em
+            aria-hidden="true">&#8594;</em></a>
+        <a href="#enquiry"><strong>Service support</strong><span>Existing installations</span><em
+            aria-hidden="true">&#8594;</em></a>
+      </nav>
     </div>
-    <nav class="hero-quick reveal" aria-label="Quick contact options">
-      <a href="#enquiry"><strong>Project enquiry</strong><span>Planning or construction</span><em aria-hidden="true">&#8594;</em></a>
-      <a href="#enquiry"><strong>Equipment quotation</strong><span>Specification and supply</span><em aria-hidden="true">&#8594;</em></a>
-      <a href="#enquiry"><strong>Service support</strong><span>Existing installations</span><em aria-hidden="true">&#8594;</em></a>
-    </nav>
-  </div>
-  <svg class="hero-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#D7AC50" d="M0 40 Q 720 170 1440 30 L1440 140 L0 140 Z"/>
-  </svg>
-</section>
-
-<!-- ENQUIRY FORM (right after hero) -->
-<section class="enquiry" id="enquiry">
-  <div class="wrap enq-grid">
-  <div class="enq-side reveal">
-  <p class="label">Project enquiry</p>
-  <h2>Tell us what your <em>facility</em> needs</h2>
-  <p>A few details help us prepare a useful first response. You do not need a complete brief to get in touch.</p>
-  <ol class="enq-steps">
-    <li><span>01</span><div><strong>Share the basics</strong><p>Your name, organisation and how we can reach you.</p></div></li>
-    <li><span>02</span><div><strong>Describe the requirement</strong><p>New build, fit-out, equipment or service support.</p></div></li>
-    <li><span>03</span><div><strong>Hear back from a lead</strong><p>A project lead will confirm next steps and any site visit.</p></div></li>
-  </ol>
-
-  <div class="map" role="img" aria-label="Map placeholder for the head office location">
-    <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#B9C4D2" stroke-width="1">
-      <path d="M0 80H600M0 160H600M0 230H600"/>
-      <path d="M120 0V300M300 0V300M450 0V300"/>
-      <path d="M-20 260C120 200 220 300 360 240S520 180 620 230" stroke="#D7AC50" stroke-opacity=".7" stroke-width="1.4"/>
-      <rect x="220" y="100" width="110" height="70" fill="#D5DCE3" stroke="none"/>
+    <svg class="hero-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#D7AC50" d="M0 40 Q 720 170 1440 30 L1440 140 L0 140 Z" />
     </svg>
-    <div class="pin">Head office location</div>
-  </div>
-</div>
+  </section>
 
-    <form class="enq reveal" id="enqForm" novalidate>
-      <div class="field">
-        <label for="c-name">Full name <span aria-hidden="true">*</span></label>
-        <input id="c-name" name="name" type="text" autocomplete="name" required>
-        <span class="err" id="e-name" role="alert"></span>
-      </div>
-      <div class="field">
-        <label for="c-org">Hospital or organisation <span aria-hidden="true">*</span></label>
-        <input id="c-org" name="organisation" type="text" autocomplete="organization" required>
-        <span class="err" id="e-org" role="alert"></span>
-      </div>
-      <div class="field">
-        <label for="c-email">Work email <span aria-hidden="true">*</span></label>
-        <input id="c-email" name="email" type="email" autocomplete="email" required>
-        <span class="err" id="e-email" role="alert"></span>
-      </div>
-      <div class="field">
-        <label for="c-phone">Phone</label>
-        <input id="c-phone" name="phone" type="tel" autocomplete="tel">
-      </div>
-      <div class="field">
-        <label for="c-role">Your role</label>
-        <select id="c-role" name="role">
-          <option value="">Select</option>
-          <option>Hospital administrator</option>
-          <option>Doctor or clinical lead</option>
-          <option>Procurement or purchase</option>
-          <option>Engineer or facilities manager</option>
-          <option>Developer or consultant</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="c-req">What do you need?</label>
-        <select id="c-req" name="requirement">
-          <option value="">Select</option>
-          <option>Infrastructure planning</option>
-          <option>Operation theatre</option>
-          <option>ICU or NICU</option>
-          <option>Medical gas system</option>
-          <option>Equipment supply</option>
-          <option>Service and maintenance</option>
-          <option>Turnkey project</option>
-        </select>
-      </div>
-      <div class="field full">
-        <label for="c-msg">Project details</label>
-        <textarea id="c-msg" name="message" placeholder="Facility type, number of rooms or beds, location and any key dates"></textarea>
-      </div>
-      <label class="check">
-        <input type="checkbox" name="consent" id="c-consent" required>
-        <span>I agree that CG INFRA may contact me about this enquiry. [Privacy wording to be confirmed]</span>
-      </label>
-      <span class="err" id="e-consent" role="alert"></span>
-      <button class="submit" type="submit"><span>Send enquiry</span><span aria-hidden="true">&#8594;</span></button>
-      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      <p class="form-note">This form is a front-end preview. Connect it to your email service or backend before going live.</p>
-    </form>
-  </div>
-</section>
+  <!-- ENQUIRY FORM (right after hero) -->
+  <section class="enquiry" id="enquiry">
+    <div class="wrap enq-grid">
+      <div class="enq-side reveal">
+        <p class="label">Project enquiry</p>
+        <h2>Tell us what your <em>facility</em> needs</h2>
+        <p>A few details help us prepare a useful first response. You do not need a complete brief to get in touch.</p>
+        <ol class="enq-steps">
+          <li><span>01</span>
+            <div><strong>Share the basics</strong>
+              <p>Your name, organisation and how we can reach you.</p>
+            </div>
+          </li>
+          <li><span>02</span>
+            <div><strong>Describe the requirement</strong>
+              <p>New build, fit-out, equipment or service support.</p>
+            </div>
+          </li>
+          <li><span>03</span>
+            <div><strong>Hear back from a lead</strong>
+              <p>A project lead will confirm next steps and any site visit.</p>
+            </div>
+          </li>
+        </ol>
 
-<!-- CHANNELS -->
-<section class="channels">
-  <div class="wrap">
-    <p class="label reveal">Other ways to reach us</p>
-    <div class="ch-grid">
-      <div class="ch reveal">
-        <p class="k">PHONE</p>
-        <h3>Speak to a project lead</h3>
-        <p>Best for urgent site needs and early planning questions.</p>
-        <a class="big" href="tel:+910000000000">[Phone number]</a>
-        <span class="tbc">TO CONFIRM</span>
+        <div class="map" role="img" aria-label="Map placeholder for the head office location">
+          <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none"
+            stroke="#B9C4D2" stroke-width="1">
+            <path d="M0 80H600M0 160H600M0 230H600" />
+            <path d="M120 0V300M300 0V300M450 0V300" />
+            <path d="M-20 260C120 200 220 300 360 240S520 180 620 230" stroke="#D7AC50" stroke-opacity=".7"
+              stroke-width="1.4" />
+            <rect x="220" y="100" width="110" height="70" fill="#D5DCE3" stroke="none" />
+          </svg>
+          <div class="pin">Head office location</div>
+        </div>
       </div>
-      <div class="ch reveal" style="--d:120ms">
-        <p class="k">EMAIL</p>
-        <h3>Send a detailed brief</h3>
-        <p>Share drawings, room lists or equipment requirements in one message.</p>
-        <a class="big" href="mailto:info@example.com">[Email address]</a>
-        <span class="tbc">TO CONFIRM</span>
-      </div>
-      <div class="ch reveal" style="--d:240ms">
-        <p class="k">VISIT</p>
-        <h3>Meet at our office</h3>
-        <p>Walk through past projects and discuss your facility in person.</p>
-        <a class="big" href="#offices">View office locations</a>
-        <span class="tbc">TO CONFIRM</span>
+
+      <form class="enq reveal" id="enqForm" novalidate>
+        <div class="field">
+          <label for="c-name">Full name <span aria-hidden="true">*</span></label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required>
+          <span class="err" id="e-name" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="c-org">Hospital or organisation <span aria-hidden="true">*</span></label>
+          <input id="c-org" name="organisation" type="text" autocomplete="organization" required>
+          <span class="err" id="e-org" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="c-email">Work email <span aria-hidden="true">*</span></label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required>
+          <span class="err" id="e-email" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="c-phone">Phone</label>
+          <input id="c-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="c-role">Your role</label>
+          <select id="c-role" name="role">
+            <option value="">Select</option>
+            <option>Hospital administrator</option>
+            <option>Doctor or clinical lead</option>
+            <option>Procurement or purchase</option>
+            <option>Engineer or facilities manager</option>
+            <option>Developer or consultant</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-req">What do you need?</label>
+          <select id="c-req" name="requirement">
+            <option value="">Select</option>
+            <option>Infrastructure planning</option>
+            <option>Operation theatre</option>
+            <option>ICU or NICU</option>
+            <option>Medical gas system</option>
+            <option>Equipment supply</option>
+            <option>Service and maintenance</option>
+            <option>Turnkey project</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="c-msg">Project details</label>
+          <textarea id="c-msg" name="message"
+            placeholder="Facility type, number of rooms or beds, location and any key dates"></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="consent" id="c-consent" required>
+          <span>I agree that CG INFRA may contact me about this enquiry. [Privacy wording to be confirmed]</span>
+        </label>
+        <span class="err" id="e-consent" role="alert"></span>
+        <button class="submit" type="submit"><span>Send enquiry</span><span aria-hidden="true">&#8594;</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="form-note">This form is a front-end preview. Connect it to your email service or backend before going
+          live.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section class="channels">
+    <div class="wrap">
+      <p class="label reveal">Other ways to reach us</p>
+      <div class="ch-grid">
+        <div class="ch reveal">
+          <p class="k">PHONE</p>
+          <h3>Speak to a project lead</h3>
+          <p>Best for urgent site needs and early planning questions.</p>
+          <a class="big" href="tel:+910000000000">[Phone number]</a>
+          <span class="tbc">TO CONFIRM</span>
+        </div>
+        <div class="ch reveal" style="--d:120ms">
+          <p class="k">EMAIL</p>
+          <h3>Send a detailed brief</h3>
+          <p>Share drawings, room lists or equipment requirements in one message.</p>
+          <a class="big" href="mailto:info@example.com">[Email address]</a>
+          <span class="tbc">TO CONFIRM</span>
+        </div>
+        <div class="ch reveal" style="--d:240ms">
+          <p class="k">VISIT</p>
+          <h3>Meet at our office</h3>
+          <p>Walk through past projects and discuss your facility in person.</p>
+          <a class="big" href="#offices">View office locations</a>
+          <span class="tbc">TO CONFIRM</span>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- OFFICES -->
-<section class="offices" id="offices">
-  <div class="wrap">
-    <div class="off-head reveal">
-      <div>
-        <p class="label">Offices</p>
-        <h2>Where to <em>find</em> us</h2>
+  <!-- OFFICES -->
+  <section class="offices" id="offices">
+    <div class="wrap">
+      <div class="off-head reveal">
+        <div>
+          <p class="label">Offices</p>
+          <h2>Where to <em>find</em> us</h2>
+        </div>
+        <p>Office details are placeholders and will be confirmed before publication.</p>
       </div>
-      <p>Office details are placeholders and will be confirmed before publication.</p>
+      <div class="off-grid">
+        <article class="office main reveal">
+          <p class="label" style="color:rgba(255,255,255,.7)">Head office</p>
+          <div class="city">[City, State]</div>
+          <p class="addr">[Street address]<br>[Area, Pin code]<br>[Country]</p>
+          <dl>
+            <div>
+              <dt>Phone</dt>
+              <dd>[To confirm]</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>[To confirm]</dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>[Mon to Sat, timing to confirm]</dd>
+            </div>
+          </dl>
+          <span class="tbc">TO CONFIRM</span>
+        </article>
+        <article class="office reveal" style="--d:120ms">
+          <p class="label">Regional office</p>
+          <div class="city">[City]</div>
+          <p class="addr">[Street address]<br>[Pin code]</p>
+          <dl>
+            <div>
+              <dt>Phone</dt>
+              <dd>[To confirm]</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>[To confirm]</dd>
+            </div>
+          </dl>
+          <span class="tbc">TO CONFIRM</span>
+        </article>
+      </div>
     </div>
-    <div class="off-grid">
-      <article class="office main reveal">
-        <p class="label" style="color:rgba(255,255,255,.7)">Head office</p>
-        <div class="city">[City, State]</div>
-        <p class="addr">[Street address]<br>[Area, Pin code]<br>[Country]</p>
-        <dl>
-          <div><dt>Phone</dt><dd>[To confirm]</dd></div>
-          <div><dt>Email</dt><dd>[To confirm]</dd></div>
-          <div><dt>Hours</dt><dd>[Mon to Sat, timing to confirm]</dd></div>
-        </dl>
-        <span class="tbc">TO CONFIRM</span>
-      </article>
-      <article class="office reveal" style="--d:120ms">
-        <p class="label">Regional office</p>
-        <div class="city">[City]</div>
-        <p class="addr">[Street address]<br>[Pin code]</p>
-        <dl>
-          <div><dt>Phone</dt><dd>[To confirm]</dd></div>
-          <div><dt>Email</dt><dd>[To confirm]</dd></div>
-        </dl>
-        <span class="tbc">TO CONFIRM</span>
-      </article>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- CLOSING -->
-<section class="closing">
-  <div class="wrap closing-grid">
-    <div class="reveal">
-      <h2>Prefer a <em>conversation</em> first?</h2>
-      <p>Book a short call with a project lead and bring your questions, sketches or room list.</p>
-    </div>
-    <div class="closing-actions reveal">
-      <a href="#enquiry" class="btn"><span>Send a project enquiry</span><span aria-hidden="true">&#8594;</span></a>
-      <a href="tel:+910000000000" class="btn ghost"><span>Call the project team</span><span aria-hidden="true">&#8594;</span></a>
-    </div>
-  </div>
-</section>
 
-<!-- FOOTER -->
-<div id="site-footer"></div>
+  <!-- FOOTER -->
+  <div id="site-footer"></div>
 
-<script>
-(function () {
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Hero carousel ---------- */
-  var heroTrack = document.querySelector('.hero-carousel-track');
-  if (heroTrack && heroTrack.children.length > 1 && !reduceMotion) {
-    var heroSlideIndex = 0;
-    window.setInterval(function () {
-      heroSlideIndex = (heroSlideIndex + 1) % heroTrack.children.length;
-      heroTrack.style.transform = 'translateX(-' + (heroSlideIndex * 100 / heroTrack.children.length) + '%)';
-    }, 6000);
-  }
-
-  /* ---------- Shared navbar and footer ---------- */
-  var componentError = document.getElementById('component-error');
-  Promise.all([
-    { id: 'site-header', url: 'navbar.html' },
-    { id: 'site-footer', url: 'footer.html' }
-  ].map(function (c) {
-    return fetch(c.url).then(function (r) {
-      if (!r.ok) throw new Error('Could not load ' + c.url + ': ' + r.status);
-      return r.text();
-    }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
-  })).then(function () {
-    var header = document.querySelector('#site-header .site-header');
-    var links = document.querySelectorAll('#site-header .navlinks a');
-    var menuToggle = document.querySelector('#site-header .menu-toggle');
-    var nav = document.querySelector('#site-header .navlinks');
-    if (header) {
-      var syncHeader = function () {
-        header.classList.toggle('is-scrolled', window.scrollY > 40);
-      };
-      syncHeader();
-      window.addEventListener('scroll', syncHeader, { passive: true });
-    }
-    var activeLink = null;
-    document.querySelectorAll('#site-header a[href^="#"], #site-footer a[href^="#"]').forEach(function (link) {
-      var targetId = link.getAttribute('href').slice(1);
-      if (targetId && !document.getElementById(targetId)) {
-        link.setAttribute('href', 'index.html' + link.getAttribute('href'));
+      /* ---------- Hero carousel ---------- */
+      var heroTrack = document.querySelector('.hero-carousel-track');
+      if (heroTrack && heroTrack.children.length > 1 && !reduceMotion) {
+        var heroSlideIndex = 0;
+        window.setInterval(function () {
+          heroSlideIndex = (heroSlideIndex + 1) % heroTrack.children.length;
+          heroTrack.style.transform = 'translateX(-' + (heroSlideIndex * 100 / heroTrack.children.length) + '%)';
+        }, 6000);
       }
-    });
-    links.forEach(function (link) {
-      if (new URL(link.getAttribute('href'), window.location.href).pathname === window.location.pathname) activeLink = link;
-      link.addEventListener('click', function () {
-        links.forEach(function (i) { i.removeAttribute('aria-current'); });
-        link.setAttribute('aria-current', 'true');
-        if (nav) nav.classList.remove('is-open');
-        if (menuToggle) { menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Open navigation menu'); }
+
+      /* ---------- Shared navbar and footer ---------- */
+      var componentError = document.getElementById('component-error');
+      Promise.all([
+        { id: 'site-header', url: 'navbar.html' },
+        { id: 'site-footer', url: 'footer.html' }
+      ].map(function (c) {
+        return fetch(c.url).then(function (r) {
+          if (!r.ok) throw new Error('Could not load ' + c.url + ': ' + r.status);
+          return r.text();
+        }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
+      })).then(function () {
+        var header = document.querySelector('#site-header .site-header');
+        var links = document.querySelectorAll('#site-header .navlinks a');
+        var menuToggle = document.querySelector('#site-header .menu-toggle');
+        var nav = document.querySelector('#site-header .navlinks');
+        if (header) {
+          var syncHeader = function () {
+            header.classList.toggle('is-scrolled', window.scrollY > 40);
+          };
+          syncHeader();
+          window.addEventListener('scroll', syncHeader, { passive: true });
+        }
+        var activeLink = null;
+        document.querySelectorAll('#site-header a[href^="#"], #site-footer a[href^="#"]').forEach(function (link) {
+          var targetId = link.getAttribute('href').slice(1);
+          if (targetId && !document.getElementById(targetId)) {
+            link.setAttribute('href', 'index.html' + link.getAttribute('href'));
+          }
+        });
+        links.forEach(function (link) {
+          if (new URL(link.getAttribute('href'), window.location.href).pathname === window.location.pathname) activeLink = link;
+          link.addEventListener('click', function () {
+            links.forEach(function (i) { i.removeAttribute('aria-current'); });
+            link.setAttribute('aria-current', 'true');
+            if (nav) nav.classList.remove('is-open');
+            if (menuToggle) { menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Open navigation menu'); }
+          });
+        });
+        if (activeLink) activeLink.setAttribute('aria-current', 'true');
+        if (menuToggle) {
+          menuToggle.addEventListener('click', function () {
+            var open = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!open));
+            menuToggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+            nav.classList.toggle('is-open', !open);
+          });
+        }
+      }).catch(function (err) {
+        console.error('Page component loading failed:', err);
+        componentError.hidden = false;
       });
-    });
-    if (activeLink) activeLink.setAttribute('aria-current', 'true');
-    if (menuToggle) {
-      menuToggle.addEventListener('click', function () {
-        var open = menuToggle.getAttribute('aria-expanded') === 'true';
-        menuToggle.setAttribute('aria-expanded', String(!open));
-        menuToggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
-        nav.classList.toggle('is-open', !open);
+
+      /* ---------- Form validation (front-end only) ---------- */
+      var form = document.getElementById('enqForm');
+      var status = document.getElementById('formStatus');
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function setErr(input, errId, msg) {
+        var el = document.getElementById(errId);
+        if (el) el.textContent = msg || '';
+        if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('c-name');
+        var org = document.getElementById('c-org');
+        var email = document.getElementById('c-email');
+        var consent = document.getElementById('c-consent');
+
+        setErr(name, 'e-name', name.value.trim() ? '' : 'Please enter your name.');
+        setErr(org, 'e-org', org.value.trim() ? '' : 'Please enter your organisation.');
+        setErr(email, 'e-email', emailRe.test(email.value.trim()) ? '' : 'Please enter a valid work email.');
+        setErr(consent, 'e-consent', consent.checked ? '' : 'Please give consent to be contacted.');
+
+        var ok = name.value.trim() && org.value.trim() && emailRe.test(email.value.trim()) && consent.checked;
+        if (!ok) {
+          status.textContent = 'Please fix the highlighted fields.';
+          var first = form.querySelector('[aria-invalid="true"]');
+          if (first) first.focus();
+          return;
+        }
+        status.textContent = 'Thank you. Your enquiry is noted. Connect this form to your backend to send it.';
+        form.reset();
       });
-    }
-  }).catch(function (err) {
-    console.error('Page component loading failed:', err);
-    componentError.hidden = false;
-  });
 
-  /* ---------- Form validation (front-end only) ---------- */
-  var form = document.getElementById('enqForm');
-  var status = document.getElementById('formStatus');
-  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  function setErr(input, errId, msg) {
-    var el = document.getElementById(errId);
-    if (el) el.textContent = msg || '';
-    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = document.getElementById('c-name');
-    var org = document.getElementById('c-org');
-    var email = document.getElementById('c-email');
-    var consent = document.getElementById('c-consent');
-
-    setErr(name, 'e-name', name.value.trim() ? '' : 'Please enter your name.');
-    setErr(org, 'e-org', org.value.trim() ? '' : 'Please enter your organisation.');
-    setErr(email, 'e-email', emailRe.test(email.value.trim()) ? '' : 'Please enter a valid work email.');
-    setErr(consent, 'e-consent', consent.checked ? '' : 'Please give consent to be contacted.');
-
-    var ok = name.value.trim() && org.value.trim() && emailRe.test(email.value.trim()) && consent.checked;
-    if (!ok) {
-      status.textContent = 'Please fix the highlighted fields.';
-      var first = form.querySelector('[aria-invalid="true"]');
-      if (first) first.focus();
-      return;
-    }
-    status.textContent = 'Thank you. Your enquiry is noted. Connect this form to your backend to send it.';
-    form.reset();
-  });
-
-  /* ---------- Reveal on scroll ---------- */
-  var targets = document.querySelectorAll('.reveal, .ch');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    document.documentElement.classList.add('motion-enabled');
-    var io = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
-      });
-    }, { threshold: 0.15 });
-    targets.forEach(function (t) { io.observe(t); });
-  } else {
-    targets.forEach(function (t) { t.classList.add('in'); });
-  }
-}());
-</script>
+      /* ---------- Reveal on scroll ---------- */
+      var targets = document.querySelectorAll('.reveal, .ch');
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        document.documentElement.classList.add('motion-enabled');
+        var io = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+          });
+        }, { threshold: 0.15 });
+        targets.forEach(function (t) { io.observe(t); });
+      } else {
+        targets.forEach(function (t) { t.classList.add('in'); });
+      }
+    }());
+  </script>
 </body>
+
 </html>

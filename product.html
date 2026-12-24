@@ -2023,6 +2023,221 @@
         transition: none
       }
     }
+
+    /* ---------- HOW WE SUPPLY: content left, 3 animated images right ---------- */
+    .hs-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(36px, 5vw, 80px);
+      align-items: center
+    }
+
+    .hs-steps {
+      list-style: none;
+      margin-top: 36px
+    }
+
+    .hs-step {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .hs-k {
+      font: 300 34px/1 var(--serif);
+      color: var(--brass)
+    }
+
+    .hs-step h3 {
+      font-size: 26px;
+      margin-bottom: 4px
+    }
+
+    .hs-step p {
+      font-size: 15px;
+      color: var(--slate)
+    }
+
+    .hs-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 380px 300px;
+      gap: 18px
+    }
+
+    .js .hs-media.rv {
+      opacity: 1;
+      transform: none
+    }
+
+    .hs-pic {
+      border-radius: 14px;
+      background: #E8E3D8;
+      box-shadow: 0 30px 60px -36px rgba(11, 32, 58, .5)
+    }
+
+    .hs-pic:first-child {
+      grid-column: 1 / -1
+    }
+
+    .hs-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: hs-zoom 9s ease-in-out infinite alternate
+    }
+
+    .hs-pic:nth-child(2) img {
+      animation-delay: -3s
+    }
+
+    .hs-pic:nth-child(3) img {
+      animation-delay: -6s
+    }
+
+    /* entrance: curtain reveal from three directions */
+    .js .hs-pic {
+      clip-path: inset(0 100% 0 0 round 14px);
+      transform: translateY(40px);
+      transition: clip-path 1.2s var(--ease), transform 1.2s var(--ease)
+    }
+
+    .js .hs-pic:nth-child(2) {
+      clip-path: inset(100% 0 0 0 round 14px);
+      transition-delay: .35s
+    }
+
+    .js .hs-pic:nth-child(3) {
+      clip-path: inset(0 0 0 100% round 14px);
+      transition-delay: .6s
+    }
+
+    .js .hs-media.in .hs-pic {
+      clip-path: inset(0 0 0 0 round 14px);
+      transform: none
+    }
+
+    @keyframes hs-zoom {
+      from {
+        transform: scale(1)
+      }
+
+      to {
+        transform: scale(1.12)
+      }
+    }
+
+    @media (max-width:1000px) {
+      .hs-wrap {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media (max-width:640px) {
+      .hs-media {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 240px)
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .js .hs-pic {
+        clip-path: none;
+        transform: none
+      }
+    }
+
+    /* ---------- HOW WE SUPPLY: raised images, soft bg shadow, outer lines ---------- */
+    .hs-media {
+      position: relative;
+      gap: 34px;
+      padding: 12px
+    }
+
+    /* soft shadow on the background */
+    .hs-media::before {
+      content: "";
+      position: absolute;
+      inset: 4% -2% -6% 4%;
+      z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(11, 32, 58, .22), transparent 70%);
+      filter: blur(30px);
+      pointer-events: none
+    }
+
+    /* gold corner lines around the whole image group */
+    .hs-media::after {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      pointer-events: none;
+      --c: var(--brass);
+      background:
+        linear-gradient(var(--c), var(--c)) left top / 120px 1.5px,
+        linear-gradient(var(--c), var(--c)) left top / 1.5px 120px,
+        linear-gradient(var(--c), var(--c)) right bottom / 120px 1.5px,
+        linear-gradient(var(--c), var(--c)) right bottom / 1.5px 120px;
+      background-repeat: no-repeat
+    }
+
+    .hs-pic {
+      outline: 1px solid rgba(184, 134, 58, .65);
+      outline-offset: 9px;
+      box-shadow: 0 45px 60px -28px rgba(11, 32, 58, .55), 0 18px 30px -12px rgba(11, 32, 58, .3)
+    }
+
+    /* negative insets keep the shadow and outline visible after the reveal */
+    .js .hs-pic {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.2s var(--ease), transform 1.2s var(--ease), translate .5s var(--ease), box-shadow .5s var(--ease)
+    }
+
+    .js .hs-pic:nth-child(2) {
+      clip-path: inset(100% 0 0 0)
+    }
+
+    .js .hs-pic:nth-child(3) {
+      clip-path: inset(0 0 0 100%)
+    }
+
+    .js .hs-media.in .hs-pic {
+      clip-path: inset(-100px)
+    }
+
+    .hs-pic:hover {
+      translate: 0 -10px;
+      box-shadow: 0 60px 70px -30px rgba(11, 32, 58, .6), 0 24px 36px -14px rgba(11, 32, 58, .35)
+    }
+
+    @media (max-width:640px) {
+      .hs-media {
+        gap: 28px
+      }
+
+      .hs-media::after {
+        inset: -6px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .js .hs-pic,
+      .js .hs-pic:nth-child(n) {
+        clip-path: none
+      }
+    }
+
+    /* parent must not clip the shadow or corner lines */
+    .js .hs-media.rv,
+    .js .hs-media.rv.in {
+      clip-path: none;
+      filter: none
+    }
   </style>
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -2110,7 +2325,8 @@
       </div>
     </div>
 
-    <button type="button" class="hero-arrow hero-arrow--prev" id="heroPrev" aria-label="Previous banner">&#8249;</button>
+    <button type="button" class="hero-arrow hero-arrow--prev" id="heroPrev"
+      aria-label="Previous banner">&#8249;</button>
     <button type="button" class="hero-arrow hero-arrow--next" id="heroNext" aria-label="Next banner">&#8250;</button>
 
     <div class="hero-inner">
@@ -2134,45 +2350,45 @@
   </section>
 
   <script>
-    (function () {
-      var hero = document.getElementById('top');
-      var track = document.getElementById('heroTrack');
-      var prev = document.getElementById('heroPrev');
-      var next = document.getElementById('heroNext');
-      var dots = document.querySelectorAll('#heroDots .hero-dot');
-      if (!track || !dots.length) return;
-      var idx = 0, total = dots.length, timer = null;
-      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      (function () {
+        var hero = document.getElementById('top');
+        var track = document.getElementById('heroTrack');
+        var prev = document.getElementById('heroPrev');
+        var next = document.getElementById('heroNext');
+        var dots = document.querySelectorAll('#heroDots .hero-dot');
+        if (!track || !dots.length) return;
+        var idx = 0, total = dots.length, timer = null;
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function show(n) {
-        idx = (n + total) % total;
-        track.style.transform = 'translateX(-' + (idx * 100 / total) + '%)';
-        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === idx); });
-      }
-      function restart() {
-        if (calm) return;
-        if (timer) clearInterval(timer);
-        timer = setInterval(function () { show(idx + 1); }, 5000);
-      }
+        function show(n) {
+          idx = (n + total) % total;
+          track.style.transform = 'translateX(-' + (idx * 100 / total) + '%)';
+          dots.forEach(function (d, i) { d.classList.toggle('is-on', i === idx); });
+        }
+        function restart() {
+          if (calm) return;
+          if (timer) clearInterval(timer);
+          timer = setInterval(function () { show(idx + 1); }, 5000);
+        }
 
-      if (prev) prev.addEventListener('click', function () { show(idx - 1); restart(); });
-      if (next) next.addEventListener('click', function () { show(idx + 1); restart(); });
-      dots.forEach(function (d, i) {
-        d.addEventListener('click', function () { show(i); restart(); });
-      });
-
-      if (hero) {
-        var sx = null;
-        hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-        hero.addEventListener('touchend', function (e) {
-          if (sx === null) return;
-          var dx = e.changedTouches[0].clientX - sx;
-          if (Math.abs(dx) > 50) { show(dx < 0 ? idx + 1 : idx - 1); restart(); }
-          sx = null;
+        if (prev) prev.addEventListener('click', function () { show(idx - 1); restart(); });
+        if (next) next.addEventListener('click', function () { show(idx + 1); restart(); });
+        dots.forEach(function (d, i) {
+          d.addEventListener('click', function () { show(i); restart(); });
         });
-      }
-      restart();
-    }());
+
+        if (hero) {
+          var sx = null;
+          hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+          hero.addEventListener('touchend', function (e) {
+            if (sx === null) return;
+            var dx = e.changedTouches[0].clientX - sx;
+            if (Math.abs(dx) > 50) { show(dx < 0 ? idx + 1 : idx - 1); restart(); }
+            sx = null;
+          });
+        }
+        restart();
+      }());
   </script>
 
   <!-- FEATURED: image box with arrows (left), details (right) -->
@@ -2376,52 +2592,58 @@
   </section>
 
   <!-- PROCESS -->
-  <section>
-    <div class="wrap">
-      <div class="rv rv-clip-up">
-        <p class="eyebrow">How we supply</p>
-        <h2>From the right bed to the right room</h2>
+  <section class="hs">
+    <div class="hs-wrap">
+      <div>
+        <div class="rv rv-clip-up">
+          <p class="eyebrow">How we supply</p>
+          <h2>From the right bed to the right room</h2>
+        </div>
+        <ol class="hs-steps">
+          <li class="hs-step rv rv-left" style="--d:0.0s">
+            <span class="hs-k">01</span>
+            <div>
+              <h3>Choose</h3>
+              <p>Tell us the wards, bed count and patient types.</p>
+            </div>
+          </li>
+          <li class="hs-step rv rv-left" style="--d:0.1s">
+            <span class="hs-k">02</span>
+            <div>
+              <h3>Specify</h3>
+              <p>We match models and finishes to your rooms and budget.</p>
+            </div>
+          </li>
+          <li class="hs-step rv rv-left" style="--d:0.2s">
+            <span class="hs-k">03</span>
+            <div>
+              <h3>Deliver</h3>
+              <p>Supply, placement and installation with the rest of the project.</p>
+            </div>
+          </li>
+          <li class="hs-step rv rv-left" style="--d:0.3s">
+            <span class="hs-k">04</span>
+            <div>
+              <h3>Support</h3>
+              <p>Service and spares after handover. [Terms to be confirmed]</p>
+            </div>
+          </li>
+        </ol>
       </div>
-      <div class="steps">
-        <div class="step rv rv-flip">
-          <p class="k">01</p>
-          <h3>Choose</h3>
-          <p>Tell us the wards, bed count and patient types.</p>
-        </div>
-        <div class="step rv rv-flip" style="--d:.1s">
-          <p class="k">02</p>
-          <h3>Specify</h3>
-          <p>We match models and finishes to your rooms and budget.</p>
-        </div>
-        <div class="step rv rv-flip" style="--d:.2s">
-          <p class="k">03</p>
-          <h3>Deliver</h3>
-          <p>Supply, placement and installation with the rest of the project.</p>
-        </div>
-        <div class="step rv rv-flip" style="--d:.3s">
-          <p class="k">04</p>
-          <h3>Support</h3>
-          <p>Service and spares after handover. [Terms to be confirmed]</p>
-        </div>
+      <div class="hs-media rv">
+        <figure class="hs-pic shine shine-1">
+          <img src="images/homebanner1.png" alt="Hospital ward furniture" loading="lazy">
+        </figure>
+        <figure class="hs-pic shine shine-2">
+          <img src="images/homebanner2.png" alt="Hospital beds" loading="lazy">
+        </figure>
+        <figure class="hs-pic shine shine-3">
+          <img src="images/aboutbanner3.png" alt="Installed hospital room" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- CLOSING -->
-  <section class="closing">
-    <div class="closing-grid">
-      <div class="rv rv-left">
-        <h2>Need beds for a new ward?</h2>
-        <p>Share the number of beds and the type of ward. We will respond with options and a quotation.</p>
-      </div>
-      <div class="closing-actions rv rv-right" style="--d:.15s">
-        <a href="contact.html#enquiry" class="btn"><span>Send a product enquiry</span><span class="arr"
-            aria-hidden="true">&rarr;</span></a>
-        <a href="tel:+910000000000" class="btn ghost"><span>Call the team</span><span class="arr"
-            aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-  </section>
 
   <div id="site-footer"></div>
 
@@ -2434,186 +2656,186 @@
 
   <!-- MAIN SCRIPT: nav, range, viewer, reveal -->
   <script>
-      (function () {
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        /* ---------- Shared navbar and footer ---------- */
-        Promise.all([
-          { id: 'site-header', url: 'navbar.html' },
-          { id: 'site-footer', url: 'footer.html' }
-        ].map(function (c) {
-          return fetch(c.url).then(function (r) {
-            if (!r.ok) throw new Error('Could not load ' + c.url + ': ' + r.status);
-            return r.text();
-          }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
-        })).then(initNav).catch(function (err) {
-          console.error('Page component loading failed:', err);
-          document.getElementById('component-error').hidden = false;
+      /* ---------- Shared navbar and footer ---------- */
+      Promise.all([
+        { id: 'site-header', url: 'navbar.html' },
+        { id: 'site-footer', url: 'footer.html' }
+      ].map(function (c) {
+        return fetch(c.url).then(function (r) {
+          if (!r.ok) throw new Error('Could not load ' + c.url + ': ' + r.status);
+          return r.text();
+        }).then(function (html) { document.getElementById(c.id).innerHTML = html; });
+      })).then(initNav).catch(function (err) {
+        console.error('Page component loading failed:', err);
+        document.getElementById('component-error').hidden = false;
+      });
+
+      function initNav() {
+        var header = document.querySelector('#site-header .site-header');
+        if (header) {
+          var syncHeader = function () {
+            header.classList.toggle('is-scrolled', window.scrollY > 40);
+          };
+          syncHeader();
+          window.addEventListener('scroll', syncHeader, { passive: true });
+        }
+        var links = document.querySelectorAll('#site-header .navlinks a');
+        var toggle = document.querySelector('#site-header .menu-toggle');
+        var nav = document.querySelector('#site-header .navlinks');
+        document.querySelectorAll('#site-header a[href^="#"], #site-footer a[href^="#"]').forEach(function (a) {
+          var id = a.getAttribute('href').slice(1);
+          if (id && !document.getElementById(id)) a.setAttribute('href', 'index.html' + a.getAttribute('href'));
         });
-
-        function initNav() {
-          var header = document.querySelector('#site-header .site-header');
-          if (header) {
-            var syncHeader = function () {
-              header.classList.toggle('is-scrolled', window.scrollY > 40);
-            };
-            syncHeader();
-            window.addEventListener('scroll', syncHeader, { passive: true });
-          }
-          var links = document.querySelectorAll('#site-header .navlinks a');
-          var toggle = document.querySelector('#site-header .menu-toggle');
-          var nav = document.querySelector('#site-header .navlinks');
-          document.querySelectorAll('#site-header a[href^="#"], #site-footer a[href^="#"]').forEach(function (a) {
-            var id = a.getAttribute('href').slice(1);
-            if (id && !document.getElementById(id)) a.setAttribute('href', 'index.html' + a.getAttribute('href'));
+        links.forEach(function (a) {
+          if (new URL(a.getAttribute('href'), location.href).pathname === location.pathname) a.setAttribute('aria-current', 'true');
+          a.addEventListener('click', function () {
+            links.forEach(function (i) { i.removeAttribute('aria-current'); });
+            a.setAttribute('aria-current', 'true');
+            if (nav) nav.classList.remove('is-open');
+            if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation menu'); }
           });
-          links.forEach(function (a) {
-            if (new URL(a.getAttribute('href'), location.href).pathname === location.pathname) a.setAttribute('aria-current', 'true');
-            a.addEventListener('click', function () {
-              links.forEach(function (i) { i.removeAttribute('aria-current'); });
-              a.setAttribute('aria-current', 'true');
-              if (nav) nav.classList.remove('is-open');
-              if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation menu'); }
-            });
-          });
-          if (toggle) toggle.addEventListener('click', function () {
-            var open = toggle.getAttribute('aria-expanded') === 'true';
-            toggle.setAttribute('aria-expanded', String(!open));
-            toggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
-            nav.classList.toggle('is-open', !open);
-          });
-        }
-
-        /* ---------- Product data: name, icon, category, description, photo, wide ---------- */
-        var P = [
-          ['Electric ICU bed', 'bed', 'bed', 'Critical care', 'Multi-position electric bed for intensive care, with powered height and backrest adjustment.', 'images/about1.png', 1],
-          ['Semi-Fowler bed', 'bed', 'bed', 'Ward', 'Adjustable ward bed with raised backrest and knee break for everyday patient care.', 'assets/products/semi-fowler-bed.jpg'],
-          ['Paediatric bed', 'bed', 'cot', 'Children', 'Cot-style bed with high side bars for children and infants.', 'assets/products/paediatric-bed.jpg'],
-          ['Bedside locker', 'furniture', 'locker', 'Ward', 'Storage for personal belongings, within easy reach of the patient.', 'assets/products/bedside-locker.jpg'],
-          ['Overbed table', 'furniture', 'table', 'Ward', 'Height-adjustable table for meals, reading and bedside work.', 'assets/products/overbed-table.jpg'],
-          ['Examination couch', 'furniture', 'couch', 'Clinic', 'Firm, easy-clean couch with adjustable headrest for consultation and examination rooms.', 'assets/products/examination-couch.jpg', 1],
-          ['Patient trolley', 'furniture', 'trolley', 'Transfer', 'Stretcher trolley with side rails for moving patients between departments.', 'assets/products/patient-trolley.jpg'],
-          ['Wheelchair', 'furniture', 'chair', 'Mobility', 'Foldable wheelchair for patient movement inside the hospital.', 'assets/products/wheelchair.jpg'],
-          ['Attendant recliner', 'furniture', 'recliner', 'Ward', 'Comfortable seating for attendants who stay with the patient overnight.', 'assets/products/visitor-recliner.jpg', 1],
-          ['Electric hospital bed', 'bed', 'bed', 'Hospital bed', 'Powered positioning for everyday patient care in general wards and inpatient rooms.', ''],
-          ['Manual hospital bed', 'bed', 'bed', 'Hospital bed', 'Hand-operated adjustment supports patient positioning across wards and step-down care areas.', ''],
-          ['Fowler hospital bed', 'bed', 'bed', 'Hospital bed', 'Adjustable Fowler-style positioning supports reclining and seated patient care in clinical wards.', ''],
-          ['Medical instrument trolley', 'furniture', 'trolley', 'Clinical furniture', 'Mobile trolley space helps keep instruments organized and close to clinical work areas.', ''],
-          ['Hospital stool', 'furniture', 'chair', 'Clinical furniture', 'Compact seating for clinicians in examination, treatment and patient-care spaces.', ''],
-          ['Medical storage cabinet', 'furniture', 'locker', 'Clinical furniture', 'Enclosed storage for organizing supplies in wards, treatment rooms and clinical areas.', ''],
-          ['Patient ward furniture', 'furniture', 'table', 'Ward', 'Practical bedside furniture options help support patient comfort and everyday ward routines.', ''],
-          ['Emergency crash cart', 'furniture', 'trolley', 'Critical care', 'Mobile emergency cart format keeps response supplies together and accessible to care teams.', ''],
-          ['ICU support furniture', 'furniture', 'locker', 'Critical care', 'Bedside storage and support furniture help organize intensive care patient spaces.', ''],
-          ['Patient examination equipment', 'furniture', 'couch', 'Examination', 'Examination furniture and support equipment for routine assessments in clinical rooms.', '']
-        ];
-
-        /* ---------- Range: horizontal story ---------- */
-        var range = document.getElementById('range');
-        var track = document.getElementById('stTrack');
-        var panels = Array.prototype.slice.call(track.children);
-
-        range.querySelectorAll('[data-items]').forEach(function (box) {
-          box.innerHTML = box.dataset.items.split(',').map(function (i) {
-            return '<button type="button" data-i="' + i + '">' + P[i][0] + '</button>';
-          }).join('');
         });
-
-        /* text ek-ek letter karke aata hai */
-        range.querySelectorAll('[data-split]').forEach(function (el) {
-          var text = el.textContent, c = 0;
-          el.setAttribute('aria-label', text);
-          el.innerHTML = text.split(' ').map(function (word) {
-            return '<span aria-hidden="true" style="display:inline-block;white-space:nowrap">' + word.split('').map(function (ch) {
-              return '<span class="ch" style="--c:' + (c++) + '">' + ch + '</span>';
-            }).join('') + '</span>';
-          }).join(' ');
+        if (toggle) toggle.addEventListener('click', function () {
+          var open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!open));
+          toggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+          nav.classList.toggle('is-open', !open);
         });
+      }
 
-        /* panel ke notch wale kinare */
-        function notch(el, i) {
-          var w = el.offsetWidth, h = el.offsetHeight, n = 12, t = 36, d;
-          if (i === 0) {
-            d = 'M0 0H' + w + 'V' + h + 'H0V' + (h - t + n) + 'Q0 ' + (h - t) + ' ' + n + ' ' + (h - t - 5) + 'V' + (t + 5) + 'Q0 ' + t + ' 0 ' + (t - n) + 'Z';
-          } else if (el.classList.contains('st-dark')) {
-            d = 'M' + n + ' 0H' + (w - n) + 'V' + (t - n) + 'Q' + (w - n) + ' ' + t + ' ' + w + ' ' + (t + 5) + 'V' + (h - t - 5)
-              + 'Q' + (w - n) + ' ' + (h - t) + ' ' + (w - n) + ' ' + (h - t + n) + 'V' + h + 'H' + n + 'V' + (h - t + n)
-              + 'Q' + n + ' ' + (h - t) + ' 0 ' + (h - t - 5) + 'V' + (t + 5) + 'Q' + n + ' ' + t + ' ' + n + ' ' + (t - n) + 'Z';
-          } else return;
-          el.style.clipPath = 'path("' + d + '")';
-        }
+      /* ---------- Product data: name, icon, category, description, photo, wide ---------- */
+      var P = [
+        ['Electric ICU bed', 'bed', 'bed', 'Critical care', 'Multi-position electric bed for intensive care, with powered height and backrest adjustment.', 'images/about1.png', 1],
+        ['Semi-Fowler bed', 'bed', 'bed', 'Ward', 'Adjustable ward bed with raised backrest and knee break for everyday patient care.', 'assets/products/semi-fowler-bed.jpg'],
+        ['Paediatric bed', 'bed', 'cot', 'Children', 'Cot-style bed with high side bars for children and infants.', 'assets/products/paediatric-bed.jpg'],
+        ['Bedside locker', 'furniture', 'locker', 'Ward', 'Storage for personal belongings, within easy reach of the patient.', 'assets/products/bedside-locker.jpg'],
+        ['Overbed table', 'furniture', 'table', 'Ward', 'Height-adjustable table for meals, reading and bedside work.', 'assets/products/overbed-table.jpg'],
+        ['Examination couch', 'furniture', 'couch', 'Clinic', 'Firm, easy-clean couch with adjustable headrest for consultation and examination rooms.', 'assets/products/examination-couch.jpg', 1],
+        ['Patient trolley', 'furniture', 'trolley', 'Transfer', 'Stretcher trolley with side rails for moving patients between departments.', 'assets/products/patient-trolley.jpg'],
+        ['Wheelchair', 'furniture', 'chair', 'Mobility', 'Foldable wheelchair for patient movement inside the hospital.', 'assets/products/wheelchair.jpg'],
+        ['Attendant recliner', 'furniture', 'recliner', 'Ward', 'Comfortable seating for attendants who stay with the patient overnight.', 'assets/products/visitor-recliner.jpg', 1],
+        ['Electric hospital bed', 'bed', 'bed', 'Hospital bed', 'Powered positioning for everyday patient care in general wards and inpatient rooms.', ''],
+        ['Manual hospital bed', 'bed', 'bed', 'Hospital bed', 'Hand-operated adjustment supports patient positioning across wards and step-down care areas.', ''],
+        ['Fowler hospital bed', 'bed', 'bed', 'Hospital bed', 'Adjustable Fowler-style positioning supports reclining and seated patient care in clinical wards.', ''],
+        ['Medical instrument trolley', 'furniture', 'trolley', 'Clinical furniture', 'Mobile trolley space helps keep instruments organized and close to clinical work areas.', ''],
+        ['Hospital stool', 'furniture', 'chair', 'Clinical furniture', 'Compact seating for clinicians in examination, treatment and patient-care spaces.', ''],
+        ['Medical storage cabinet', 'furniture', 'locker', 'Clinical furniture', 'Enclosed storage for organizing supplies in wards, treatment rooms and clinical areas.', ''],
+        ['Patient ward furniture', 'furniture', 'table', 'Ward', 'Practical bedside furniture options help support patient comfort and everyday ward routines.', ''],
+        ['Emergency crash cart', 'furniture', 'trolley', 'Critical care', 'Mobile emergency cart format keeps response supplies together and accessible to care teams.', ''],
+        ['ICU support furniture', 'furniture', 'locker', 'Critical care', 'Bedside storage and support furniture help organize intensive care patient spaces.', ''],
+        ['Patient examination equipment', 'furniture', 'couch', 'Examination', 'Examination furniture and support equipment for routine assessments in clinical rooms.', '']
+      ];
 
-        var pw = 0, vw = 0, total = 0;
-        function hdr() { var h = document.querySelector('#site-header .site-header'); return h ? h.offsetHeight : 84; }
-        function layout() {
-          range.style.setProperty('--hdr', hdr() + 'px');
-          if (reduce) { panels.forEach(function (p) { p.classList.add('in'); }); range.classList.add('seen'); return; }
-          vw = range.clientWidth;
-          pw = vw < 700 ? Math.round(vw * .88) : Math.round(Math.min(Math.max(vw * .37, 380), 720));
-          range.style.setProperty('--pw', pw + 'px');
-          total = pw * panels.length;
-          range.style.height = (range.querySelector('.st-pin').offsetHeight + total) + 'px';
-          panels.forEach(notch);
-          move();
-        }
-        function move() {
-          if (reduce) return;
-          var top = range.getBoundingClientRect().top - hdr();
-          var s = Math.min(total, Math.max(0, -top));
-          var rise = 1 - Math.min(1, s / (pw * .6));
-          track.style.transform = 'translate3d(' + (vw - s) + 'px,' + (rise * 75).toFixed(2) + '%,0)';
-          if (range.getBoundingClientRect().top < window.innerHeight * .6) range.classList.add('seen');
-          panels.forEach(function (p, i) {
-            if (vw - s + i * pw < vw - pw * .3) p.classList.add('in');
+      /* ---------- Range: horizontal story ---------- */
+      var range = document.getElementById('range');
+      var track = document.getElementById('stTrack');
+      var panels = Array.prototype.slice.call(track.children);
+
+      range.querySelectorAll('[data-items]').forEach(function (box) {
+        box.innerHTML = box.dataset.items.split(',').map(function (i) {
+          return '<button type="button" data-i="' + i + '">' + P[i][0] + '</button>';
+        }).join('');
+      });
+
+      /* text ek-ek letter karke aata hai */
+      range.querySelectorAll('[data-split]').forEach(function (el) {
+        var text = el.textContent, c = 0;
+        el.setAttribute('aria-label', text);
+        el.innerHTML = text.split(' ').map(function (word) {
+          return '<span aria-hidden="true" style="display:inline-block;white-space:nowrap">' + word.split('').map(function (ch) {
+            return '<span class="ch" style="--c:' + (c++) + '">' + ch + '</span>';
+          }).join('') + '</span>';
+        }).join(' ');
+      });
+
+      /* panel ke notch wale kinare */
+      function notch(el, i) {
+        var w = el.offsetWidth, h = el.offsetHeight, n = 12, t = 36, d;
+        if (i === 0) {
+          d = 'M0 0H' + w + 'V' + h + 'H0V' + (h - t + n) + 'Q0 ' + (h - t) + ' ' + n + ' ' + (h - t - 5) + 'V' + (t + 5) + 'Q0 ' + t + ' 0 ' + (t - n) + 'Z';
+        } else if (el.classList.contains('st-dark')) {
+          d = 'M' + n + ' 0H' + (w - n) + 'V' + (t - n) + 'Q' + (w - n) + ' ' + t + ' ' + w + ' ' + (t + 5) + 'V' + (h - t - 5)
+            + 'Q' + (w - n) + ' ' + (h - t) + ' ' + (w - n) + ' ' + (h - t + n) + 'V' + h + 'H' + n + 'V' + (h - t + n)
+            + 'Q' + n + ' ' + (h - t) + ' 0 ' + (h - t - 5) + 'V' + (t + 5) + 'Q' + n + ' ' + t + ' ' + n + ' ' + (t - n) + 'Z';
+        } else return;
+        el.style.clipPath = 'path("' + d + '")';
+      }
+
+      var pw = 0, vw = 0, total = 0;
+      function hdr() { var h = document.querySelector('#site-header .site-header'); return h ? h.offsetHeight : 84; }
+      function layout() {
+        range.style.setProperty('--hdr', hdr() + 'px');
+        if (reduce) { panels.forEach(function (p) { p.classList.add('in'); }); range.classList.add('seen'); return; }
+        vw = range.clientWidth;
+        pw = vw < 700 ? Math.round(vw * .88) : Math.round(Math.min(Math.max(vw * .37, 380), 720));
+        range.style.setProperty('--pw', pw + 'px');
+        total = pw * panels.length;
+        range.style.height = (range.querySelector('.st-pin').offsetHeight + total) + 'px';
+        panels.forEach(notch);
+        move();
+      }
+      function move() {
+        if (reduce) return;
+        var top = range.getBoundingClientRect().top - hdr();
+        var s = Math.min(total, Math.max(0, -top));
+        var rise = 1 - Math.min(1, s / (pw * .6));
+        track.style.transform = 'translate3d(' + (vw - s) + 'px,' + (rise * 75).toFixed(2) + '%,0)';
+        if (range.getBoundingClientRect().top < window.innerHeight * .6) range.classList.add('seen');
+        panels.forEach(function (p, i) {
+          if (vw - s + i * pw < vw - pw * .3) p.classList.add('in');
+        });
+      }
+      window.addEventListener('scroll', move, { passive: true });
+      window.addEventListener('resize', layout);
+      window.addEventListener('load', layout);
+      new MutationObserver(layout).observe(document.getElementById('site-header'), { childList: true });
+      layout();
+
+      /* ---------- Image viewer ---------- */
+      var lb = document.getElementById('lightbox'), lbFrame = document.getElementById('lbFrame');
+      var lbTitle = document.getElementById('lbTitle'), lastFocus = null;
+      function openLb(i) {
+        var p = P[i];
+        lastFocus = document.activeElement;
+        lbFrame.innerHTML = p[5]
+          ? '<img src="' + p[5] + '" alt="' + p[0] + '" onerror="this.remove()">'
+          : '<svg class="ico" aria-hidden="true"><use href="#i-' + p[2] + '"/></svg>';
+        lbTitle.textContent = p[0];
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.getElementById('lbClose').focus();
+      }
+      function closeLb() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        if (lastFocus) lastFocus.focus();
+      }
+      range.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-i]');
+        if (b) openLb(+b.dataset.i);
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+
+      /* ---------- Reveal on scroll ---------- */
+      var targets = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window && !reduce) {
+        var io = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('in');
+            obs.unobserve(en.target);
           });
-        }
-        window.addEventListener('scroll', move, { passive: true });
-        window.addEventListener('resize', layout);
-        window.addEventListener('load', layout);
-        new MutationObserver(layout).observe(document.getElementById('site-header'), { childList: true });
-        layout();
-
-        /* ---------- Image viewer ---------- */
-        var lb = document.getElementById('lightbox'), lbFrame = document.getElementById('lbFrame');
-        var lbTitle = document.getElementById('lbTitle'), lastFocus = null;
-        function openLb(i) {
-          var p = P[i];
-          lastFocus = document.activeElement;
-          lbFrame.innerHTML = p[5]
-            ? '<img src="' + p[5] + '" alt="' + p[0] + '" onerror="this.remove()">'
-            : '<svg class="ico" aria-hidden="true"><use href="#i-' + p[2] + '"/></svg>';
-          lbTitle.textContent = p[0];
-          lb.classList.add('open');
-          lb.setAttribute('aria-hidden', 'false');
-          document.getElementById('lbClose').focus();
-        }
-        function closeLb() {
-          lb.classList.remove('open');
-          lb.setAttribute('aria-hidden', 'true');
-          if (lastFocus) lastFocus.focus();
-        }
-        range.addEventListener('click', function (e) {
-          var b = e.target.closest('[data-i]');
-          if (b) openLb(+b.dataset.i);
-        });
-        document.getElementById('lbClose').addEventListener('click', closeLb);
-        lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
-
-        /* ---------- Reveal on scroll ---------- */
-        var targets = document.querySelectorAll('.rv');
-        if ('IntersectionObserver' in window && !reduce) {
-          var io = new IntersectionObserver(function (entries, obs) {
-            entries.forEach(function (en) {
-              if (!en.isIntersecting) return;
-              en.target.classList.add('in');
-              obs.unobserve(en.target);
-            });
-          }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-          targets.forEach(function (t) { io.observe(t); });
-        } else {
-          targets.forEach(function (t) { t.classList.add('in'); });
-        }
-      }());
+        }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach(function (t) { io.observe(t); });
+      } else {
+        targets.forEach(function (t) { t.classList.add('in'); });
+      }
+    }());
   </script>
 
   <!-- FEATURED SCRIPT: image + content scroll ke saath change, arrows bhi kaam karte hain -->

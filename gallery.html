@@ -1464,24 +1464,7 @@
     </section>
 
     <!-- CLOSING -->
-    <section class="closing">
-      <div class="closing-marquee" aria-hidden="true">
-        <span>CG INFRA &middot; HEALTHCARE SPACES &middot;&nbsp;</span>
-        <span>CG INFRA &middot; HEALTHCARE SPACES &middot;&nbsp;</span>
-      </div>
-      <div class="wrap">
-        <div data-reveal="left">
-          <p class="kicker">Next step</p>
-          <h2>Envision this in your <em>facility.</em></h2>
-          <p class="sub">Whether planning a modular operation theatre, upgrading an ICU or outfitting a full hospital
-            wing, our team coordinates every detail.</p>
-        </div>
-        <div class="closing-btns" data-reveal="right" style="--d:120ms">
-          <a href="contact.html" class="btn-navy">Discuss your project <span aria-hidden="true">&#8594;</span></a>
-          <a href="product.html" class="btn-navy-out">View products <span aria-hidden="true">&#8594;</span></a>
-        </div>
-      </div>
-    </section>
+
   </main>
 
   <div id="site-footer"></div>
@@ -1642,7 +1625,7 @@
         card.type = "button";
         card.className = "plate-card";
         card.setAttribute("aria-label", "Open " + it.title);
-        card.innerHTML = '<div class="plate-frame"><span class="plate-num">' + pad(idx + 1) + '</span><img src="' + it.src + '" alt="' + it.title + '" loading="lazy"></div>' +
+        card.innerHTML = '<div class="plate-frame shine shine-' + ((idx % 4) + 1) + '"><span class="plate-num">' + pad(idx + 1) + '</span><img src="' + it.src + '" alt="' + it.title + '" loading="lazy"></div>' +
           '<div class="plate-meta"><div><h3>' + it.title + '</h3><p>' + it.subtitle + '</p></div><span class="plate-cat">' + LABEL[it.cat] + '</span></div>';
         card.addEventListener("click", function () { openLightbox(idx); });
 
