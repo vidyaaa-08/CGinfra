@@ -3703,117 +3703,125 @@
   </script>
 
 
-  <script>
-
-
+<script>
+    /* ===== CG INFRA ENTRY (<body> ke theek baad paste karein) ===== */
     (function () {
-      var seen = false;
-      try { seen = sessionStorage.getItem('cgEntry') === '1'; } catch (e) { }
-      if (location.search.indexOf('intro') > -1) seen = false;
-      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
 
-      /* YOUR PHOTOS: write your real file paths here (first one is the zoom photo).
-         Names are case sensitive on the live server. Missing files are skipped. */
-      var candidates = [
-        'gallery/ot-1.jpg', 'gallery/icu-1.jpg', 'gallery/infra-1.jpg', 'gallery/equipment-1.jpg',
-        'gallery/ot-2.jpg', 'gallery/icu-2.jpg', 'gallery/infra-2.jpg', 'gallery/equipment-2.jpg',
-        'images/intro-hospital.jpg', 'images/engineers-on-site.jpg', 'images/icu-corridor.jpg', 'images/nair-hospital.jpg'
+      var HERO = 'images/homebanner1.png'; /* zoom wali photo = hero ka pehla banner */
+      var photos = [
+        'images/homebanner2.png', 'images/homebanner3.png',
+        'images/aboutbanner1.png', 'images/aboutbanner2.png', 'images/aboutbanner3.png',
+        'images/about1.png', 'images/about2.png', 'images/about4.png', 'images/about6.png', 'images/aboutimg.png',
+        'images/homeimg.png', 'images/homeimg1.png', 'images/homeimg2.png', 'images/homeimg3.png', 'images/homeimg4.png', 'images/homeimg5.png',
+        'images/homeHospital beds and furniture.png', 'images/homeMedical Pendants.png',
+        'images/homeOperation Tables.png', 'images/homeSurgical Lights.png',
+        'images/Bedside locker.png', 'images/Electric ICU bed.png', 'images/Examination couch.png', 'images/Patient trolley.png'
       ];
-      var files = [];
-      var shades = ['#263747', '#132D4F', '#6b572c', '#3d5873', '#8d7a4a', '#1d3a5f'];
-      var root = document.documentElement;
 
+      /* refresh par hamesha page upar se shuru ho */
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      scrollTo({ top: 0, behavior: 'instant' });
+
+      var root = document.documentElement;
       var css = document.createElement('style');
       css.textContent =
         'html.cg-entry{overflow:hidden}' +
-        /* hold the hero text until the intro ends, so it animates in afterwards */
-        'html.cg-entry .w>span{transform:translateY(105%)!important;transition:none!important}' +
-        'html.cg-entry .hero-kicker,html.cg-entry .hero-lede,html.cg-entry .hero-actions{opacity:0!important;transition:none!important}' +
-        '#cg-intro{position:fixed;inset:0;z-index:100000;background:#141414;overflow:hidden;color:#fff;font-family:Manrope,system-ui,sans-serif}' +
+        '.hero .hero-copy{transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}' +
+        'html.cg-entry .hero .hero-copy{opacity:0;translate:0 30px}' +
+        '#cg-intro{position:fixed;inset:0;z-index:100000;background:#0B203A;overflow:hidden;color:#fff}' +
         '#cg-wall{position:absolute;left:50%;top:50%}' +
-        '.cg-tile{position:absolute;background-size:cover;background-position:center}' +
-        '#cg-load{position:absolute;left:50%;top:50%;width:28px;height:2px;margin-left:-14px;background:#D7AC50}' +
-        '#cg-title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;text-align:center;text-shadow:0 2px 24px #000a}' +
-        '#cg-title div{font:400 clamp(2.4rem,6vw,5rem)/1.2 Fraunces,Georgia,serif;opacity:0}' +
+        '.cg-tile,#cg-hero{position:absolute;background:#132D4F center/cover no-repeat}' +
+        '#cg-hero{overflow:hidden}' +
+        '#cg-shade{position:absolute;inset:0;opacity:0}' +
+        '#cg-title{position:absolute;left:0;right:0;top:42%;text-align:center;opacity:0;text-shadow:0 2px 24px #000a;font:400 clamp(2.4rem,6vw,5rem)/1.2 Fraunces,Georgia,serif}' +
         '#cg-skip{position:absolute;right:24px;bottom:20px;background:#0B203Acc;border:1px solid #D7AC50;color:#fff;padding:9px 20px;font:inherit;cursor:pointer}';
       document.head.appendChild(css);
       root.classList.add('cg-entry');
 
       var intro = document.createElement('div');
       intro.id = 'cg-intro';
-      intro.innerHTML = '<div id="cg-load"></div><div id="cg-wall"></div>' +
-        '<div id="cg-title"><div>CG INFRA</div></div><button id="cg-skip" type="button">Skip</button>';
+      intro.innerHTML = '<div id="cg-wall"></div><div id="cg-hero"><div id="cg-shade"></div></div>' +
+        '<div id="cg-title">CG INFRA</div><button id="cg-skip" type="button">Skip</button>';
       document.body.appendChild(intro);
 
+      var wall = intro.querySelector('#cg-wall');
+      var big = intro.querySelector('#cg-hero');
+      var done = false, started = false;
+
+      function finish() {
+        if (done) return;
+        done = true;
+        root.classList.remove('cg-entry');
+        intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease', fill: 'forwards' });
+        setTimeout(function () { intro.remove(); }, 950);
+      }
+      intro.querySelector('#cg-skip').onclick = finish;
+
       function play() {
-        var wall = intro.querySelector('#cg-wall');
-        var w = Math.max(innerWidth * 0.21, 150), h = w * 0.64, gap = w * 0.12;
-        var shift = [0.45, -0.25, 0, -0.4, 0.3];   // staggered columns
-        var n = 1;
+        if (started || done) return;
+        started = true;
+
+        var S = 1 / 5.6;
+        var vw = intro.clientWidth, vh = intro.clientHeight;
+        var w = vw * S, h = vh * S, gap = Math.min(vw, vh) * 0.012;
+        var shift = [0.12, -0.08, 0, -0.1, 0.08];
+        var n = 0;
+
+        function flyIn(el, c, r) {
+          el.animate([{ transform: 'translateY(' + (vh * 1.3 + Math.abs(c) * 180) + 'px)' }, { transform: 'none' }],
+            { duration: 1500, delay: 200 + Math.abs(c) * 110 + (r + 2) * 45, easing: 'cubic-bezier(.16,.8,.2,1)', fill: 'both' });
+        }
 
         for (var c = -2; c <= 2; c++) {
-          for (var r = -3; r <= 3; r++) {
-            var centre = c === 0 && r === 0;
-            var name = files.length ? files[centre ? 0 : n % files.length] : '';
-            n++;
+          for (var r = -2; r <= 2; r++) {
+            if (c === 0 && r === 0) continue;
             var t = document.createElement('div');
             t.className = 'cg-tile';
             t.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + (c * (w + gap) - w / 2) + 'px;top:' +
-              (r * (h + gap) + shift[c + 2] * h - h / 2) + 'px;background-color:' + shades[n % shades.length] +
-              (name ? ';background-image:url("' + name + '")' : '');
+              (r * (h + gap) + shift[c + 2] * h - h / 2) + 'px';
+            t.style.backgroundImage = 'url("' + photos[n++ % photos.length] + '")';
             wall.appendChild(t);
-            t.animate([{ transform: 'translateY(' + (innerHeight * 1.4 + Math.abs(c) * 180) + 'px)' }, { transform: 'none' }],
-              { duration: 1500, delay: 400 + Math.abs(c) * 110 + (r + 3) * 45, easing: 'cubic-bezier(.16,.8,.2,1)', fill: 'both' });
+            flyIn(t, c, r);
           }
         }
 
-        intro.querySelector('#cg-load').animate([{ transform: 'scaleX(.2)' }, { transform: 'scaleX(2)', opacity: 0 }],
-          { duration: 600, fill: 'forwards' });
+        var from = { left: (vw - w) / 2 + 'px', top: (vh - h) / 2 + 'px', width: w + 'px', height: h + 'px' };
+        Object.assign(big.style, from);
+        big.style.backgroundImage = 'url("' + HERO + '")';
+        flyIn(big, 0, 0);
 
-        // zoom into the centre tile until it fills the screen
-        var scale = Math.max(innerWidth / w, innerHeight / h) * 1.03;
-        wall.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + scale + ')' }],
-          { duration: 1200, delay: 2300, easing: 'cubic-bezier(.75,0,.2,1)', fill: 'forwards' });
-
-        intro.querySelector('#cg-title div').animate(
-          [{ opacity: 0, transform: 'translateY(100%)' }, { opacity: 1, transform: 'none' }],
-          { duration: 700, delay: 3300, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
-
-        var done = false;
-        function finish() {
+        /* zoom: beech wali photo hero banner ki exact jagah tak phailti hai */
+        setTimeout(function () {
           if (done) return;
-          done = true;
-          try { sessionStorage.setItem('cgEntry', '1'); } catch (e) { }
-          root.classList.remove('cg-entry');
-          intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: 'forwards' })
-            ;
-          /* timer, not an animation event: the overlay is removed even if animations freeze */
-          setTimeout(function () { intro.remove(); css.remove(); }, 750);
-        }
-        intro.querySelector('#cg-skip').onclick = finish;
-        setTimeout(finish, 4600);
+          var hero = document.querySelector('.hero');
+          var box = hero ? hero.getBoundingClientRect() : { left: 0, top: 0, width: vw, height: vh };
+          var dot = document.querySelector('.hero-dot'); /* slider ko pehli photo par rakho */
+          if (dot) dot.click();
+
+          var opts = { duration: 1600, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' };
+          big.animate([from, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px' }], opts);
+          wall.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(' + (1 / S) + ')', opacity: 0 }], opts);
+
+          var shade = intro.querySelector('#cg-shade');
+          if (hero) shade.style.backgroundImage = getComputedStyle(hero, '::before').backgroundImage;
+          shade.animate([{ opacity: 0 }, { opacity: 1 }], opts);
+
+          intro.querySelector('#cg-title').animate(
+            [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 700, delay: 1100, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+
+          setTimeout(finish, 2500);
+        }, 2100);
       }
 
-      var started = false;
-      function start() {
-        if (started) return;
-        started = true;
-        files = candidates.filter(function (src) { return loaded[src]; });
-        if (!files.length) console.warn('entry.js: no photos found. Check the paths in "candidates".');
-        play();
-      }
-      var loaded = {}, waiting = candidates.length;
-      candidates.forEach(function (src) {
-        var img = new Image();
-        img.onload = img.onerror = function (e) {
-          if (e.type === 'load') loaded[src] = true;
-          if (--waiting === 0) start();
-        };
-        img.src = src;
-      });
-      setTimeout(start, 1500);
+      /* hero photo load hote hi shuru (zyada se zyada 3 second wait) */
+      photos.forEach(function (src) { new Image().src = src; });
+      var first = new Image();
+      first.onload = first.onerror = function () { setTimeout(play, 300); };
+      first.src = HERO;
+      setTimeout(play, 3000);
     }());
-
   </script>
 
 

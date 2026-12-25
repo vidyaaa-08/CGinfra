@@ -2335,66 +2335,361 @@
     </div>
   </div>
 
-  <!-- TIMELINE -->
-  <section class="story" id="story">
-    <div class="wrap">
-      <div class="story-head">
-        <div>
-          <p class="eyebrow" data-reveal="left">Our path</p>
-          <h2 data-reveal="clip-up" style="--d:80ms">How the company <em>grew</em></h2>
-        </div>
-        <p class="note" data-reveal="right">Milestones will be filled in once confirmed by the management team.</p>
+<section class="hz" id="story" aria-label="Our history">
+  <style>
+    section.hz { padding: 0; background: #1C3A5E; }
+    .hz-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .hz-bg { position: absolute; inset: 0; background-size: cover; background-position: center;
+      filter: grayscale(1); opacity: .18; mix-blend-mode: luminosity; transition: background-image .8s; }
+    .hz-track { position: absolute; top: 0; left: 0; bottom: 0; display: flex; will-change: transform; }
+    .hz-intro { flex: none; width: var(--vw, 100vw); background: #0B203A; color: #fff; display: flex;
+      flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; }
+    .hz-intro h2 { color: #fff; font-weight: 500; font-size: clamp(64px, 8vw, 130px); line-height: 1.02; max-width: 7ch; }
+    .hz-end h2 { max-width: 14ch; font-size: clamp(38px, 4.5vw, 68px); line-height: 1.12; }
+    .hz-intro p { margin: 18px 0; max-width: 40ch; color: rgba(255, 255, 255, .75); }
+    .hz-intro b { color: var(--gold, #D7AC50); }
+
+    .hz-line { position: relative; flex: none; display: flex; margin: 90px 0 70px; }
+    .hz-line > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--gold, #D7AC50); stroke-width: 3; }
+    .hz-year { position: relative; flex: none; width: var(--w); }
+    .hz-year:not(:last-child)::after { content: ""; position: absolute; right: -10px; top: calc(50% - 10px);
+      width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+    .hz-decade { position: absolute; left: 0; right: 0; text-align: center; font: 600 clamp(60px, 9vw, 120px)/1 var(--serif, Georgia, serif);
+      color: rgba(255, 255, 255, .13); }
+    .hz-label { position: absolute; left: 0; right: 0; top: calc(var(--y) - 82px); text-align: center;
+      font: 500 30px var(--serif, Georgia, serif); color: #fff; }
+
+    /* milestone node is now a button, so the detail panel can open from it */
+    .hz-node { position: absolute; left: 50%; top: var(--y); translate: -50% -50%; width: 58px; height: 64px;
+      border: 0; padding: 0; cursor: pointer; background: #D7AC50;
+      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
+    .hz-node::before { content: ""; position: absolute; inset: 5px; background: #1C3A5E; clip-path: inherit; }
+    .hz-node::after { content: ""; position: absolute; inset: 21px 18px; border-radius: 50%; background: #fff; transition: background .4s; }
+    .hz-node:hover { scale: 1.12; }
+    .hz-node:focus-visible { outline: 2px solid #D7AC50; outline-offset: 6px; }
+    .hz-year.on .hz-node { scale: 1.2; }
+    .hz-year.on .hz-node::after { background: #D7AC50; }
+
+    .hz-text { position: absolute; left: 50%; translate: -50%; top: calc(var(--y) + 46px); width: 80%; text-align: center;
+      font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .82); }
+
+    .hz-photo { position: absolute; left: 50%; translate: -50%; height: clamp(130px, 28vh, 220px); width: clamp(195px, 42vh, 330px);
+      max-width: calc(var(--w) - 40px); padding: 0; border: 5px solid #fff; background: #C9D3DD; box-shadow: 10px 10px 0 #D7AC50;
+      overflow: hidden; cursor: pointer; opacity: 0; translate: -50% 90px; scale: .6; rotate: -8deg;
+      transition: opacity .7s cubic-bezier(.2, .7, .2, 1), translate .9s cubic-bezier(.2, .7, .2, 1),
+        scale .9s cubic-bezier(.2, .7, .2, 1), rotate .9s cubic-bezier(.2, .7, .2, 1); }
+    .hz-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hz-year.seen .hz-photo { opacity: 1; translate: -50% 0; scale: 1; rotate: 0deg; transition-delay: .15s; }
+    .hz-year.seen .hz-photo:hover { scale: 1.08; transition-delay: 0s; }
+    .hz-photo:focus-visible { outline: 2px solid #D7AC50; outline-offset: 6px; }
+
+    .hz-jump { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+    .hz-jump button { padding: 6px 14px; font-size: 13px; background: #fff; border: 1px solid #D7AC50; border-radius: 20px; cursor: pointer; }
+    .hz-jump button.on { background: #0B203A; color: #fff; }
+
+    /* ---- detail panel ---- */
+    .hz-box { position: fixed; width: min(980px, 94vw); max-height: 88vh; margin: auto; padding: 0; border: 1px solid #D7AC50;
+      border-radius: 4px; background: #0B203A; color: #fff; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+    .hz-box[open] { animation: hzIn .45s cubic-bezier(.2, .7, .2, 1); }
+    @keyframes hzIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .hz-box::backdrop { background: rgba(5, 14, 26, .78); backdrop-filter: blur(3px); }
+    .hz-x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 38px; height: 38px; border: 1px solid #D7AC50;
+      border-radius: 50%; background: #0B203A; color: #D7AC50; cursor: pointer; font-size: 14px; }
+    .hz-x:hover { background: #D7AC50; color: #0B203A; }
+    .hz-grid { display: grid; grid-template-columns: 1.05fr 1fr; flex: 1; min-height: 0; overflow: auto; }
+    .hz-grid.nofig { grid-template-columns: 1fr; }
+    .hz-fig { margin: 0; background: #081729; display: flex; flex-direction: column; min-height: 260px; }
+    .hz-fig[hidden] { display: none; }
+    .hz-fig img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+    .hz-fig figcaption { padding: 12px 18px; font-size: 12px; letter-spacing: .16em; color: #D7AC50; }
+    .hz-body { padding: 44px 40px 32px; }
+    .hz-tag { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #D7AC50; }
+    .hz-body h3 { font: 500 clamp(28px, 3vw, 40px)/1.1 var(--serif, Georgia, serif); color: #fff; margin: 10px 0 16px; }
+    .hz-lead { font-size: 16px; line-height: 1.6; color: #fff; margin: 0 0 22px; padding-left: 16px; border-left: 2px solid #D7AC50; }
+    .hz-secs h4 { font: 600 17px var(--serif, Georgia, serif); color: #D7AC50; margin: 22px 0 8px; }
+    .hz-secs p { font-size: 14px; line-height: 1.7; color: rgba(255, 255, 255, .8); margin: 0 0 12px; }
+    .hz-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px;
+      border-top: 1px solid rgba(215, 172, 80, .35); }
+    .hz-nav button { height: 40px; padding: 0 16px; background: transparent; color: #D7AC50; border: 1px solid #D7AC50;
+      border-radius: 20px; cursor: pointer; font-size: 14px; }
+    .hz-nav button:hover { background: #D7AC50; color: #0B203A; }
+    .hz-count { font-size: 13px; color: rgba(255, 255, 255, .7); letter-spacing: .12em; }
+
+    @media (max-width: 760px) {
+      .hz-grid { grid-template-columns: 1fr; }
+      .hz-fig { min-height: 0; }
+      .hz-fig img { height: 220px; flex: none; }
+      .hz-body { padding: 26px 22px; }
+    }
+    @media (max-width: 600px) {
+      .hz-photo { width: 150px; height: 100px; }
+      .hz-label { font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hz-photo { opacity: 1; translate: -50% 0; scale: 1; rotate: 0deg; transition: none; }
+      .hz-box[open] { animation: none; }
+    }
+  </style>
+
+  <div class="hz-pin">
+    <div class="hz-bg"></div>
+    <div class="hz-track">
+      <div class="hz-intro">
+        <h2>Our history</h2>
+        <p>The milestones of CG INFRA, from 1986 to today.</p>
+        <b>Scroll &#8594;</b>
       </div>
-
-      <div class="tl" id="tl">
-        <div class="tl-rail" aria-hidden="true"><i></i></div>
-
-        <article class="tl-item">
-          <span class="node" aria-hidden="true"></span>
-          <div class="tl-text" data-reveal="left">
-            <div class="tl-year">[Year]</div>
-            <h3>Company founded <span class="tbc">TO CONFIRM</span></h3>
-            <p>[Milestone description]</p>
-          </div>
-          <div class="tl-slot slot zoomable" data-reveal="right" data-src="images/milestone-1.jpg" role="button"
-            tabindex="0" aria-label="Open image: Photo: milestone 1"><span>Photo: milestone 1</span></div>
-        </article>
-
-        <article class="tl-item">
-          <span class="node" aria-hidden="true"></span>
-          <div class="tl-slot slot zoomable" data-reveal="left" data-src="images/milestone-2.jpg" role="button"
-            tabindex="0" aria-label="Open image: Photo: milestone 2"><span>Photo: milestone 2</span></div>
-          <div class="tl-text" data-reveal="right">
-            <div class="tl-year">[Year]</div>
-            <h3>First hospital infrastructure project <span class="tbc">TO CONFIRM</span></h3>
-            <p>[Milestone description]</p>
-          </div>
-        </article>
-
-        <article class="tl-item">
-          <span class="node" aria-hidden="true"></span>
-          <div class="tl-text" data-reveal="left">
-            <div class="tl-year">[Year]</div>
-            <h3>Expansion into equipment supply <span class="tbc">TO CONFIRM</span></h3>
-            <p>[Milestone description]</p>
-          </div>
-          <div class="tl-slot slot zoomable" data-reveal="right" data-src="images/milestone-3.jpg" role="button"
-            tabindex="0" aria-label="Open image: Photo: milestone 3"><span>Photo: milestone 3</span></div>
-        </article>
-
-        <article class="tl-item tl-item--now">
-          <span class="node" aria-hidden="true"></span>
-          <div class="tl-slot slot zoomable" data-reveal="left" data-src="images/milestone-now.jpg" role="button"
-            tabindex="0" aria-label="Open image: Photo: today"><span>Photo: today</span></div>
-          <div class="tl-text" data-reveal="right">
-            <div class="tl-year">Today</div>
-            <h3>Full-cycle healthcare infrastructure</h3>
-            <p>Planning, supply, installation and after-service under one team.</p>
-          </div>
-        </article>
+      <div class="hz-line"><svg aria-hidden="true"><path pathLength="1" stroke-dasharray="1"/></svg></div>
+      <div class="hz-intro hz-end">
+        <h2>The next chapter starts now</h2>
+        <p>Planning, supply, installation and after-service under one team.</p>
       </div>
     </div>
-  </section>
+    <div class="hz-jump"></div>
+  </div>
+
+  <dialog class="hz-box" aria-labelledby="hz-title">
+    <button type="button" class="hz-x" data-a="0" aria-label="Close">&#10005;</button>
+    <div class="hz-grid">
+      <figure class="hz-fig">
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
+      <article class="hz-body">
+        <span class="hz-tag"></span>
+        <h3 id="hz-title"></h3>
+        <p class="hz-lead"></p>
+        <div class="hz-secs"></div>
+      </article>
+    </div>
+    <div class="hz-nav">
+      <button type="button" data-a="-1">&#8592; Previous</button>
+      <span class="hz-count"></span>
+      <button type="button" data-a="1">Next &#8594;</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      /*
+        EDIT HERE. One object per milestone.
+        y    : year (also used for the photo file name: images/history-YEAR.jpg)
+        d    : decade label shown behind the year
+        s    : short line shown under the timeline node
+        t    : title shown in the detail panel
+        lead : opening paragraph in the detail panel
+        secs : sections, each with a heading (h) and any number of paragraphs (p)
+      */
+      function draft(y, d, s) {
+        return {
+          y: y, d: d, s: s,
+          t: '[Title to be confirmed]',
+          lead: '[Lead paragraph to be confirmed]',
+          secs: [
+            { h: '[Section heading to be confirmed]', p: ['[Paragraph to be confirmed]', '[Paragraph to be confirmed]'] },
+            { h: '[Section heading to be confirmed]', p: ['[Paragraph to be confirmed]'] }
+          ]
+        };
+      }
+
+      var data = [
+        draft(1986, '80s', '[Milestone to be confirmed]'),
+        draft(1990, '90s', '[Milestone to be confirmed]'),
+        draft(2000, '00s', '[Milestone to be confirmed]'),
+        draft(2010, '10s', '[Milestone to be confirmed]'),
+        draft(2020, '20s', '[Milestone to be confirmed]'),
+        draft(2026, 'Now', '[Milestone to be confirmed]')
+      ];
+
+      var sec = document.getElementById('story');
+      var pin = sec.querySelector('.hz-pin'), track = sec.querySelector('.hz-track');
+      var line = sec.querySelector('.hz-line'), path = line.querySelector('path');
+      var jump = sec.querySelector('.hz-jump'), bg = sec.querySelector('.hz-bg');
+
+      var box = sec.querySelector('.hz-box'), grid = box.querySelector('.hz-grid');
+      var fig = box.querySelector('.hz-fig'), img = fig.querySelector('img'), cap = fig.querySelector('figcaption');
+      var tag = box.querySelector('.hz-tag'), ttl = box.querySelector('h3');
+      var lead = box.querySelector('.hz-lead'), secs = box.querySelector('.hz-secs');
+      var count = box.querySelector('.hz-count');
+
+      var W = 0, open = 0, active = -1;
+
+      function src(i) { return 'images/history-' + data[i].y + '.jpg'; }
+
+      function el(tagName, cls, txt) {
+        var e = document.createElement(tagName);
+        if (cls) e.className = cls;
+        if (txt != null) e.textContent = txt;
+        return e;
+      }
+
+      function show(i) {
+        open = (i + data.length) % data.length;
+        var e = data[open];
+
+        img.onerror = function () { fig.hidden = true; grid.classList.add('nofig'); };
+        fig.hidden = false;
+        grid.classList.remove('nofig');
+        img.alt = e.t;
+        img.src = src(open);
+        cap.textContent = e.y;
+
+        tag.textContent = e.d;
+        ttl.textContent = e.t;
+        lead.textContent = e.lead;
+
+        secs.textContent = '';
+        e.secs.forEach(function (s) {
+          secs.appendChild(el('h4', '', s.h));
+          s.p.forEach(function (p) { secs.appendChild(el('p', '', p)); });
+        });
+
+        count.textContent = (open + 1) + ' / ' + data.length;
+        grid.scrollTop = 0;
+        if (!box.open) box.showModal();
+      }
+
+      var cols = data.map(function (d, i) {
+        var up = i % 2 === 0;
+        var c = el('div', 'hz-year');
+        c.style.setProperty('--y', up ? '34%' : '66%');
+
+        var dec = el('div', 'hz-decade', d.d);
+        dec.style[up ? 'bottom' : 'top'] = '0';
+        c.appendChild(dec);
+        c.appendChild(el('div', 'hz-label', d.y));
+
+        var node = el('button', 'hz-node');
+        node.type = 'button';
+        node.setAttribute('aria-label', 'Read the ' + d.y + ' milestone');
+        node.onclick = function () { show(i); };
+        c.appendChild(node);
+
+        c.appendChild(el('p', 'hz-text', d.s));
+
+        var ph = el('button', 'hz-photo');
+        ph.type = 'button';
+        ph.style.top = up ? '62%' : '16%';
+        ph.setAttribute('aria-label', 'Open ' + d.y + ' milestone');
+        var im = el('img');
+        im.src = src(i);
+        im.alt = '';
+        im.onerror = function () { im.remove(); };
+        ph.appendChild(im);
+        ph.onclick = function () { show(i); };
+        c.appendChild(ph);
+
+        line.appendChild(c);
+
+        var b = el('button', '', d.y);
+        b.type = 'button';
+        b.onclick = function () {
+          var x = line.offsetLeft + (i + .5) * W - pin.clientWidth / 2;
+          window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY + x, behavior: 'smooth' });
+        };
+        jump.appendChild(b);
+        return c;
+      });
+
+      box.querySelectorAll('[data-a]').forEach(function (b) {
+        b.onclick = function () {
+          var a = +b.dataset.a;
+          if (a) show(open + a); else box.close();
+        };
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') show(open + 1);
+        else if (e.key === 'ArrowLeft') show(open - 1);
+      });
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+
+      function update() {
+        var max = track.scrollWidth - pin.clientWidth;
+        var x = Math.max(0, Math.min(max, -sec.getBoundingClientRect().top));
+        track.style.transform = 'translateX(' + (-x) + 'px)';
+
+        var drawn = (x + pin.clientWidth * .8 - line.offsetLeft) / (data.length * W);
+        path.style.strokeDashoffset = 1 - Math.max(0, Math.min(1, drawn));
+
+        cols.forEach(function (c, n) {
+          var mid = line.offsetLeft + (n + .5) * W - x;
+          c.classList.toggle('seen', mid > 0 && mid < pin.clientWidth * .88);
+        });
+
+        var i = Math.max(0, Math.min(data.length - 1, Math.floor((x + pin.clientWidth / 2 - line.offsetLeft) / W)));
+        if (i !== active) {
+          active = i;
+          cols.forEach(function (c, n) {
+            c.classList.toggle('on', n === i);
+            jump.children[n].classList.toggle('on', n === i);
+          });
+          var spare = ['aboutbanner1', 'aboutbanner2', 'aboutbanner3', 'about6', 'about1', 'about2'][i % 6];
+          bg.style.backgroundImage = 'url("' + src(i) + '"), url("images/' + spare + '.png")';
+        }
+      }
+
+      function layout() {
+        W = Math.max(280, Math.min(460, pin.clientWidth * .75));
+        line.style.setProperty('--w', W + 'px');
+        sec.style.setProperty('--vw', pin.clientWidth + 'px');
+
+        var H = line.offsetHeight, d = '';
+        data.forEach(function (_, i) {
+          var x = (i + .5) * W, y = H * (i % 2 ? .66 : .34);
+          var py = H * (i % 2 ? .34 : .66);
+          d += i ? ' C' + (x - W / 2) + ' ' + py + ' ' + (x - W / 2) + ' ' + y + ' ' + x + ' ' + y
+                 : 'M0 ' + H / 2 + ' Q' + W / 4 + ' ' + y + ' ' + x + ' ' + y;
+        });
+        var end = data.length * W, ly = H * ((data.length - 1) % 2 ? .66 : .34);
+        d += ' C' + (end - W / 4) + ' ' + ly + ' ' + (end - W / 4) + ' ' + H / 2 + ' ' + end + ' ' + H / 2;
+        path.setAttribute('d', d);
+
+        sec.style.height = (track.scrollWidth - pin.clientWidth + pin.offsetHeight) + 'px';
+        update();
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', layout);
+      layout();
+    }());
+  </script>
+</section>
+
+
+<style>
+  #capabilities { background:#F2F5F7; color:var(--navy); isolation:isolate }
+
+/* slowly drifting floor-plan grid */
+#capabilities::before {
+  content:""; position:absolute; inset:-64px; right:-64px; top:-64px; width:auto; height:auto;
+  z-index:-1; border:0; border-radius:0; pointer-events:none;
+  background-image:linear-gradient(rgba(11,32,58,.06) 1px,transparent 1px), linear-gradient(90deg,rgba(11,32,58,.06) 1px,transparent 1px);
+  background-size:64px 64px; animation:caps-grid 9s linear infinite
+}
+/* soft gold light that travels across */
+#capabilities::after {
+  content:""; position:absolute; left:-10%; top:-10%; right:auto; width:55%; height:auto; aspect-ratio:1;
+  z-index:-1; border:0; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(215,172,80,.28),transparent 68%);
+  animation:caps-glow 12s ease-in-out infinite alternate
+}
+@keyframes caps-grid { to { transform:translate(64px,64px) } }
+@keyframes caps-glow { to { transform:translate(120%,50%) } }
+
+/* text colours for the light background */
+#capabilities .eyebrow { color:var(--muted) }
+#capabilities h2 { color:var(--navy) }
+#capabilities h2 em { color:var(--gold-deep) }
+#capabilities .caps-lead, #capabilities .cap-pane p { color:var(--muted) }
+#capabilities .cap-tabs, #capabilities .cap-tab { border-color:var(--line) }
+#capabilities .cap-tab { color:rgba(11,32,58,.45) }
+#capabilities .cap-tab:hover, #capabilities .cap-tab[aria-selected="true"] { color:var(--navy) }
+#capabilities .cap-tab .n { color:var(--gold-deep) }
+#capabilities .chips span { color:var(--gold-deep); background:#fff }
+
+</style>
 
   <!-- CAPABILITIES -->
   <section class="caps dark" id="capabilities">
@@ -2563,6 +2858,132 @@
       }
     }());
   </script>
+<section class="why" id="why">
+  <style>
+    .why { background:linear-gradient(180deg,#fff,#F1F4F7); overflow:hidden }
+    .why-head { text-align:center; margin-bottom:56px }
+    .why-head p { margin:14px auto 0; max-width:52ch; color:var(--muted) }
+    .why-grid { display:grid; grid-template-columns:1fr 1.5fr 1fr; gap:28px; align-items:center }
+    .why-col { display:grid; gap:20px }
+    .why-item { display:flex; gap:16px; padding:22px; background:#fff; border:1px solid var(--line); border-radius:16px; transition:translate .4s var(--ease), box-shadow .4s, background .4s, color .4s }
+    .why-item:hover, .why-item.on { background:var(--navy); color:#fff; translate:0 -6px; box-shadow:0 24px 40px -22px rgba(11,32,58,.55) }
+    .why-item i { flex:none; width:52px; height:52px; border-radius:14px; background:var(--navy); display:grid; place-items:center; transition:background .4s, rotate .5s var(--ease) }
+    .why-item:hover i, .why-item.on i { background:var(--gold); rotate:-8deg }
+    .why-item svg { width:26px; height:26px; fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+    .why-item:hover svg, .why-item.on svg { stroke:var(--navy) }
+    .why-item h3 { font:500 21px/1.25 var(--serif); margin-bottom:6px }
+    .why-item p { font-size:14px; line-height:1.6; opacity:.75 }
+    .why-stage { position:relative; display:grid; place-items:center; aspect-ratio:1 }
+    .why-stage::before { content:""; position:absolute; inset:4%; border-radius:50%; background:radial-gradient(circle,rgba(215,172,80,.3),rgba(215,172,80,.06) 60%,transparent 70%) }
+    .why-stage::after { content:""; position:absolute; inset:2%; border-radius:50%; border:1.5px dashed var(--gold); animation:why-spin 40s linear infinite }
+    .why-product { position:relative; z-index:1; width:100%; animation:why-float 5s ease-in-out infinite }
+    .why-product img { display:block; width:100%; height:auto; filter:drop-shadow(0 26px 18px rgba(11,32,58,.25)) }
+    /* entrance: runs when the section scrolls into view */
+    .why.ready .why-item, .why.ready .why-stage, .why.ready .why-head { opacity:0 }
+    .why.ready.in .why-head { animation:why-up .8s var(--ease) forwards }
+    .why.ready.in .why-stage { animation:why-pop 1.1s var(--ease) .2s forwards }
+    .why.ready.in .why-item { animation:why-side .8s var(--ease) var(--d) forwards }
+    .why-col:first-child { --x:-60px } .why-col:last-child { --x:60px }
+    @keyframes why-up { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:none } }
+    @keyframes why-pop { from { opacity:0; transform:scale(.75) } to { opacity:1; transform:none } }
+    @keyframes why-side { from { opacity:0; transform:translateX(var(--x)) } to { opacity:1; transform:none } }
+    @keyframes why-float { 50% { transform:translateY(-14px) } }
+    @keyframes why-spin { to { transform:rotate(360deg) } }
+    @media (max-width:1000px) { .why-grid { grid-template-columns:1fr 1fr } .why-stage { grid-column:1/-1; order:-1; width:min(100%,520px); margin:auto } }
+    @media (max-width:600px) { .why-grid { grid-template-columns:1fr } .why-col:first-child, .why-col:last-child { --x:0px } }
+    @media (prefers-reduced-motion:reduce) { .why * , .why *::after { animation:none!important; opacity:1 } .why-item p { opacity:.75 } }
+    .why-stage { perspective:900px }
+    .why-product img { cursor:grab; touch-action:none; user-select:none; will-change:transform }
+    .why-product img:active { cursor:grabbing }
+    /* ---- soft dark blue, animated background ---- */
+    .why { background:#1C3A5E; isolation:isolate }
+    .why::before { content:""; position:absolute; inset:-64px; z-index:-1; pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+      background-size:64px 64px; animation:why-grid 9s linear infinite }
+    .why::after { content:""; position:absolute; inset:-20%; z-index:-1; pointer-events:none;
+      background:radial-gradient(circle at 25% 30%,rgba(215,172,80,.3),transparent 28%),radial-gradient(circle at 75% 70%,rgba(98,160,220,.35),transparent 30%);
+      animation:why-lights 12s ease-in-out infinite alternate }
+    @keyframes why-grid { to { transform:translate(64px,64px) } }
+    @keyframes why-lights { from { transform:translate(-8%,-4%) } to { transform:translate(8%,6%) scale(1.1) } }
+    .why-head h2 { color:#fff }
+    .why-head h2 em { color:var(--gold-soft) }
+    .why-head p { color:rgba(255,255,255,.8) }
+    .why-item.on, .why-item:hover { background:#0B203A }
+    @media (prefers-reduced-motion:reduce) { .why::before, .why::after { animation:none } }
+  </style>
+
+  <div class="wrap">
+    <div class="why-head"><h2>Why choose <em>CG INFRA</em></h2><p>Hospital furniture planned around patients, care teams and everyday ward routines.</p></div>
+    <div class="why-grid">
+      <div class="why-col">
+        <div class="why-item" style="--d:.4s"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></i><div><h3>Patient safety</h3><p>Side rails and lockable castors for steadier care.</p></div></div>
+        <div class="why-item" style="--d:.55s"><i><svg viewBox="0 0 24 24"><path d="M4 17L20 7M14 7h6v6M4 21h16"/></svg></i><div><h3>Easy positioning</h3><p>Adjustable designs for patient comfort and nursing work.</p></div></div>
+        <div class="why-item" style="--d:.7s"><i><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/></svg></i><div><h3>Easy to clean</h3><p>Surfaces chosen to make disinfection simpler.</p></div></div>
+      </div>
+      <div class="why-stage"><div class="why-product"><img src="images/Electric%20ICU%20bed.png" alt="Electric ICU bed"></div></div>
+      <div class="why-col">
+        <div class="why-item" style="--d:.4s"><i><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg></i><div><h3>Sturdy build</h3><p>Made for daily use in busy hospital settings.</p></div></div>
+        <div class="why-item" style="--d:.55s"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-8 12-8 12 0M16 5a3 3 0 010 6M18 14c3 1 3 4 3 6"/></svg></i><div><h3>One team</h3><p>Planning, supply and installation handled together.</p></div></div>
+        <div class="why-item" style="--d:.7s"><i><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0116 0M4 13v5h3v-5zM20 13v5h-3v-5z"/></svg></i><div><h3>After-sales service</h3><p>Maintenance and support after handover.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sec = document.getElementById('why');
+      var items = sec.querySelectorAll('.why-item');
+      var n = 0, timer;
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      sec.classList.add('ready');
+      new IntersectionObserver(function (e, io) {
+        if (!e[0].isIntersecting) return;
+        sec.classList.add('in');
+        io.disconnect();
+        /* entrance finishes, then free the cards so hover can lift them */
+        setTimeout(function () {
+          sec.classList.remove('ready');
+          timer = setInterval(function () {
+            if (sec.querySelector('.why-item:hover')) { items.forEach(function (c) { c.classList.remove('on'); }); return; }
+            items.forEach(function (c, i) { c.classList.toggle('on', i === n); });
+            n = (n + 1) % items.length;
+          }, 2200);
+        }, 1700);
+      }, { threshold: .2 }).observe(sec);
+    }());
+  </script>
+  <script>
+    /* bed follows the mouse; drag it to move it anywhere, release and it glides back */
+    (function () {
+      var sec = document.getElementById('why');
+      var img = sec.querySelector('.why-product img');
+      var mx = 0, my = 0, dx = 0, dy = 0, x = 0, y = 0, px = 0, py = 0, drag = null;
+      img.draggable = false;
+      sec.addEventListener('pointermove', function (e) {
+        var r = img.parentNode.getBoundingClientRect();
+        mx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
+        my = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
+        if (drag) { dx = e.clientX - drag.x; dy = e.clientY - drag.y; }
+      });
+      sec.addEventListener('pointerleave', function () { mx = my = 0; });
+      img.addEventListener('pointerdown', function (e) {
+        drag = { x: e.clientX, y: e.clientY };
+        img.setPointerCapture(e.pointerId);
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
+        img.addEventListener(t, function () { drag = null; dx = dy = 0; });
+      });
+      (function tick() {
+        x += (mx * 45 + dx - x) * 0.12;
+        y += (my * 30 + dy - y) * 0.12;
+        px += (mx - px) * 0.12;
+        py += (my - py) * 0.12;
+        img.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotateY(' + (px * 25) + 'deg) rotateX(' + (-py * 15) + 'deg)';
+        requestAnimationFrame(tick);
+      }());
+    }());
+  </script>
+</section>
 
   <!-- LEADERSHIP -->
   <section class="leaders">
