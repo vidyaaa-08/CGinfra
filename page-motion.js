@@ -38,7 +38,7 @@
     element.setAttribute('data-motion-split', mode);
   }
 
-  window.CGInfraMotion = {
+  window.MEDInfraMotion = {
     splitWords: function (element, className, stagger) {
       splitText(element, className, 'word', stagger || 50);
     },

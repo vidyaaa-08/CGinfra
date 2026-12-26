@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MED INFRA | Healthcare infrastructure and hospital equipment</title>
   <meta name="description"
-    content="CG INFRA plans, builds and equips hospital infrastructure, from operation theatres and ICUs to medical gas systems and equipment.">
+    content="MED INFRA plans, builds and equips hospital infrastructure, from operation theatres and ICUs to medical gas systems and equipment.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -3704,7 +3704,7 @@
 
 
 <script>
-    /* ===== CG INFRA ENTRY (<body> ke theek baad paste karein) ===== */
+    /* ===== MED INFRA ENTRY (<body> ke theek baad paste karein) ===== */
     (function () {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
 
@@ -3726,37 +3726,37 @@
       var root = document.documentElement;
       var css = document.createElement('style');
       css.textContent =
-        'html.cg-entry{overflow:hidden}' +
+        'html.MED-entry{overflow:hidden}' +
         '.hero .hero-copy{transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}' +
-        'html.cg-entry .hero .hero-copy{opacity:0;translate:0 30px}' +
-        '#cg-intro{position:fixed;inset:0;z-index:100000;background:#0B203A;overflow:hidden;color:#fff}' +
-        '#cg-wall{position:absolute;left:50%;top:50%}' +
-        '.cg-tile,#cg-hero{position:absolute;background:#132D4F center/cover no-repeat}' +
-        '#cg-hero{overflow:hidden}' +
-        '#cg-shade{position:absolute;inset:0;opacity:0}' +
-        '#cg-title{position:absolute;left:0;right:0;top:42%;text-align:center;opacity:0;text-shadow:0 2px 24px #000a;font:400 clamp(2.4rem,6vw,5rem)/1.2 Fraunces,Georgia,serif}' +
-        '#cg-skip{position:absolute;right:24px;bottom:20px;background:#0B203Acc;border:1px solid #D7AC50;color:#fff;padding:9px 20px;font:inherit;cursor:pointer}';
+        'html.MED-entry .hero .hero-copy{opacity:0;translate:0 30px}' +
+        '#MED-intro{position:fixed;inset:0;z-index:100000;background:#0B203A;overflow:hidden;color:#fff}' +
+        '#MED-wall{position:absolute;left:50%;top:50%}' +
+        '.MED-tile,#MED-hero{position:absolute;background:#132D4F center/cover no-repeat}' +
+        '#MED-hero{overflow:hidden}' +
+        '#MED-shade{position:absolute;inset:0;opacity:0}' +
+        '#MED-title{position:absolute;left:0;right:0;top:42%;text-align:center;opacity:0;text-shadow:0 2px 24px #000a;font:400 clamp(2.4rem,6vw,5rem)/1.2 Fraunces,Georgia,serif}' +
+        '#MED-skip{position:absolute;right:24px;bottom:20px;background:#0B203Acc;border:1px solid #D7AC50;color:#fff;padding:9px 20px;font:inherit;cursor:pointer}';
       document.head.appendChild(css);
-      root.classList.add('cg-entry');
+      root.classList.add('MED-entry');
 
       var intro = document.createElement('div');
-      intro.id = 'cg-intro';
-      intro.innerHTML = '<div id="cg-wall"></div><div id="cg-hero"><div id="cg-shade"></div></div>' +
-        '<div id="cg-title">MEDINFRA</div><button id="cg-skip" type="button">Skip</button>';
+      intro.id = 'MED-intro';
+      intro.innerHTML = '<div id="MED-wall"></div><div id="MED-hero"><div id="MED-shade"></div></div>' +
+        '<div id="MED-title">MEDINFRA</div><button id="MED-skip" type="button">Skip</button>';
       document.body.appendChild(intro);
 
-      var wall = intro.querySelector('#cg-wall');
-      var big = intro.querySelector('#cg-hero');
+      var wall = intro.querySelector('#MED-wall');
+      var big = intro.querySelector('#MED-hero');
       var done = false, started = false;
 
       function finish() {
         if (done) return;
         done = true;
-        root.classList.remove('cg-entry');
+        root.classList.remove('MED-entry');
         intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease', fill: 'forwards' });
         setTimeout(function () { intro.remove(); }, 950);
       }
-      intro.querySelector('#cg-skip').onclick = finish;
+      intro.querySelector('#MED-skip').onclick = finish;
 
       function play() {
         if (started || done) return;
@@ -3777,7 +3777,7 @@
           for (var r = -2; r <= 2; r++) {
             if (c === 0 && r === 0) continue;
             var t = document.createElement('div');
-            t.className = 'cg-tile';
+            t.className = 'MED-tile';
             t.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + (c * (w + gap) - w / 2) + 'px;top:' +
               (r * (h + gap) + shift[c + 2] * h - h / 2) + 'px';
             t.style.backgroundImage = 'url("' + photos[n++ % photos.length] + '")';
@@ -3803,11 +3803,11 @@
           big.animate([from, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px' }], opts);
           wall.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(' + (1 / S) + ')', opacity: 0 }], opts);
 
-          var shade = intro.querySelector('#cg-shade');
+          var shade = intro.querySelector('#MED-shade');
           if (hero) shade.style.backgroundImage = getComputedStyle(hero, '::before').backgroundImage;
           shade.animate([{ opacity: 0 }, { opacity: 1 }], opts);
 
-          intro.querySelector('#cg-title').animate(
+          intro.querySelector('#MED-title').animate(
             [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
             { duration: 700, delay: 1100, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
 

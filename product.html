@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Products | CG INFRA</title>
+  <title>Products | MED INFRA</title>
   <meta name="description"
-    content="Hospital beds and healthcare furniture from CG INFRA for wards, ICUs, clinics and operation theatres.">
+    content="Hospital beds and healthcare furniture from MED INFRA for wards, ICUs, clinics and operation theatres.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -951,27 +951,6 @@
       max-height: 620px
     }
 
-    .st-media {
-      position: relative;
-      height: 100%;
-      min-height: 280px;
-      max-height: 520px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #E8E3D8;
-      opacity: 0;
-      transform: translateX(-28px) scale(.97);
-      transition: opacity 1s var(--ease), transform 1s var(--ease)
-    }
-
-    .st-dark .st-media {
-      background: rgba(255, 255, 255, .07)
-    }
-
-    .st-panel.in .st-media {
-      opacity: 1;
-      transform: none
-    }
 
     .st-media img {
       position: absolute;
@@ -1117,16 +1096,171 @@
       opacity: 1
     }
 
+
+    /* ---------- RANGE MEDIA: animated image card ---------- */
+.st-media {
+  position: relative;
+  height: 100%;
+  min-height: 280px;
+  max-height: 520px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #EEF2F5 0%, #D6DFE8 100%);
+  box-shadow: 0 40px 70px -40px rgba(11, 32, 58, .55);
+  opacity: 0;
+  transform: translateX(-28px) scale(.97);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.st-dark .st-media {
+  background: linear-gradient(160deg, #1B4059 0%, #0F2A40 100%);
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .7);
+}
+
+.st-panel.in .st-media {
+  opacity: 1;
+  transform: none;
+}
+
+/* photo: starts zoomed in, settles out, slow hover push */
+.st-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1.14);
+  transition: transform 1.8s var(--ease), filter .8s var(--ease);
+}
+
+.st-panel.in .st-media img {
+  transform: scale(1);
+}
+
+.st-media:hover img {
+  transform: scale(1.05);
+  filter: saturate(1.08);
+}
+
+/* light sheen that sweeps once across the photo */
+.st-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .38) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.st-panel.in .st-media::after {
+  animation: st-sheen 1.8s var(--ease) .5s 1 forwards;
+}
+
+@keyframes st-sheen {
+  to { transform: translateX(120%); }
+}
+
+/* gold inner frame that tightens on hover */
+.st-frame {
+  position: absolute;
+  inset: 12px;
+  z-index: 3;
+  border: 1px solid rgba(217, 176, 106, .75);
+  border-radius: 10px;
+  pointer-events: none;
+  transition: inset .6s var(--ease), border-color .6s var(--ease);
+}
+
+.st-media:hover .st-frame {
+  inset: 20px;
+  border-color: var(--brass-2);
+}
+
+/* label chip */
+.st-tag {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  z-index: 4;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .95);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  box-shadow: 0 10px 24px -14px rgba(11, 32, 58, .5);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+
+.st-panel.in .st-tag {
+  opacity: 1;
+  transform: none;
+  transition-delay: .9s;
+}
+
+/* fallback: shown only when the photo file is missing */
+.st-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--brass);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(217, 176, 106, .18), transparent 62%),
+    linear-gradient(160deg, #EEF2F5 0%, #D6DFE8 100%);
+}
+
+.st-dark .st-fallback {
+  color: var(--brass-2);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(217, 176, 106, .16), transparent 62%),
+    linear-gradient(160deg, #1B4059 0%, #0F2A40 100%);
+}
+
+.st-media.no-img .st-fallback {
+  display: flex;
+}
+
+.st-fallback svg {
+  width: 52%;
+  max-width: 220px;
+  height: auto;
+  color: inherit;
+  animation: pmFloat 6s ease-in-out infinite;
+}
+
+.st-fallback span {
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.st-dark .st-fallback span {
+  color: rgba(255, 255, 255, .7);
+}
+
+@media (max-width: 760px) {
+  .st-media {
+    min-height: 220px;
+    max-height: 300px;
+  }
+}
     @media (max-width:760px) {
       .st-card-layout {
         grid-template-columns: 1fr;
         gap: 16px;
         max-height: none
-      }
-
-      .st-media {
-        min-height: 190px;
-        max-height: 260px
       }
 
       .st-desc {
@@ -2429,11 +2563,16 @@
         <!-- CARD 01: HOSPITAL BEDS -->
         <article class="st-panel">
           <div class="st-card-layout">
-            <div class="st-media">
-              <div class="st-media-ph"></div>
-              <img src="images/homebanner2.png" alt="Hospital beds" loading="lazy"
-                onload="var p=this.previousElementSibling;if(p)p.remove();" onerror="this.remove()">
-            </div>
+            <figure class="st-media">
+              <img src="images/homebanner2.png" alt="Hospital beds" decoding="async"
+                onerror="this.closest('.st-media').classList.add('no-img')">
+              <span class="st-frame" aria-hidden="true"></span>
+              <div class="st-fallback" aria-hidden="true">
+                <svg viewBox="0 0 200 140"><use href="#i-bed"/></svg>
+                <span>Image coming soon</span>
+              </div>
+              <span class="st-tag">Hospital beds</span>
+            </figure>
             <div class="st-copy">
               <header class="st-head"><small>[ 01 ]</small>
                 <h3 data-split>Hospital beds</h3>
@@ -2456,11 +2595,16 @@
         <!-- CARD 02: WARD FURNITURE -->
         <article class="st-panel st-dark">
           <div class="st-card-layout">
-            <div class="st-media">
-              <div class="st-media-ph"><span>Add Photo</span><small>images/range-ward-furniture.jpg</small></div>
-              <img src="images/range-ward-furniture.jpg" alt="Ward furniture" loading="lazy"
-                onload="var p=this.previousElementSibling;if(p)p.remove();" onerror="this.remove()">
-            </div>
+            <figure class="st-media">
+              <img src="images/range-ward-furniture.jpg" alt="Ward furniture" decoding="async"
+                onerror="this.closest('.st-media').classList.add('no-img')">
+              <span class="st-frame" aria-hidden="true"></span>
+              <div class="st-fallback" aria-hidden="true">
+                <svg viewBox="0 0 200 140"><use href="#i-locker"/></svg>
+                <span>Image coming soon</span>
+              </div>
+              <span class="st-tag">Ward furniture</span>
+            </figure>
             <div class="st-copy">
               <header class="st-head"><small>[ 02 ]</small>
                 <h3 data-split>Ward furniture</h3>
@@ -2483,11 +2627,16 @@
         <!-- CARD 03: MOBILITY -->
         <article class="st-panel">
           <div class="st-card-layout">
-            <div class="st-media">
-              <div class="st-media-ph"></div>
-              <img src="images/homebanner1.png" alt="Patient mobility equipment" loading="lazy"
-                onload="var p=this.previousElementSibling;if(p)p.remove();" onerror="this.remove()">
-            </div>
+            <figure class="st-media">
+              <img src="images/homebanner1.png" alt="Patient mobility equipment" decoding="async"
+                onerror="this.closest('.st-media').classList.add('no-img')">
+              <span class="st-frame" aria-hidden="true"></span>
+              <div class="st-fallback" aria-hidden="true">
+                <svg viewBox="0 0 200 140"><use href="#i-trolley"/></svg>
+                <span>Image coming soon</span>
+              </div>
+              <span class="st-tag">Mobility</span>
+            </figure>
             <div class="st-copy">
               <header class="st-head"><small>[ 03 ]</small>
                 <h3 data-split>Mobility</h3>
@@ -2508,11 +2657,16 @@
         <!-- CARD 04: CLINICAL SUPPORT -->
         <article class="st-panel st-dark">
           <div class="st-card-layout">
-            <div class="st-media">
-              <div class="st-media-ph"><span>Add Photo</span><small>images/range-clinical-support.jpg</small></div>
-              <img src="images/range-clinical-support.jpg" alt="Clinical support furniture" loading="lazy"
-                onload="var p=this.previousElementSibling;if(p)p.remove();" onerror="this.remove()">
-            </div>
+            <figure class="st-media">
+              <img src="images/range-clinical-support.jpg" alt="Clinical support furniture" decoding="async"
+                onerror="this.closest('.st-media').classList.add('no-img')">
+              <span class="st-frame" aria-hidden="true"></span>
+              <div class="st-fallback" aria-hidden="true">
+                <svg viewBox="0 0 200 140"><use href="#i-couch"/></svg>
+                <span>Image coming soon</span>
+              </div>
+              <span class="st-tag">Clinical support</span>
+            </figure>
             <div class="st-copy">
               <header class="st-head"><small>[ 04 ]</small>
                 <h3 data-split>Clinical support</h3>
@@ -2535,7 +2689,6 @@
       </div>
     </div>
   </section>
-
   <!-- MOTION SHOWCASE -->
   <section class="pm" id="motion" aria-labelledby="pmTitle">
     <div class="pm-bg" aria-hidden="true">
