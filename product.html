@@ -515,354 +515,162 @@
       }
     }
 
-    /* =====================================================
-       FEATURED: image box with arrows (left) + details (right)
-       Scroll changes image and content together
-       ===================================================== */
-    .fs {
-      padding: 0;
-      height: 400vh;
-      background: var(--paper)
-    }
-
-    .fs-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      height: 100svh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      background:
-        radial-gradient(640px 480px at 96% 0%, rgba(217, 176, 106, .16), transparent 70%),
-        radial-gradient(520px 380px at 0% 100%, rgba(12, 31, 54, .05), transparent 70%)
-    }
-
-    .fs-wrap {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 5vw, 72px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(32px, 6vw, 96px);
-      align-items: center
-    }
-
-    /* Image box */
-    .fs-media {
+    /* ---------- FEATURED: 3D panorama carousel (cf-) ---------- */
+    .cf {
+      --cf-tint: rgba(11, 32, 58, .68);          /* beech wale card ka rang */
+      --cf-w: clamp(280px, 26vw, 500px);         /* card ka size */
       position: relative;
-      height: min(70vh, 620px);
-      background: linear-gradient(160deg, #FBFCFD 0%, #DDE6ED 100%);
-      border: 1px solid rgba(12, 31, 54, .08);
-      box-shadow: 0 40px 80px -50px rgba(11, 32, 58, .45);
-      overflow: hidden
+      z-index: 1;
+      padding: clamp(48px, 6vw, 80px) 0;
+      background: #fdfcfa;
+      overflow: hidden;
     }
 
-    .fs-slides {
-      position: absolute;
-      inset: 0
-    }
+    .cf-head { text-align: center; padding: 0 20px; }
+    .cf-head .eyebrow { justify-content: center; margin-bottom: 10px; }
+    .cf-head .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .cf-h2 { font-size: clamp(34px, 4.4vw, 58px); color: var(--navy); }
+    .cf-h2 em { font-style: italic; color: var(--brass); }
 
-    .fs-slide {
-      position: absolute;
-      inset: 0;
-      margin: 0;
-      opacity: 0;
-      --dir: 1;
-      transform: translate3d(calc(var(--dir) * 64px), 0, 0) scale(.97);
-      transition: opacity .8s var(--ease), transform 1.1s var(--ease)
+    .cf-stage {
+      position: relative;
+      height: calc(var(--cf-w) * 1.5);
+      margin-top: 8px;
+      perspective: calc(var(--cf-w) * 2.07);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
     }
+    .cf-stage.drag { cursor: grabbing; }
 
-    .fs-slide.is-on {
-      opacity: 1;
-      transform: none
-    }
-
-    .fs-pic {
-      position: absolute;
-      inset: 0
-    }
-
-    .fs-pic img {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      width: 84%;
-      height: 70%;
-      transform: translate(-50%, -50%);
-      object-fit: contain;
-      filter: drop-shadow(0 26px 26px rgba(12, 31, 54, .28))
-    }
-
-    .fs-fallback {
+    .cf-slide {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 44%;
-      height: 44%;
+      width: var(--cf-w);
+      height: var(--cf-w);
+      margin: calc(var(--cf-w) / -2) 0 0 calc(var(--cf-w) / -2);
+      overflow: hidden;
+      background: linear-gradient(170deg, #fbfcfd 0%, #dde4ea 100%);
+      cursor: pointer;
+      backface-visibility: hidden;
+      transition: transform 1s cubic-bezier(.65, 0, .25, 1), opacity .7s ease;
+    }
+    .cf-slide.is-on { cursor: grab; }
+
+    .cf-pic { position: absolute; inset: 0; }
+    .cf-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 7%;
+      pointer-events: none;
+      transition: transform 1.4s var(--ease);
+    }
+    .cf-slide.is-on img { transform: translateY(-17%) scale(.9); }
+
+    .cf-fb {
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      width: 56%;
+      height: 46%;
       transform: translate(-50%, -50%);
       color: var(--brass);
-      opacity: 0;
       fill: none;
       stroke: currentColor;
       stroke-width: 3;
       stroke-linecap: round;
-      stroke-linejoin: round
+      stroke-linejoin: round;
+      opacity: 0;
     }
+    .cf-slide.no-img .cf-fb { opacity: 1; }
 
-    .no-img .fs-fallback {
-      opacity: 1
-    }
-
-    .fs-arrow {
+    /* rang ki parat upar se neeche aati hai */
+    .cf-shade {
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #fff;
-      border: 1px solid var(--line);
-      color: var(--navy);
-      font-size: 20px;
+      inset: 0;
+      background: var(--cf-tint);
+      transform: translateY(-101%);
+      transition: transform .7s cubic-bezier(.65, 0, .25, 1);
+    }
+    .cf-slide.is-on .cf-shade { transform: none; transition: transform .8s cubic-bezier(.65, 0, .25, 1) .5s; }
+
+    .cf-info {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 0 clamp(18px, 2vw, 32px) clamp(20px, 2vw, 30px);
+      color: #fff;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(26px);
+      transition: opacity .3s, transform .5s var(--ease), visibility 0s .3s;
+    }
+    .cf-slide.is-on .cf-info {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity .6s ease .95s, transform .8s var(--ease) .95s, visibility 0s .95s;
+    }
+
+    .cf-cat { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--brass-2); }
+    .cf-title { margin-top: 6px; font-weight: 400; font-size: clamp(24px, 2.2vw, 34px); color: #fff; }
+    .cf-desc { margin-top: 8px; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, .88); }
+    .cf-cta { display: inline-flex; gap: 8px; margin-top: 14px; font-size: 14px; font-weight: 600; color: #fff; }
+    .cf-cta span { transition: transform .3s var(--ease); }
+    .cf-cta:hover span { transform: translate(3px, -3px); }
+
+    .cf-dots { display: flex; justify-content: center; gap: 4px; }
+    .cf-dot {
+      width: 24px;
+      height: 24px;
       display: grid;
       place-items: center;
-      z-index: 4;
-      box-shadow: 0 14px 30px -18px rgba(12, 31, 54, .5);
-      transition: background .3s, color .3s, border-color .3s
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: none;
+      cursor: pointer;
+      transition: border-color .3s;
+    }
+    .cf-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(184, 134, 58, .35); transition: background .3s; }
+    .cf-dot.is-on { border-color: var(--brass); }
+    .cf-dot.is-on::before { background: var(--brass); }
+
+    @media (max-width: 700px) {
+      .cf { --cf-w: min(74vw, 360px); }
+      .cf-desc { font-size: 12.5px; }
     }
 
-    .fs-arrow:hover {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy)
-    }
-
-    .fs-arrow--l {
-      left: 16px
-    }
-
-    .fs-arrow--r {
-      right: 16px
-    }
-
-    .fs-cap {
+    /* ---------- FEATURED: click par poori photo ---------- */
+    .cf-slide, .cf-slide.is-on { cursor: zoom-in; }
+    .cf-view {
       position: absolute;
-      left: 16px;
-      bottom: 16px;
-      z-index: 4;
-      padding: 9px 16px;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      padding: 8px 14px;
+      border: 0;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .94);
+      background: #fff;
       color: var(--navy);
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 10px 24px -14px rgba(12, 31, 54, .4)
-    }
-
-    .fs-dots {
-      position: absolute;
-      right: 18px;
-      bottom: 24px;
-      z-index: 4;
-      display: flex;
-      gap: 8px
-    }
-
-    .fs-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 4px;
-      background: rgba(12, 31, 54, .25);
-      transition: width .4s var(--ease), background .4s
-    }
-
-    .fs-dot.is-on {
-      width: 24px;
-      background: var(--brass)
-    }
-
-    /* Copy side */
-    .fs-copy {
-      position: relative
-    }
-
-    .fs-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px
-    }
-
-    .fs-head .eyebrow {
-      margin-bottom: 0
-    }
-
-    .fs-count {
-      font-family: var(--serif);
-      font-size: 17px;
-      color: var(--brass)
-    }
-
-    .fs-h2 {
-      margin: 22px 0 28px;
-      font-size: clamp(34px, 4vw, 54px)
-    }
-
-    .fs-h2 em {
-      font-style: italic;
-      color: var(--brass)
-    }
-
-    .fs-stack {
-      display: grid
-    }
-
-    .fs-text {
-      grid-area: 1 / 1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: zoom-in;
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .8s var(--ease), transform .9s var(--ease);
-      pointer-events: none
+      visibility: hidden;
+      transition: opacity .3s, visibility .3s, background .3s;
     }
-
-    .fs-text.is-on {
-      opacity: 1;
-      transform: none;
-      pointer-events: auto
-    }
-
-    .fs-cat {
-      font-size: 13px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--brass)
-    }
-
-    .fs-title {
-      margin-top: 10px;
-      font-size: clamp(40px, 4.6vw, 66px);
-      line-height: 1;
-      color: var(--navy)
-    }
-
-    .fs-title em {
-      font-style: italic;
-      color: var(--brass)
-    }
-
-    .fs-desc {
-      margin-top: 16px;
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--slate);
-      max-width: 46ch
-    }
-
-    .fs-list {
-      list-style: none;
-      margin-top: 22px;
-      border-top: 1px solid var(--line)
-    }
-
-    .fs-list li {
-      padding: 14px 0;
-      font-size: 15.5px;
-      font-weight: 500;
-      color: var(--navy);
-      border-bottom: 1px solid var(--brass-2)
-    }
-
-    .fs-ideal {
-      margin-top: 22px;
-      font-family: var(--serif);
-      font-size: clamp(22px, 2vw, 28px);
-      line-height: 1.2;
-      color: var(--navy)
-    }
-
-    .fs-ideal span {
-      display: block;
-      font-family: var(--sans);
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--brass);
-      margin-bottom: 6px
-    }
-
-    .fs-cta {
-      margin-top: 24px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 26px;
-      background: var(--navy);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 500;
-      transition: background .3s, transform .3s var(--ease)
-    }
-
-    .fs-cta:hover {
-      background: var(--brass);
-      transform: translateY(-2px)
-    }
-
-    @media (max-width: 900px) {
-      .fs {
-        height: 300vh
-      }
-
-      .fs-wrap {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        align-content: center;
-        padding-top: 84px;
-        padding-bottom: 18px
-      }
-
-      .fs-media {
-        height: clamp(200px, 32svh, 300px)
-      }
-
-      .fs-arrow {
-        width: 40px;
-        height: 40px;
-        font-size: 17px
-      }
-
-      .fs-h2,
-      .fs-list {
-        display: none
-      }
-
-      .fs-head {
-        margin-bottom: 4px
-      }
-
-      .fs-title {
-        font-size: clamp(28px, 7vw, 38px)
-      }
-
-      .fs-desc {
-        font-size: 14px;
-        line-height: 1.55;
-        margin-top: 10px
-      }
-
-      .fs-ideal {
-        margin-top: 12px;
-        font-size: 18px
-      }
-
-      .fs-cta {
-        padding: 12px 18px;
-        font-size: 13px;
-        margin-top: 14px
-      }
-    }
+    .cf-slide.is-on .cf-view { opacity: 1; visibility: visible; }
+    .cf-view:hover { background: var(--brass-2); }
+    .lightbox { z-index: 4000; }
+    .lightbox .lb-frame { width: min(860px, 92vw, 96vh); background: #fff; }
 
     /* ---------- RANGE: horizontal story panels ---------- */
     #range {
@@ -950,7 +758,6 @@
       height: 100%;
       max-height: 620px
     }
-
 
     .st-media img {
       position: absolute;
@@ -1096,166 +903,168 @@
       opacity: 1
     }
 
-
     /* ---------- RANGE MEDIA: animated image card ---------- */
-.st-media {
-  position: relative;
-  height: 100%;
-  min-height: 280px;
-  max-height: 520px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: linear-gradient(160deg, #EEF2F5 0%, #D6DFE8 100%);
-  box-shadow: 0 40px 70px -40px rgba(11, 32, 58, .55);
-  opacity: 0;
-  transform: translateX(-28px) scale(.97);
-  transition: opacity 1s var(--ease), transform 1s var(--ease);
-}
+    .st-media {
+      position: relative;
+      height: 100%;
+      min-height: 280px;
+      max-height: 520px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #EEF2F5 0%, #D6DFE8 100%);
+      box-shadow: 0 40px 70px -40px rgba(11, 32, 58, .55);
+      opacity: 0;
+      transform: translateX(-28px) scale(.97);
+      transition: opacity 1s var(--ease), transform 1s var(--ease);
+    }
 
-.st-dark .st-media {
-  background: linear-gradient(160deg, #1B4059 0%, #0F2A40 100%);
-  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .7);
-}
+    .st-dark .st-media {
+      background: linear-gradient(160deg, #1B4059 0%, #0F2A40 100%);
+      box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .7);
+    }
 
-.st-panel.in .st-media {
-  opacity: 1;
-  transform: none;
-}
+    .st-panel.in .st-media {
+      opacity: 1;
+      transform: none;
+    }
 
-/* photo: starts zoomed in, settles out, slow hover push */
-.st-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  transform: scale(1.14);
-  transition: transform 1.8s var(--ease), filter .8s var(--ease);
-}
+    /* photo: starts zoomed in, settles out, slow hover push */
+    .st-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.14);
+      transition: transform 1.8s var(--ease), filter .8s var(--ease);
+    }
 
-.st-panel.in .st-media img {
-  transform: scale(1);
-}
+    .st-panel.in .st-media img {
+      transform: scale(1);
+    }
 
-.st-media:hover img {
-  transform: scale(1.05);
-  filter: saturate(1.08);
-}
+    .st-media:hover img {
+      transform: scale(1.05);
+      filter: saturate(1.08);
+    }
 
-/* light sheen that sweeps once across the photo */
-.st-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .38) 50%, transparent 65%);
-  transform: translateX(-120%);
-}
+    /* light sheen that sweeps once across the photo */
+    .st-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .38) 50%, transparent 65%);
+      transform: translateX(-120%);
+    }
 
-.st-panel.in .st-media::after {
-  animation: st-sheen 1.8s var(--ease) .5s 1 forwards;
-}
+    .st-panel.in .st-media::after {
+      animation: st-sheen 1.8s var(--ease) .5s 1 forwards;
+    }
 
-@keyframes st-sheen {
-  to { transform: translateX(120%); }
-}
+    @keyframes st-sheen {
+      to {
+        transform: translateX(120%);
+      }
+    }
 
-/* gold inner frame that tightens on hover */
-.st-frame {
-  position: absolute;
-  inset: 12px;
-  z-index: 3;
-  border: 1px solid rgba(217, 176, 106, .75);
-  border-radius: 10px;
-  pointer-events: none;
-  transition: inset .6s var(--ease), border-color .6s var(--ease);
-}
+    /* gold inner frame that tightens on hover */
+    .st-frame {
+      position: absolute;
+      inset: 12px;
+      z-index: 3;
+      border: 1px solid rgba(217, 176, 106, .75);
+      border-radius: 10px;
+      pointer-events: none;
+      transition: inset .6s var(--ease), border-color .6s var(--ease);
+    }
 
-.st-media:hover .st-frame {
-  inset: 20px;
-  border-color: var(--brass-2);
-}
+    .st-media:hover .st-frame {
+      inset: 20px;
+      border-color: var(--brass-2);
+    }
 
-/* label chip */
-.st-tag {
-  position: absolute;
-  left: 22px;
-  bottom: 22px;
-  z-index: 4;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .95);
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  box-shadow: 0 10px 24px -14px rgba(11, 32, 58, .5);
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
-}
+    /* label chip */
+    .st-tag {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      z-index: 4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .95);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      box-shadow: 0 10px 24px -14px rgba(11, 32, 58, .5);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+    }
 
-.st-panel.in .st-tag {
-  opacity: 1;
-  transform: none;
-  transition-delay: .9s;
-}
+    .st-panel.in .st-tag {
+      opacity: 1;
+      transform: none;
+      transition-delay: .9s;
+    }
 
-/* fallback: shown only when the photo file is missing */
-.st-fallback {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  color: var(--brass);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(217, 176, 106, .18), transparent 62%),
-    linear-gradient(160deg, #EEF2F5 0%, #D6DFE8 100%);
-}
+    /* fallback: shown only when the photo file is missing */
+    .st-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: var(--brass);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(217, 176, 106, .18), transparent 62%),
+        linear-gradient(160deg, #EEF2F5 0%, #D6DFE8 100%);
+    }
 
-.st-dark .st-fallback {
-  color: var(--brass-2);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(217, 176, 106, .16), transparent 62%),
-    linear-gradient(160deg, #1B4059 0%, #0F2A40 100%);
-}
+    .st-dark .st-fallback {
+      color: var(--brass-2);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(217, 176, 106, .16), transparent 62%),
+        linear-gradient(160deg, #1B4059 0%, #0F2A40 100%);
+    }
 
-.st-media.no-img .st-fallback {
-  display: flex;
-}
+    .st-media.no-img .st-fallback {
+      display: flex;
+    }
 
-.st-fallback svg {
-  width: 52%;
-  max-width: 220px;
-  height: auto;
-  color: inherit;
-  animation: pmFloat 6s ease-in-out infinite;
-}
+    .st-fallback svg {
+      width: 52%;
+      max-width: 220px;
+      height: auto;
+      color: inherit;
+      animation: pmFloat 6s ease-in-out infinite;
+    }
 
-.st-fallback span {
-  font-size: 11px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--slate);
-}
+    .st-fallback span {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
 
-.st-dark .st-fallback span {
-  color: rgba(255, 255, 255, .7);
-}
+    .st-dark .st-fallback span {
+      color: rgba(255, 255, 255, .7);
+    }
 
-@media (max-width: 760px) {
-  .st-media {
-    min-height: 220px;
-    max-height: 300px;
-  }
-}
+    @media (max-width: 760px) {
+      .st-media {
+        min-height: 220px;
+        max-height: 300px;
+      }
+    }
+
     @media (max-width:760px) {
       .st-card-layout {
         grid-template-columns: 1fr;
@@ -1813,7 +1622,6 @@
       flex: none;
       border-radius: 50%;
       border: 1px solid rgba(217, 176, 106, .45);
-      color: #fff;
       font-size: 18px;
       line-height: 1;
       display: grid;
@@ -2138,23 +1946,12 @@
         width: 100%
       }
 
-      /* Featured: pin band, arrows se change hota rahega */
-      .fs {
-        height: auto
-      }
-
-      .fs-sticky {
-        position: relative;
-        height: auto;
-        padding: 90px 0
-      }
-
-      .fs-slide {
-        transition: none
-      }
-
-      .fs-text {
-        transition: none
+      .cf-slide,
+      .cf-slide img,
+      .cf-info,
+      .cf-shade,
+      .cf-dot {
+        transition: none !important;
       }
     }
 
@@ -2372,6 +2169,28 @@
       clip-path: none;
       filter: none
     }
+
+
+    /* ===== Featured section: animated dots ===== */
+.cf{isolation:isolate;background:#fdfcfa}
+.cf::before,.cf::after{
+  content:"";position:absolute;inset:0;width:auto;height:auto;z-index:-1;pointer-events:none;transform:none;
+}
+/* halke navy dots jo dheere chalte hain */
+.cf::before{
+  background:radial-gradient(circle,rgba(11,32,58,.13) 1.5px,transparent 2.1px) 0 0/28px 28px;
+  animation:cfDotMove 4s linear infinite;
+}
+/* golden dots ki lehar jo ek side se dusri side jaati hai */
+.cf::after{
+  background:radial-gradient(circle,rgba(184,134,58,.6) 2.4px,transparent 3px) 0 0/28px 28px;
+  -webkit-mask:linear-gradient(105deg,transparent 35%,#000 50%,transparent 65%) 0 0/300% 100%;
+  mask:linear-gradient(105deg,transparent 35%,#000 50%,transparent 65%) 0 0/300% 100%;
+  animation:cfDotMove 4s linear infinite,cfDotWave 6s linear infinite;
+}
+@keyframes cfDotMove{to{background-position:28px 28px}}
+@keyframes cfDotWave{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@media (prefers-reduced-motion:reduce){.cf::before,.cf::after{animation:none}.cf::after{display:none}}
   </style>
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -2525,31 +2344,76 @@
       }());
   </script>
 
-  <!-- FEATURED: image box with arrows (left), details (right) -->
-  <section class="fs" id="featured" aria-label="Featured products">
-    <div class="fs-sticky">
-      <div class="fs-wrap">
+<!-- PRODUCT SPOTLIGHT: left image, right content -->
+<style>
+  .pi { background: #F8F6F1; }
+  .pi-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: clamp(32px,6vw,88px); align-items: center; }
+  .pi-media { position: relative; aspect-ratio: 5/4; }
+  .pi-media::before { content: ""; position: absolute; inset: 22px -18px -18px 22px; border: 1px solid var(--brass); }
+  .pi-photo { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(160deg,#fff,#dde4ea); box-shadow: 0 40px 70px -40px rgba(11,32,58,.55); }
+  .pi-photo img { width: 100%; height: 100%; object-fit: contain; padding: 6%; }
+  .pi h2 { color: var(--navy); }
+  .pi-desc { margin-top: 18px; max-width: 46ch; color: var(--slate); font-size: 19px; line-height: 1.7; }
+  .pi-desc + .pi-desc { margin-top: 12px; }
+  .pi-list { list-style: none; margin: 26px 0 32px; border-bottom: 1px solid var(--line); }
+  .pi-list li { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 17px; }
+  .pi-list b { font-weight: 600; }
 
-        <div class="fs-media" id="fsMedia">
-          <div class="fs-slides" id="fsSlides"></div>
-          <button type="button" class="fs-arrow fs-arrow--l" id="fsPrev" aria-label="Previous product">&#8592;</button>
-          <button type="button" class="fs-arrow fs-arrow--r" id="fsNext" aria-label="Next product">&#8594;</button>
-          <div class="fs-cap" id="fsCapName">Electric ICU bed</div>
-          <div class="fs-dots" id="fsDots"></div>
-        </div>
+  .js .pi .pi-media.rv.in { clip-path: none; }
+  .js .pi-media::before { opacity: 0; transform: translate(-22px,-22px); transition: .9s var(--ease) .8s; }
+  .js .pi-photo { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s var(--ease); }
+  .js .pi-photo img { transform: scale(1.25); transition: transform 1.8s var(--ease); }
+  .js .pi-media.in::before { opacity: 1; transform: none; }
+  .js .pi-media.in .pi-photo { clip-path: inset(0); }
+  .js .pi-media.in img { transform: none; }
 
-        <div class="fs-copy">
-          <div class="fs-head">
-            <p class="eyebrow">Featured products</p>
-            <span class="fs-count" id="fsCount">01 / 04</span>
-          </div>
-          <h2 class="fs-h2">Built for <em>every</em> ward</h2>
-          <div class="fs-stack" id="fsStack"></div>
-        </div>
+  @media (max-width:860px) { .pi-grid { grid-template-columns: 1fr; } .pi-list li { grid-template-columns: 1fr; gap: 2px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .js .pi-photo { clip-path: none; }
+    .js .pi-photo img, .js .pi-media::before { transform: none; opacity: 1; }
+  }
+</style>
 
+<section class="pi" id="spotlight" aria-labelledby="piTitle">
+  <div class="wrap pi-grid">
+    <figure class="pi-media rv">
+      <div class="pi-photo">
+        <img src="images/Electric ICU bed.png" alt="Electric ICU bed">
+      </div>
+    </figure>
+
+    <div>
+      <h2 id="piTitle" class="rv rv-right">Electric ICU bed</h2>
+      <p class="pi-desc rv rv-right" style="--d:.12s">A multi-position electric bed for intensive care, with powered height and backrest adjustment.</p>
+      <p class="pi-desc rv rv-right" style="--d:.18s">It helps nurses and doctors change the patient's position without strain, and keeps the bed at a comfortable working height during checks, feeding and treatment. We match the model and finish to your ICU layout, then supply and install it with the rest of your project.</p>
+      <ul class="pi-list">
+        <li class="rv rv-right" style="--d:.24s"><b>Adjustment</b><span>Powered height and backrest</span></li>
+        <li class="rv rv-right" style="--d:.34s"><b>Used in</b><span>ICU and critical care</span></li>
+        <li class="rv rv-right" style="--d:.39s"><b>Patient care</b><span>Raised backrest for feeding, reading and examination</span></li>
+        <li class="rv rv-right" style="--d:.41s"><b>Staff support</b><span>Working height can be set to reduce bending</span></li>
+        <li class="rv rv-right" style="--d:.42s"><b>Supply</b><span>Delivery, placement and installation with your project</span></li>
+        <li class="rv rv-right" style="--d:.43s"><b>Size</b><span>[To be confirmed]</span></li>
+        <li class="rv rv-right" style="--d:.43s"><b>Side rails and castors</b><span>[To be confirmed]</span></li>
+        <li class="rv rv-right" style="--d:.44s"><b>Load capacity</b><span>[To be confirmed]</span></li>
+        <li class="rv rv-right" style="--d:.54s"><b>Warranty</b><span>[To be confirmed]</span></li>
+      </ul>
+      <div class="rv rv-right" style="--d:.64s">
+        <a class="btn" href="contact.html#enquiry"><span>Request a quotation</span><span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+<!-- FEATURED: 3D carousel -->
+<section class="cf" id="featured" aria-label="Featured products">
+  <div class="cf-head">
+    <p class="eyebrow">Featured products</p>
+    <h2 class="cf-h2">Built for <em>every</em> ward</h2>
+  </div>
+
+  <div class="cf-stage" id="cfStage" tabindex="0" aria-label="Product carousel. Drag or use the arrow keys."></div>
+
+  <div class="cf-dots" id="cfDots"></div>
+</section>
 
   <!-- RANGE: horizontal story -->
   <section id="range" aria-label="Product range">
@@ -2568,7 +2432,9 @@
                 onerror="this.closest('.st-media').classList.add('no-img')">
               <span class="st-frame" aria-hidden="true"></span>
               <div class="st-fallback" aria-hidden="true">
-                <svg viewBox="0 0 200 140"><use href="#i-bed"/></svg>
+                <svg viewBox="0 0 200 140">
+                  <use href="#i-bed" />
+                </svg>
                 <span>Image coming soon</span>
               </div>
               <span class="st-tag">Hospital beds</span>
@@ -2600,7 +2466,9 @@
                 onerror="this.closest('.st-media').classList.add('no-img')">
               <span class="st-frame" aria-hidden="true"></span>
               <div class="st-fallback" aria-hidden="true">
-                <svg viewBox="0 0 200 140"><use href="#i-locker"/></svg>
+                <svg viewBox="0 0 200 140">
+                  <use href="#i-locker" />
+                </svg>
                 <span>Image coming soon</span>
               </div>
               <span class="st-tag">Ward furniture</span>
@@ -2632,7 +2500,9 @@
                 onerror="this.closest('.st-media').classList.add('no-img')">
               <span class="st-frame" aria-hidden="true"></span>
               <div class="st-fallback" aria-hidden="true">
-                <svg viewBox="0 0 200 140"><use href="#i-trolley"/></svg>
+                <svg viewBox="0 0 200 140">
+                  <use href="#i-trolley" />
+                </svg>
                 <span>Image coming soon</span>
               </div>
               <span class="st-tag">Mobility</span>
@@ -2662,7 +2532,9 @@
                 onerror="this.closest('.st-media').classList.add('no-img')">
               <span class="st-frame" aria-hidden="true"></span>
               <div class="st-fallback" aria-hidden="true">
-                <svg viewBox="0 0 200 140"><use href="#i-couch"/></svg>
+                <svg viewBox="0 0 200 140">
+                  <use href="#i-couch" />
+                </svg>
                 <span>Image coming soon</span>
               </div>
               <span class="st-tag">Clinical support</span>
@@ -2736,7 +2608,7 @@
           <h3 id="pmName">Hospital bed</h3>
           <p class="pm-desc" id="pmDesc"></p>
           <ol class="pm-steps" id="pmSteps"></ol>
-          <a class="pm-cta" href="contact.html#enquiry">Enquire about this <span aria-hidden="true">&rarr;</span></a>
+          <a class="pm-cta" href="contact.html#enquiry">Enquire about this <span aria-hidden="true">&#8599;</span></a>
         </aside>
       </div>
 
@@ -2964,7 +2836,7 @@
       function closeLb() {
         lb.classList.remove('open');
         lb.setAttribute('aria-hidden', 'true');
-        if (lastFocus) lastFocus.focus();
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
       }
       range.addEventListener('click', function (e) {
         var b = e.target.closest('[data-i]');
@@ -2992,147 +2864,151 @@
   </script>
 
   <!-- FEATURED SCRIPT: image + content scroll ke saath change, arrows bhi kaam karte hain -->
-  <script>
-    (function () {
-      var sec = document.getElementById('featured');
-      if (!sec) return;
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<!-- FEATURED SCRIPT: 3D carousel -->
+<script>
+  (function () {
+    var root = document.getElementById('featured');
+    if (!root) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* Products: image path aur details yahan badlo */
-      var FX = [
-        {
-          name: 'Electric ICU bed', icon: 'bed', cat: 'Critical care',
-          desc: 'Multi-position electric bed for intensive care, with powered height and backrest adjustment.',
-          points: ['Powered height and backrest adjustment', 'Knee-rest for patient comfort', 'Smooth-rolling castors for ICU movement'],
-          ideal: 'ICUs and high-dependency wards',
-          img: 'images/Electric ICU bed.png'
-        },
-        {
-          name: 'Patient trolley', icon: 'trolley', cat: 'Transfer',
-          desc: 'Stretcher trolley with side rails for moving patients between departments.',
-          points: ['Side rails for secure transfer', 'Lockable castors for stable positioning', 'Built for frequent movement between departments'],
-          ideal: 'Transfers between wards, theatres and imaging',
-          img: 'images/Patient trolley.png'
-        },
-        {
-          name: 'Examination couch', icon: 'couch', cat: 'Clinic',
-          desc: 'Firm, easy-clean couch with adjustable headrest for consultation and examination rooms.',
-          points: ['Adjustable height and headrest', 'Firm, easy-clean upholstery', 'Stable base for routine examination'],
-          ideal: 'Consultation and examination rooms',
-          img: 'images/Examination couch.png'
-        },
-        {
-          name: 'Bedside locker', icon: 'locker', cat: 'Ward',
-          desc: 'Storage for personal belongings, within easy reach of the patient.',
-          points: ['Drawer and cabinet storage', 'Mobile with lockable castors', 'Easy-clean surfaces'],
-          ideal: 'Patient bays and private rooms',
-          img: 'images/Bedside locker.png'
-        }
-      ];
+    var D = [
+      { n: 'Electric ICU bed', cat: 'Critical care', d: 'Multi-position electric bed with powered height and backrest adjustment.', img: 'images/Electric ICU bed.png', icon: 'bed' },
+      { n: 'Patient trolley', cat: 'Transfer', d: 'Stretcher trolley with side rails for moving patients between departments.', img: 'images/Patient trolley.png', icon: 'trolley' },
+      { n: 'Examination couch', cat: 'Clinic', d: 'Firm, easy-clean couch with adjustable headrest for examination rooms.', img: 'images/Examination couch.png', icon: 'couch' },
+      { n: 'Bedside locker', cat: 'Ward', d: 'Storage for personal belongings, within easy reach of the patient.', img: 'images/Bedside locker.png', icon: 'locker' },
+      { n: 'Overbed table', cat: 'Ward', d: 'Height-adjustable table for meals, reading and bedside work.', img: 'assets/products/overbed-table.jpg', icon: 'table' },
+      { n: 'Attendant recliner', cat: 'Ward', d: 'Comfortable seating for attendants who stay with the patient overnight.', img: 'assets/products/visitor-recliner.jpg', icon: 'recliner' }
+    ];
 
-      var N = FX.length;
-      var active = -1, ticking = false;
-      var slidesEl = document.getElementById('fsSlides');
-      var stackEl = document.getElementById('fsStack');
-      var dotsEl = document.getElementById('fsDots');
-      var countEl = document.getElementById('fsCount');
-      var capEl = document.getElementById('fsCapName');
-      var prevBtn = document.getElementById('fsPrev');
-      var nextBtn = document.getElementById('fsNext');
+    var N = D.length, active = 0, timer = null, paused = false, inView = false, sx = null, dragged = false;
+    var stage = document.getElementById('cfStage');
+    var dotsEl = document.getElementById('cfDots');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
-      function pad(n) { return (n < 10 ? '0' : '') + n; }
+    stage.innerHTML = D.map(function (p, i) {
+      return '<figure class="cf-slide" data-i="' + i + '">'
+        + '<div class="cf-pic"><img src="' + p.img + '" alt="" loading="lazy" '
+        + 'onerror="this.closest(\'.cf-slide\').classList.add(\'no-img\');this.remove()">'
+        + '<svg class="cf-fb" viewBox="0 0 200 140" aria-hidden="true"><use href="#i-' + p.icon + '"/></svg></div>'
+        + '<span class="cf-shade"></span>'
+        + '<button type="button" class="cf-view" tabindex="-1">View photo &#10530;</button>'
+        + '<figcaption class="cf-info">'
+        + '<p class="cf-cat">' + p.cat + '</p>'
+        + '<h3 class="cf-title">' + p.n + '</h3>'
+        + '<p class="cf-desc">' + p.d + '</p>'
+        + '<a class="cf-cta" href="contact.html#enquiry">Enquire about this <span aria-hidden="true">&#8599;</span></a>'
+        + '</figcaption></figure>';
+    }).join('');
 
-      function titleHTML(name) {
-        var words = name.split(' ');
-        var last = words.pop();
-        return (words.length ? words.join(' ') + ' ' : '') + '<em>' + last + '</em>';
-      }
+    D.forEach(function (p, i) {
+      dotsEl.insertAdjacentHTML('beforeend',
+        '<button type="button" class="cf-dot" data-i="' + i + '" aria-label="Show ' + p.n + '"></button>');
+    });
 
-      FX.forEach(function (p, i) {
-        slidesEl.insertAdjacentHTML('beforeend',
-          '<figure class="fs-slide" aria-hidden="true"><div class="fs-pic">'
-          + '<img src="' + p.img + '" alt="" loading="lazy" onerror="this.closest(\'.fs-slide\').classList.add(\'no-img\');this.remove()">'
-          + '<svg class="fs-fallback" viewBox="0 0 200 140" aria-hidden="true"><use href="#i-' + p.icon + '"/></svg>'
-          + '</div></figure>');
+    var slides = Array.prototype.slice.call(stage.children);
+    var dots = Array.prototype.slice.call(dotsEl.children);
 
-        dotsEl.insertAdjacentHTML('beforeend',
-          '<button type="button" class="fs-dot" data-i="' + i + '" aria-label="Show ' + p.name + '"></button>');
-
-        var pts = p.points.map(function (t) { return '<li>' + t + '</li>'; }).join('');
-        stackEl.insertAdjacentHTML('beforeend',
-          '<article class="fs-text" aria-hidden="true">'
-          + '<p class="fs-cat">' + p.cat + '</p>'
-          + '<h3 class="fs-title">' + titleHTML(p.name) + '</h3>'
-          + '<p class="fs-desc">' + p.desc + '</p>'
-          + '<ul class="fs-list">' + pts + '</ul>'
-          + '<p class="fs-ideal"><span>Ideal for</span>' + p.ideal + '</p>'
-          + '<a class="fs-cta" href="contact.html#enquiry">Enquire about this product <span aria-hidden="true">&rarr;</span></a>'
-          + '</article>');
+    function layout() {
+      var w = slides[0].offsetWidth;
+      var mob = window.innerWidth <= 700;
+      var angle = 40, rad = angle * Math.PI / 180;
+      var gap = mob ? 14 : Math.min(window.innerWidth * .067, w * .27);
+      var x = w / 2 + gap + w * Math.cos(rad) / 2;   /* side card ka center */
+      var z = w * Math.sin(rad) / 2;                  /* bahar wala kinara paas */
+      slides.forEach(function (el, i) {
+        var d = i - active;
+        if (d > N / 2) d -= N;
+        if (d <= -N / 2) d += N;
+        var a = Math.abs(d), side = d < 0 ? -1 : 1;
+        var tx = a === 0 ? 0 : side * (a === 1 ? x : x + w);
+        var tz = a === 0 ? 0 : z;
+        el.style.transform = 'translate3d(' + tx + 'px, 0, ' + tz + 'px) rotateY(' + (a ? -side * angle : 0) + 'deg)';
+        el.style.opacity = a > 1 ? 0 : 1;
+        el.style.zIndex = 10 - a;
+        el.style.pointerEvents = a > 1 ? 'none' : 'auto';
+        el.classList.toggle('is-on', a === 0);
+        el.setAttribute('aria-hidden', String(a !== 0));
       });
+      dots.forEach(function (dt, k) { dt.classList.toggle('is-on', k === active); });
+    }
 
-      var slides = Array.prototype.slice.call(slidesEl.children);
-      var texts = Array.prototype.slice.call(stackEl.children);
-      var dots = Array.prototype.slice.call(dotsEl.children);
+    function goTo(i) {
+      active = ((i % N) + N) % N;
+      layout();
+      restart();
+    }
 
-      function setActive(i) {
-        i = ((i % N) + N) % N;
-        if (i === active) return;
-        active = i;
+    function restart() {
+      clearInterval(timer);
+      if (reduce) return;
+      timer = setInterval(function () { if (!paused && inView && !lb.classList.contains('open')) goTo(active + 1); }, 5500);
+    }
 
-        slides.forEach(function (s, k) {
-          s.style.setProperty('--dir', k > i ? 1 : -1);
-          s.classList.toggle('is-on', k === i);
-        });
-        texts.forEach(function (t, k) {
-          t.classList.toggle('is-on', k === i);
-          t.setAttribute('aria-hidden', String(k !== i));
-        });
-        dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    dots.forEach(function (dt) {
+      dt.addEventListener('click', function () { goTo(+dt.dataset.i); });
+    });
 
-        countEl.textContent = pad(i + 1) + ' / ' + pad(N);
-        capEl.textContent = FX[i].name;
-      }
+    /* page ke image viewer mein poori photo dikhao */
+    var lb = document.getElementById('lightbox');
+    function openImage(i) {
+      var p = D[i], frame = document.getElementById('lbFrame');
+      var img = document.createElement('img');
+      img.alt = p.n;
+      img.onerror = function () {
+        frame.innerHTML = '<svg class="ico" viewBox="0 0 200 140" aria-hidden="true"><use href="#i-' + p.icon + '"/></svg>';
+      };
+      img.src = p.img;
+      frame.innerHTML = '';
+      frame.appendChild(img);
+      document.getElementById('lbTitle').textContent = p.n;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.getElementById('lbClose').focus({ preventScroll: true });
+    }
 
-      /* Arrow / dot click: scroll ko us product tak le jao */
-      function goTo(i) {
-        i = ((i % N) + N) % N;
-        if (reduce) { setActive(i); return; }
-        var top = sec.getBoundingClientRect().top + window.scrollY;
-        var span = sec.offsetHeight - window.innerHeight;
-        window.scrollTo({ top: top + (i / (N - 1)) * span + 2, behavior: 'smooth' });
-      }
-
-      prevBtn.addEventListener('click', function () { goTo(active - 1); });
-      nextBtn.addEventListener('click', function () { goTo(active + 1); });
-      dots.forEach(function (d) {
-        d.addEventListener('click', function () { goTo(+d.dataset.i); });
+    slides.forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        if (dragged || e.target.closest('a')) return;   /* Enquire link apna kaam kare */
+        var i = +el.dataset.i;
+        if (i !== active) goTo(i);
+        openImage(i);
       });
+    });
 
-      /* Scroll ke hisaab se active product */
-      function update() {
-        var r = sec.getBoundingClientRect();
-        var span = sec.offsetHeight - window.innerHeight;
-        var p = Math.min(1, Math.max(0, -r.top / span));
-        setActive(Math.round(p * (N - 1)));
-        ticking = false;
-      }
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+      if (e.key === 'Enter' && e.target === stage) { e.preventDefault(); openImage(active); }
+    });
 
-      function requestUpdate() {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
-        }
-      }
+    /* mouse drag + mobile swipe */
+    stage.addEventListener('pointerdown', function (e) { sx = e.clientX; dragged = false; stage.classList.add('drag'); });
+    window.addEventListener('pointerup', function (e) {
+      stage.classList.remove('drag');
+      if (sx === null) return;
+      var dx = e.clientX - sx;
+      sx = null;
+      if (Math.abs(dx) > 50) { dragged = true; goTo(active + (dx < 0 ? 1 : -1)); }
+    });
+    window.addEventListener('pointercancel', function () { sx = null; stage.classList.remove('drag'); });
 
-      setActive(0);
+    /* mouse upar ho ya focus ho to ruk jao */
+    stage.addEventListener('mouseenter', function () { paused = true; });
+    stage.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function (e) { paused = e.target.matches(':focus-visible'); });
+    root.addEventListener('focusout', function () { paused = false; });
 
-      if (!reduce) {
-        window.addEventListener('scroll', requestUpdate, { passive: true });
-        window.addEventListener('resize', requestUpdate);
-        update();
-      }
-    })();
-  </script>
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: .4 }).observe(stage);
+    } else {
+      inView = true;
+    }
+    window.addEventListener('resize', layout);
+
+    layout();
+    restart();
+  })();
+</script>
 
   <!-- MOTION SHOWCASE SCRIPT -->
   <script>
