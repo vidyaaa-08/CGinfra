@@ -2985,47 +2985,142 @@
   </script>
 </section>
 
-  <!-- LEADERSHIP -->
-  <section class="leaders">
-    <div class="wrap">
-      <div class="lead-head">
-        <div>
-          <p class="eyebrow" data-reveal="left">Leadership</p>
-          <h2 data-reveal="left" style="--d:80ms">The people behind <em>the work</em></h2>
-        </div>
-        <p class="note" data-reveal="right">Names, roles and photographs to be provided by the company.</p>
+<section class="care" id="care">
+  <style>
+    .care{background:#F6F3EC;overflow:hidden;isolation:isolate}
+    .care::before{content:"";position:absolute;inset:-64px;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(11,32,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,32,58,.07) 1px,transparent 1px);background-size:64px 64px;animation:care-grid 12s linear infinite}
+    .care::after{content:"";position:absolute;inset:-15%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 22%,rgba(215,172,80,.38),transparent 26%),radial-gradient(circle at 84% 48%,rgba(98,140,200,.28),transparent 28%),radial-gradient(circle at 30% 84%,rgba(215,172,80,.3),transparent 24%);animation:care-glow 14s ease-in-out infinite alternate}
+    @keyframes care-grid{to{transform:translate(64px,64px)}}
+    @keyframes care-glow{from{transform:translate(-6%,-3%)}to{transform:translate(7%,5%) scale(1.12)}}
+    @media (prefers-reduced-motion:reduce){.care::before,.care::after{animation:none}}
+    .care-head{text-align:center;max-width:760px;margin:0 auto 48px}
+    .care-head p{margin-top:16px;color:var(--muted)}
+    .care-graph{position:relative;background:#fff;border-radius:28px;padding:32px 3% 24px;box-shadow:0 40px 70px -50px rgba(11,32,58,.45)}
+    .care-graph svg{display:block;width:100%;overflow:visible}
+    .care-line{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+    .care-dot{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .5s,transform .8s cubic-bezier(.16,1,.3,1)}
+    .care-dot.on{opacity:1;transform:none}
+    .care-axis{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--muted)}
+    .care-tag{position:absolute;padding:8px 16px;border-radius:30px;background:var(--navy);color:#fff;font-size:13px;animation:care-float 5s ease-in-out infinite}
+    .care-title{font:400 24px var(--serif)}
+    .care-key{display:flex;flex-wrap:wrap;gap:8px 28px;margin:8px 0 28px;font-size:14px;color:var(--muted)}
+    .care-key i{display:inline-block;width:28px;height:5px;margin-right:8px;vertical-align:middle;background:var(--gold)}
+    .care-key i.no{height:0;background:none;border-top:2px dashed #8494A8}
+    .care-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+    .care-steps li{padding:22px;background:#fff;border-radius:18px;border-top:4px solid #D5DCE5;transition:border-color .5s,translate .7s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+    .care-steps li.on{border-color:var(--gold);translate:0 -6px;box-shadow:0 24px 34px -26px rgba(11,32,58,.5)}
+    .care-steps small{color:var(--gold-deep);font-weight:600}
+    .care-steps h4{font:400 21px/1.25 var(--serif);margin:4px 0 8px}
+    .care-steps p{font-size:14px;color:var(--muted)}
+    @media (max-width:800px){.care-steps{grid-template-columns:1fr}}
+    .care-low{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center;margin-top:90px}
+    .care-low h3{font:300 clamp(30px,3.4vw,46px)/1.15 var(--serif);margin-bottom:16px}
+    .care-btn{display:inline-block;margin-top:24px;padding:14px 26px;border-radius:30px;background:var(--navy);color:#fff}
+    .deck{position:relative;height:300px}
+    .card3{position:absolute;inset:0;perspective:1000px;text-align:left;transition:transform .8s cubic-bezier(.16,1,.3,1);transform:translateY(calc(var(--i)*14px)) scale(calc(1 - var(--i)*.05)) rotate(calc(var(--i)*1.5deg))}
+    .card3>span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+    .card3.flip>span{transform:rotateY(180deg)}
+    .card3 b,.card3 em{position:absolute;inset:0;display:flex;align-items:center;padding:34px;border:2px solid var(--navy);border-radius:20px;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;font:400 clamp(20px,2.2vw,28px)/1.35 var(--serif)}
+    .card3 em{background:var(--navy);color:#fff;transform:rotateY(180deg);font:300 17px/1.6 var(--sans)}
+    @media (max-width:800px){.care-low{grid-template-columns:1fr}.care-graph{padding-top:24px}}
+  </style>
+  <div class="wrap">
+    <div class="care-head">
+      <h2>What happens <em>after handover?</em></h2>
+      <p>We make hospital beds, cabinets, trays and other ward furniture. It is used day and night, so regular care keeps it safe and working smoothly. [Sample text — confirm before launch]</p>
+    </div>
+    <div class="care-graph">
+      <h3 class="care-title">Furniture condition over one year</h3>
+      <p class="care-key"><span><i></i>With regular service: condition comes back up after each visit</span><span><i class="no"></i>Without service: condition keeps falling</span></p>
+      <svg viewBox="0 0 1000 300" role="img" aria-label="Illustration: with regular service, equipment condition recovers after each visit. Without it, condition keeps falling.">
+        <path d="M0 40C200 170 500 240 1000 275" fill="none" stroke="#8494A8" stroke-width="2" stroke-dasharray="4 8"/>
+        <path class="care-line" d="M0 40Q120 115 250 125L270 45Q380 115 500 120L520 45Q630 110 750 115L770 45Q880 90 1000 95"/>
+        <g class="care-dot"><circle cx="250" cy="125" r="13" fill="#0B203A"/></g>
+        <g class="care-dot"><circle cx="500" cy="120" r="13" fill="#0B203A"/></g>
+        <g class="care-dot"><circle cx="750" cy="115" r="13" fill="#0B203A"/></g>
+        <g class="care-bed" stroke="#0B203A" stroke-width="4" fill="#fff" stroke-linejoin="round">
+          <path d="M-30-48v34M-30-22h60v8h-60zM-24-32h18v10h-18zM30-32v18" /><circle cx="-20" cy="-9" r="4"/><circle cx="20" cy="-9" r="4"/>
+        </g>
+              </svg>
+      <div class="care-axis"><span>Handover</span><span>Month 3</span><span>Month 6</span><span>Month 9</span><span>Month 12</span></div>
+    </div>
+    <ol class="care-steps">
+      <li><small>Handover</small><h4>Everything is checked</h4><p>Beds, cabinets and trays are delivered and checked, and your staff are shown how to use them.</p></li>
+      <li><small>Month 3</small><h4>First service visit</h4><p>Bed castors, brakes and side rails are checked and tightened.</p></li>
+      <li><small>Month 6</small><h4>Cabinets and trays</h4><p>Drawers, hinges, locks, tray edges and surface finish are inspected.</p></li>
+      <li><small>Month 9</small><h4>Repairs and report</h4><p>Worn parts are replaced as agreed, and you get a record of what was checked and fixed.</p></li>
+    </ol>
+
+    <div class="care-low">
+      <div>
+        <h3>Questions hospitals ask</h3>
+        <p>Tap a card to see the answer. Tap again for the next question.</p>
+        <a class="care-btn" href="index.html#enquiry">Send an enquiry</a>
       </div>
-      <div class="lead-grid">
-        <div class="lead" data-reveal="tilt-left" style="--d:0ms">
-          <div class="slot zoomable" data-src="images/leader-md.jpg" role="button" tabindex="0"
-            aria-label="Open image: Photo pending, Managing Director">
-            <span class="ph-line">PHOTO PENDING</span>
-            <span class="role-hover">Leadership, strategy and client relations</span>
-          </div>
-          <h3>[Managing Director]</h3>
-          <p class="role">Leadership, strategy and client relations</p>
-        </div>
-        <div class="lead" data-reveal="scale" style="--d:120ms">
-          <div class="slot zoomable" data-src="images/aboutimg.png" role="button" tabindex="0"
-            aria-label="Open image: Photo pending, Technical Head">
-            <span class="ph-line">PHOTO PENDING</span>
-            <span class="role-hover">Engineering and project delivery</span>
-          </div>
-          <h3>[Technical Head]</h3>
-          <p class="role">Engineering and project delivery</p>
-        </div>
-        <div class="lead" data-reveal="tilt-right" style="--d:240ms">
-          <div class="slot zoomable" data-src="images/leader-ops.jpg" role="button" tabindex="0"
-            aria-label="Open image: Photo pending, Operations Head">
-            <span class="ph-line">PHOTO PENDING</span>
-            <span class="role-hover">Equipment supply and after-sales service</span>
-          </div>
-          <h3>[Operations Head]</h3>
-          <p class="role">Equipment supply and after-sales service</p>
-        </div>
+      <div class="deck">
+        <button type="button" class="card3"><span><b>How often should hospital furniture be serviced?</b><em>It depends on the item and how heavily it is used. The schedule is agreed for your hospital.</em></span></button>
+        <button type="button" class="card3"><span><b>What happens during a preventive visit?</b><em>Inspection, cleaning of key parts, function checks and a note of anything that needs repair.</em></span></button>
+        <button type="button" class="card3"><span><b>What if something breaks down?</b><em>Share the item details and the fault with our team. [Response process to be confirmed]</em></span></button>
       </div>
     </div>
-  </section>
+  </div>
+
+  <script>
+    (function () {
+      var sec = document.getElementById('care');
+      var graph = sec.querySelector('.care-graph'), line = sec.querySelector('.care-line');
+      var bed = sec.querySelector('.care-bed'), dots = sec.querySelectorAll('.care-dot');
+      var steps = sec.querySelectorAll('.care-steps li');
+      var len = line.getTotalLength(), now = 0, goal = 0, raf = 0, last = 0;
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      line.style.strokeDasharray = len + ' ' + len;
+      function paint() {
+        var pt = line.getPointAtLength(now * len);
+        line.style.strokeDashoffset = len * (1 - now);
+        bed.setAttribute('transform', 'translate(' + pt.x + ',' + pt.y + ')');
+        dots.forEach(function (d, i) { d.classList.toggle('on', pt.x >= (i + 1) * 250); });
+        steps.forEach(function (s, i) { s.classList.toggle('on', i === 0 || pt.x >= i * 250); });
+      }
+      function frame(t) {
+        var dt = Math.min(64, t - last); last = t;
+        now += (goal - now) * (1 - Math.exp(-dt / 220));
+        if (Math.abs(goal - now) < .001) now = goal;
+        paint();
+        raf = now === goal ? 0 : requestAnimationFrame(frame);
+      }
+      function update() {
+        var top = graph.getBoundingClientRect().top;
+        goal = still ? 1 : Math.min(1, Math.max(0, (innerHeight * .85 - top) / (innerHeight * .7)));
+        if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      }
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      paint(); update();
+
+      var cards = Array.prototype.slice.call(sec.querySelectorAll('.card3'));
+      function stack() {
+        cards.forEach(function (c, i) {
+          c.style.setProperty('--i', i);
+          c.style.zIndex = cards.length - i;
+          c.tabIndex = i ? -1 : 0;
+        });
+      }
+      cards.forEach(function (c) {
+        c.addEventListener('click', function () {
+          if (c !== cards[0]) return;
+          if (!c.classList.contains('flip')) { c.classList.add('flip'); return; }
+          c.classList.remove('flip');
+          cards.push(cards.shift());
+          stack();
+          cards[0].focus({ preventScroll: true });
+        });
+      });
+      stack();
+    })();
+  </script>
+</section>
+<!-- ===== CARE END ===== -->
+
 
 
 
